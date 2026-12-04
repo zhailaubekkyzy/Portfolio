@@ -132,6 +132,26 @@ footer { padding-block: 32px 48px; font-size: 13px; color: var(--muted); display
 */
 const PROJECTS = [
   {
+    title: { ru: "Приоритизация Impact × Effort в Jira · Jabu (YC S21)", en: "Impact × Effort Prioritisation in Jira · Jabu (YC S21)" },
+    url: { ru: "jabu-prioritization.html", en: "en/jabu-prioritization.html" },
+    year: "2026",
+    tags: [{ ru: "Discovery", en: "Discovery" }, { ru: "Jira", en: "Jira" }, { ru: "Приоритизация", en: "Prioritisation" }],
+    text: {
+      ru: "Учебный кейс уровня Hard для Jabu — B2B-доставки продуктов в магазины у дома в Намибии, Замбии и ЮАР. Перенесла 19 Discovery-задач спринта в бэклог Jira, оценила каждую по Effort (Story Points) и Impact (1–5) с привязкой к решению спринта, расставила приоритеты по Impact / Effort и собрала матрицу и карту Impact × Effort. Отдельно показала, где метод ошибается для задач с зависимостями, и как ранг помогает сокращать объём без споров.",
+      en: "Hard-level training case for Jabu, B2B grocery delivery to neighbourhood stores in Namibia, Zambia and South Africa. I moved 19 Discovery sprint tasks into a Jira backlog, scored each by Effort (Story Points) and Impact (1–5) tied to the sprint decision, set priorities by Impact / Effort, and built an Impact × Effort matrix and map. I also showed where the method goes wrong for tasks with dependencies, and how the rank helps cut scope without debate."
+    },
+    results: [
+      { v: { ru: "19 задач", en: "19 tasks" }, t: { ru: "в бэклоге Jira, 62 SP", en: "in the Jira backlog, 62 SP" } },
+      { v: { ru: "3 Highest", en: "3 Highest" }, t: { ru: "Impact / Effort ≥ 1,5", en: "Impact / Effort ≥ 1.5" } },
+      { v: { ru: "−12 SP", en: "−12 SP" }, t: { ru: "что режем первым без потери решения", en: "cut first without losing the decision" }, good: true }
+    ],
+    links: [
+      { t: { ru: "Бэклог в Jira", en: "Jira backlog" }, url: { ru: "jabu-prioritization.html#jira", en: "en/jabu-prioritization.html#jira" } },
+      { t: { ru: "Матрица", en: "Matrix" }, url: { ru: "jabu-prioritization.html#matrix", en: "en/jabu-prioritization.html#matrix" } },
+      { t: { ru: "CSV для Jira", en: "CSV for Jira (RU)" }, url: { ru: "files/jabu-prioritization-jira.csv", en: "files/jabu-prioritization-jira.csv" } }
+    ]
+  },
+  {
     title: { ru: "Discovery-бэклог на спринт · Jabu (YC S21)", en: "Sprint Discovery Backlog · Jabu (YC S21)" },
     url: { ru: "jabu-sprint-backlog.html", en: "en/jabu-sprint-backlog.html" },
     year: "2026",

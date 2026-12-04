@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Impact × Effort prioritisation in Jira · Jabu (YC S21) — Tomiris (Gulsara) Zhailaubekkyzy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Training case: 19 Discovery sprint tasks for Jabu moved into a Jira backlog, each with Story Points and Impact 1–5, priority by Impact / Effort, and an Impact × Effort matrix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Jabu Impact x Effort case (shares the sprint case tokens): context, metric, hypotheses, effort, backlog, job stories, week, risks. Same tokens as the other cases. */
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --surface-2: #eceff4; --ink: #131a26; --ink-2: #485264; --muted: #7a8496; --line: #dde2ea;
+  --focus: #2a78d6; --good: #11764f; --good-bg: #e3f4ec; --warn: #8a5a00; --warn-bg: #fff4de;
+  --c1: #2a78d6; --c1-t: #e8f1fc; --c2: #1baf7a; --c3: #eb6834; --c3-t: #fdece4; --base-bar: #c3c8d1;
+  --f-display: "Unbounded", "Onest", system-ui, sans-serif;
+  --f-body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e121a; --surface: #161c27; --surface-2: #1e2633; --ink: #eef1f6; --ink-2: #b6bfcc; --muted: #8b95a6; --line: #2a3344;
+    --focus: #5598e7; --good: #4fd09b; --good-bg: #123327; --warn: #f0c46a; --warn-bg: #33270f;
+    --c1: #3987e5; --c1-t: #16263d; --c2: #199e70; --c3: #d95926; --c3-t: #362018; --base-bar: #4a5263; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e121a; --surface: #161c27; --surface-2: #1e2633; --ink: #eef1f6; --ink-2: #b6bfcc; --muted: #8b95a6; --line: #2a3344;
+  --focus: #5598e7; --good: #4fd09b; --good-bg: #123327; --warn: #f0c46a; --warn-bg: #33270f;
+  --c1: #3987e5; --c1-t: #16263d; --c2: #199e70; --c3: #d95926; --c3-t: #362018; --base-bar: #4a5263; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+.num { font-variant-numeric: tabular-nums; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; gap: 6px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+.nav a { flex: none; text-decoration: none; color: var(--ink-2); font-size: 14px; padding: 6px 12px; border-radius: 999px; }
+.nav a.back { color: var(--ink); font-weight: 600; }
+.nav a.lang { margin-left: auto; font-weight: 700; font-family: var(--f-mono); font-size: 13px; border: 1px solid var(--line); }
+.nav a:hover { background: var(--surface-2); color: var(--ink); }
+
+.hero { padding-block: 56px 32px; display: grid; gap: 22px; }
+.hero h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(34px, 6vw, 64px); line-height: 1.04; letter-spacing: -.02em; }
+.hero h1 span { color: var(--muted); font-weight: 500; }
+.lead { font-size: clamp(16px, 1.6vw, 19px); color: var(--ink-2); max-width: 66ch; }
+.note { display: inline-flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; font-size: 13px; color: var(--warn); background: var(--warn-bg); padding: 6px 12px; border-radius: 999px; }
+.crmlink { width: fit-content; font-weight: 600; color: var(--c1); text-decoration: none; font-size: 15px; }
+.crmlink:hover { text-decoration: underline; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 18px 16px; display: grid; gap: 6px; align-content: start; }
+.kpi .v { font-family: var(--f-display); font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; letter-spacing: -.01em; }
+.kpi .v.bad { color: var(--c3); }
+.kpi .d { font-size: 13.5px; color: var(--ink-2); }
+
+
+:root { --todo-bg: #e9ecf1; --todo-ink: #44546f; --todo-bd: #c7ced9; --prog-bg: #e3eeff; --prog-ink: #0b57c9; --prog-bd: #9cc0f5;
+  --done-bg: #dcf5e7; --done-ink: #12704a; --done-bd: #94d8b4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --todo-bg: #262e3b; --todo-ink: #c3cbd8; --todo-bd: #3c4658;
+  --prog-bg: #13284a; --prog-ink: #8ab8ff; --prog-bd: #2b5ba3; --done-bg: #10332a; --done-ink: #6fdcaa; --done-bd: #23714f; } }
+.hero { padding-block: 40px 20px; }
+.sec { padding-block: 28px; border-top: 1px solid var(--line); scroll-margin-top: 64px; display: grid; gap: 16px; }
+.sec h2 { font-family: var(--f-display); font-size: clamp(22px, 3vw, 30px); font-weight: 700; letter-spacing: -.01em; }
+.insight { font-size: 16px; color: var(--ink-2); max-width: 78ch; }
+.canvas { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow-x: auto; padding: 16px; }
+.wf { display: block; min-width: 860px; width: 100%; height: auto; font-family: var(--f-body); }
+.wf .node rect { stroke-width: 1.5; }
+.wf .node text { font-size: 12.5px; font-weight: 700; letter-spacing: .03em; }
+.wf .todo rect { fill: var(--todo-bg); stroke: var(--todo-bd); } .wf .todo text { fill: var(--todo-ink); }
+.wf .prog rect { fill: var(--prog-bg); stroke: var(--prog-bd); } .wf .prog text { fill: var(--prog-ink); }
+.wf .done rect { fill: var(--done-bg); stroke: var(--done-bd); } .wf .done text { fill: var(--done-ink); }
+.wf .edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.wf .ahp { fill: var(--muted); }
+.wf .el { font-size: 11.5px; fill: var(--ink-2); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.hint { font-size: 13px; color: var(--muted); display: none; }
+@media (max-width: 900px) { .hint { display: block; } }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; border: 1px solid; white-space: nowrap; }
+.pill.todo { background: var(--todo-bg); color: var(--todo-ink); border-color: var(--todo-bd); }
+.pill.prog { background: var(--prog-bg); color: var(--prog-ink); border-color: var(--prog-bd); }
+.pill.done { background: var(--done-bg); color: var(--done-ink); border-color: var(--done-bd); }
+.legend .pill { text-transform: none; letter-spacing: 0; font-weight: 600; }
+.howto { font-size: 14px; color: var(--ink-2); background: var(--surface-2); border-radius: 10px; padding: 12px 14px; max-width: 90ch; }
+.tbl { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow-x: auto; }
+.tbl table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 560px; }
+.tbl th, .tbl td { padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl th { font-size: 12px; font-family: var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.tbl td:first-child, .tbl td:nth-child(2) { white-space: nowrap; }
+.tbl tr:last-child td { border-bottom: 0; }
+.hyps { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; align-items: start; }
+.hyp { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: grid; gap: 12px; }
+.hyp .hh { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.hyp .hid { font-family: var(--f-mono); font-weight: 600; font-size: 13px; background: var(--c1-t); color: var(--c1); padding: 2px 8px; border-radius: 6px; }
+.hyp .seg { font-weight: 600; flex: 1; min-width: 0; }
+.hyp .ice { font-family: var(--f-mono); font-size: 12.5px; color: var(--ink-2); border: 1px solid var(--line); padding: 2px 8px; border-radius: 999px; }
+.hyp dl { margin: 0; display: grid; gap: 6px; font-size: 14.5px; color: var(--ink-2); }
+.hyp dt { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-top: 4px; }
+.hyp dd { margin: 0; }
+.board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+.col { background: var(--surface-2); border-radius: var(--r); padding: 10px; display: grid; gap: 8px; align-content: start; }
+.col h3 { font-size: 12px; font-family: var(--f-mono); text-transform: uppercase; letter-spacing: .05em; display: flex; justify-content: space-between; padding: 4px 6px; border-radius: 6px; }
+.col.todo h3 { color: var(--todo-ink); background: var(--todo-bg); } .col.prog h3 { color: var(--prog-ink); background: var(--prog-bg); } .col.done h3 { color: var(--done-ink); background: var(--done-bg); }
+.col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.col li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: grid; gap: 6px; font-size: 14px; }
+.col li .tk { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); }
+.col li .th { justify-self: start; font-family: var(--f-mono); font-size: 11px; background: var(--c1-t); color: var(--c1); padding: 1px 6px; border-radius: 5px; }
+.col li.empty { background: transparent; border-style: dashed; color: var(--muted); font-size: 13px; text-align: center; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 80ch; }
+.list li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; font-size: 15px; color: var(--ink-2); }
+.list li b { display: block; color: var(--ink); font-weight: 600; }
+.list .n { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-family: var(--f-mono); font-size: 13px; font-weight: 600; }
+.list .n.fix { background: var(--good-bg); color: var(--good); }
+footer { padding-block: 24px 40px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+@media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .hyps { grid-template-columns: minmax(0, 1fr); } .tbl th, .tbl td { padding: 9px 10px; } }
+/* sprint-backlog specifics */
+:root { --r1: var(--c1); --r1-t: var(--c1-t); --r2: #11815a; --r2-t: #e0f4ea; --r3: #c4511f; --r3-t: var(--c3-t); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --r2: #4fd09b; --r2-t: #123327; --r3: #f08a5d; } }
+.pdf { width: fit-content; font-weight: 600; color: var(--c1); text-decoration: none; font-size: 15px; }
+.pdf:hover { text-decoration: underline; }
+.bul { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--ink-2); max-width: 80ch; }
+.formula { font-family: var(--f-mono); font-size: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow-x: auto; white-space: nowrap; }
+.mgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.mcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 6px; align-content: start; }
+.mcard.main { border-color: var(--c1); background: var(--c1-t); }
+.mcard b { font-size: 16px; }
+.mcard span:last-child { color: var(--ink-2); font-size: 14.5px; }
+.oid { font-family: var(--f-mono); font-size: 12px; font-weight: 600; color: var(--muted); margin-right: 4px; }
+.tbl.wrapcells td:first-child, .tbl.wrapcells td:nth-child(2) { white-space: normal; }
+.tbl td.num { white-space: nowrap; }
+.tbl td.dep { font-family: var(--f-mono); font-size: 12.5px; white-space: nowrap; color: var(--ink-2); }
+.tbl tr.tot td { font-weight: 700; }
+.small { font-size: 13px; color: var(--muted); }
+.hyp .ht { font-size: 15px; color: var(--ink); }
+.hyp dd.ok { color: var(--good); }
+.hyp dd.kill { color: var(--c3); }
+.sp { display: inline-grid; place-items: center; min-width: 26px; height: 24px; padding: 0 6px; border-radius: 7px; background: var(--surface-2); font-family: var(--f-mono); font-size: 12.5px; font-weight: 600; }
+.tid { display: inline-block; font-family: var(--f-mono); font-size: 12px; font-weight: 600; padding: 2px 7px; border-radius: 6px; white-space: nowrap; margin: 1px 0; }
+.tid.r1 { background: var(--r1-t); color: var(--r1); } .tid.r2 { background: var(--r2-t); color: var(--r2); } .tid.r3 { background: var(--r3-t); color: var(--r3); }
+.rdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 0; }
+.rdot.r1 { background: var(--r1); } .rdot.r2 { background: var(--r2); } .rdot.r3 { background: var(--r3); }
+.roles { display: grid; gap: 20px; }
+.role { display: grid; gap: 8px; }
+.role h3 { font-size: 17px; font-weight: 700; }
+.js { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.js summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px; }
+.js summary::-webkit-details-marker { display: none; }
+.js summary::after { content: "+"; margin-left: auto; font-family: var(--f-mono); color: var(--muted); }
+.js[open] summary::after { content: "−"; }
+.js .jt { font-weight: 600; flex: 1 1 220px; min-width: 0; }
+.js .jm { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.js dl { margin: 0; padding: 0 14px 14px; display: grid; gap: 4px; font-size: 14.5px; color: var(--ink-2); }
+.js dt { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-top: 8px; }
+.js dd { margin: 0; }
+.crit { font-size: 14.5px; background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 12px 14px; max-width: 90ch; }
+.list .n { background: var(--c1-t); color: var(--c1); }
+.list li { align-items: start; }
+.src { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 14px; color: var(--ink-2); }
+.src a { color: var(--c1); }
+h3.sub { font-size: 18px; font-weight: 700; margin-top: 8px; }
+@media (max-width: 700px) { .mgrid { grid-template-columns: minmax(0, 1fr); } }
+
+/* prioritisation case specifics */
+.links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.imp { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; font-family: var(--f-mono); font-size: 12.5px; font-weight: 700; }
+.imp.i5 { background: var(--c1); color: #fff; } .imp.i4 { background: var(--c1-t); color: var(--c1); border: 1px solid var(--c1); }
+.imp.i3 { background: var(--c1-t); color: var(--c1); } .imp.i2 { background: var(--surface-2); color: var(--ink-2); } .imp.i1 { background: var(--surface-2); color: var(--muted); }
+.pr::before { display: inline-block; width: 16px; text-align: center; font-weight: 800; font-family: var(--f-mono); }
+.pr[data-p="Highest"]::before { content: "⇈"; color: #d1372e; } .pr[data-p="High"]::before { content: "↑"; color: #e2553a; }
+.pr[data-p="Medium"]::before { content: "="; color: #d89a00; } .pr[data-p="Low"]::before { content: "↓"; color: #2a78d6; }
+.pr[data-p="Lowest"]::before { content: "⇊"; color: #2a78d6; }
+.jsx { font-size: 13.5px; color: var(--ink-2); }
+.tbl td.why { font-size: 13.5px; color: var(--ink-2); min-width: 200px; }
+.tbl.mx table { min-width: 900px; }
+.tbl.mx td:nth-child(2) { white-space: normal; min-width: 340px; }
+/* Jira-style mock */
+.jira { --j-bg: #ffffff; --j-side: #f7f8f9; --j-line: #dcdfe4; --j-ink: #172b4d; --j-sub: #626f86; --j-blue: #0c66e4; --j-blue-t: #e9f2ff; --j-hover: #f1f2f4;
+  background: var(--j-bg); color: var(--j-ink); border: 1px solid var(--j-line); border-radius: var(--r); overflow: hidden; font-size: 14px; position: relative; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .jira { --j-bg: #1d2125; --j-side: #22272b; --j-line: #38414a; --j-ink: #dee4ea; --j-sub: #9fadbc; --j-blue: #579dff; --j-blue-t: #1c2b41; --j-hover: #282e33; } }
+:root[data-theme="dark"] .jira { --j-bg: #1d2125; --j-side: #22272b; --j-line: #38414a; --j-ink: #dee4ea; --j-sub: #9fadbc; --j-blue: #579dff; --j-blue-t: #1c2b41; --j-hover: #282e33; }
+.jira .jbar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--j-line); background: var(--j-side); font-size: 12.5px; color: var(--j-sub); }
+.jira .jbar .dot { width: 22px; height: 22px; border-radius: 6px; background: var(--j-blue); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 12px; }
+.jira .jbar .mock { margin-left: auto; font-family: var(--f-mono); font-size: 11px; border: 1px dashed var(--j-sub); border-radius: 999px; padding: 2px 8px; }
+.jira .jhead { padding: 14px 16px 6px; display: grid; gap: 4px; }
+.jira .crumb { font-size: 12.5px; color: var(--j-sub); }
+.jira h3 { font-size: 22px; font-weight: 600; }
+.jira .jtools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 16px 12px; }
+.jira input[type=search] { border: 2px solid var(--j-line); background: var(--j-bg); color: var(--j-ink); border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 14px; width: 210px; max-width: 100%; }
+.jira input[type=search]:focus { border-color: var(--j-blue); outline: none; }
+.jira .chip { border: 1px solid var(--j-line); background: var(--j-bg); color: var(--j-ink); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.jira .chip[aria-pressed=true] { background: var(--j-blue-t); border-color: var(--j-blue); color: var(--j-blue); font-weight: 600; }
+.jira select { border: 1px solid var(--j-line); background: var(--j-bg); color: var(--j-ink); border-radius: 6px; padding: 6px 8px; font: inherit; font-size: 13px; }
+.jira .jsort { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--j-sub); }
+.jira .sprint { margin: 0 12px 12px; border-radius: 8px; background: var(--j-side); }
+.jira .shead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; font-size: 13px; }
+.jira .shead b { font-size: 14px; } .jira .shead .cnt { color: var(--j-sub); }
+.jira .tot { margin-left: auto; display: flex; gap: 4px; }
+.jira .tot span { font-family: var(--f-mono); font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--j-line); }
+.jira ul.jl { list-style: none; margin: 0; padding: 0 0 6px; }
+.jira .row { display: grid; grid-template-columns: 18px 74px minmax(0, 1fr) auto auto auto 26px auto; align-items: center; gap: 10px; padding: 7px 12px;
+  background: var(--j-bg); border-top: 1px solid var(--j-line); cursor: pointer; width: 100%; text-align: left; font: inherit; color: inherit; border-left: 0; border-right: 0; border-bottom: 0; }
+.jira .row:hover { background: var(--j-hover); }
+.jira .ty { width: 16px; height: 16px; border-radius: 3px; background: #4bade8; display: grid; place-items: center; }
+.jira .ty::after { content: ""; width: 7px; height: 4px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translate(1px, -1px); }
+.jira .key { font-size: 12.5px; color: var(--j-sub); font-weight: 600; white-space: nowrap; }
+.jira .sum { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jira .epic { font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 1px 6px; border-radius: 3px; background: #dfd8fd; color: #5e4db2; white-space: nowrap; }
+.jira .lbl { font-size: 11px; padding: 1px 6px; border-radius: 3px; border: 1px solid var(--j-line); color: var(--j-sub); white-space: nowrap; }
+.jira .lbl.hide { visibility: hidden; }
+.jira .ji { font-family: var(--f-mono); font-size: 11.5px; font-weight: 700; color: var(--j-blue); white-space: nowrap; }
+.jira .av { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 700; color: #fff; }
+.jira .av.PM { background: #2a78d6; } .jira .av.UXR { background: #11815a; } .jira .av.D { background: #c4511f; }
+.jira .spb { font-family: var(--f-mono); font-size: 12px; font-weight: 600; min-width: 24px; text-align: center; padding: 1px 6px; border-radius: 999px; background: var(--j-line); }
+.jira .empty { padding: 18px; text-align: center; color: var(--j-sub); }
+@media (max-width: 760px) { .jira .row { grid-template-columns: 18px 64px minmax(0, 1fr) 26px auto; } .jira .epic, .jira .lbl, .jira .ji { display: none; } .jira .jsort { margin-left: 0; } }
+.jira .panel { position: absolute; inset: 0 0 0 auto; width: min(460px, 100%); background: var(--j-bg); border-left: 1px solid var(--j-line); box-shadow: -8px 0 24px rgba(9,30,66,.18);
+  overflow-y: auto; padding: 16px 18px 24px; display: none; gap: 12px; align-content: start; }
+.jira .panel.open { display: grid; }
+.jira .panel .ptop { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--j-sub); }
+.jira .panel .x { margin-left: auto; border: 0; background: var(--j-hover); color: var(--j-ink); border-radius: 6px; width: 30px; height: 30px; cursor: pointer; font-size: 16px; }
+.jira .panel h4 { font-size: 19px; font-weight: 600; margin: 0; }
+.jira .panel .st { justify-self: start; font-size: 12px; font-weight: 700; text-transform: uppercase; background: var(--j-hover); padding: 3px 8px; border-radius: 3px; }
+.jira .panel .fl { border: 1px solid var(--j-line); border-radius: 8px; }
+.jira .panel .fl > b { display: block; padding: 8px 12px; border-bottom: 1px solid var(--j-line); font-size: 13px; }
+.jira .panel dl { margin: 0; display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 8px 10px; padding: 10px 12px; font-size: 13.5px; }
+.jira .panel dt { color: var(--j-sub); }
+.jira .panel dd { margin: 0; }
+.jira .panel .tx { font-size: 14px; line-height: 1.5; }
+.jira .panel .tx b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--j-sub); margin: 8px 0 2px; }
+/* map */
+.map { display: grid; grid-template-columns: 28px repeat(5, minmax(0, 1fr)); gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; overflow-x: auto; min-width: 0; }
+.map .cell { min-height: 58px; border-radius: 8px; padding: 6px; display: flex; flex-wrap: wrap; gap: 4px; align-content: flex-start; }
+.map .z-qw { background: var(--good-bg); } .map .z-bb { background: var(--c1-t); } .map .z-fi { background: var(--surface-2); } .map .z-mp { background: var(--c3-t); }
+.map .ax-y, .map .ax-x { font-family: var(--f-mono); font-size: 12px; color: var(--muted); display: grid; place-items: center; }
+.maplegend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13.5px; color: var(--ink-2); }
+.maplegend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.maplegend .qw::before { background: var(--good-bg); border: 1px solid var(--good); } .maplegend .bb::before { background: var(--c1-t); border: 1px solid var(--c1); }
+.maplegend .fi::before { background: var(--surface-2); border: 1px solid var(--muted); } .maplegend .mp::before { background: var(--c3-t); border: 1px solid var(--c3); }
+.list li div b { display: block; }
+</style>
+</head>
+<body>
+
+
+<nav class="nav" aria-label="Case sections">
+  <div class="wrap">
+    <a href="../#en" class="back">← All projects</a>
+    <a href="#scales">Scales</a>
+    <a href="#jira">Jira</a>
+    <a href="#matrix">Matrix</a>
+    <a href="#map">Map</a>
+    <a href="#plan">Rank to plan</a>
+    <a href="#decisions">Decisions</a>
+    <a href="../jabu-prioritization.html" class="lang">RU</a>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <span class="eyebrow">Training case · Product Discovery · Hard level</span>
+  <h1>Prioritising the Discovery backlog <span>· Jabu, YC S21</span></h1>
+  <p class="lead">A follow-up to the one-week Discovery sprint case for Jabu, B2B grocery delivery to neighbourhood stores in Namibia, Zambia and South Africa. I moved all 19 tasks into a Jira backlog, scored each by Effort (Story Points) and Impact (1–5), set priorities by Impact / Effort, and checked where the method goes wrong for tasks with dependencies.</p>
+  <span class="note">A study plan, not work inside Jabu. The Jira backlog below is an interactive mock-up, not a screenshot of a real workspace.</span>
+  <div class="links">
+    <a class="pdf" href="../files/jabu-prioritization-jira.csv" download>CSV for Jira import (RU) ↓</a>
+    <a class="pdf" href="jabu-sprint-backlog.html">← Previous step: the sprint backlog</a>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><span class="eyebrow">Tasks</span><span class="v num">19</span><span class="d">moved into the Jira backlog</span></div>
+    <div class="kpi"><span class="eyebrow">Effort</span><span class="v num">62 SP</span><span class="d">on the 1 · 2 · 3 · 5 · 8 scale</span></div>
+    <div class="kpi"><span class="eyebrow">Highest</span><span class="v num">3</span><span class="d">Impact / Effort ≥ 1.5</span></div>
+    <div class="kpi"><span class="eyebrow">Cut first</span><span class="v num">12 SP</span><span class="d">if team capacity drops by 20%</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="sec" id="scales">
+    <h2>Scoring scales</h2>
+    <p class="insight">Impact is not business value in general but the task’s contribution to the sprint decision: confirm or kill hypotheses H1–H3 about the M1 repeat rate. Effort is the Story Points from the previous step: volume, uncertainty and dependencies.</p>
+    <div class="tbl wrapcells"><table><thead><tr><th>Impact</th><th>Meaning</th><th>Test question</th></tr></thead><tbody><tr><td class="num"><span class="imp i5">5</span></td><td><b>Without it, no hypothesis decision on Friday</b></td><td>If we drop it, does the sprint end without a yes / no?</td></tr><tr><td class="num"><span class="imp i4">4</span></td><td><b>Gives direct evidence for or against a hypothesis</b></td><td>Can its result change the decision on H1, H2 or H3?</td></tr><tr><td class="num"><span class="imp i3">3</span></td><td><b>Reduces a risk or prepares a key input for another task</b></td><td>Would another task get noticeably worse without it?</td></tr><tr><td class="num"><span class="imp i2">2</span></td><td><b>Speeds the team up or improves quality</b></td><td>Is it about “how”, not “what we decide”?</td></tr><tr><td class="num"><span class="imp i1">1</span></td><td><b>Communication; useful but optional</b></td><td>Can the sprint do without it, losing nothing for the decision?</td></tr></tbody></table></div>
+    <h3 class="sub">Priority in Jira</h3>
+    <div class="tbl"><table><thead><tr><th>Impact / Effort</th><th>Priority</th><th>Tasks</th></tr></thead><tbody><tr><td class="num">≥ 1.5</td><td><span class="pr" data-p="Highest"></span> Highest</td><td class="num">3</td></tr><tr><td class="num">1.25–1.49</td><td><span class="pr" data-p="High"></span> High</td><td class="num">6</td></tr><tr><td class="num">1.0–1.24</td><td><span class="pr" data-p="Medium"></span> Medium</td><td class="num">7</td></tr><tr><td class="num">0.6–0.99</td><td><span class="pr" data-p="Low"></span> Low</td><td class="num">2</td></tr><tr><td class="num">< 0.6</td><td><span class="pr" data-p="Lowest"></span> Lowest</td><td class="num">1</td></tr></tbody></table></div>
+    <p class="small">On a tie, the task with higher Impact ranks first, then the one with lower Effort.</p>
+  </section>
+
+  <section class="sec" id="jira">
+    <h2>The backlog in Jira</h2>
+    <p class="insight">All 19 tasks are Tasks in one sprint. Story Points is the standard field, Impact is a custom field (number 1–5), priority is set by Impact / Effort, and the backlog order (rank) follows the same ratio. Epics are hypotheses H1–H3. Tap a task to open its card; switch the sort to compare rank with execution order.</p>
+    <div class="jira" id="jira-app">
+      <div class="jbar"><span class="dot">J</span><span>Jabu Discovery</span><span class="mock">Interactive mock-up of the interface</span></div>
+      <div class="jhead"><span class="crumb">Projects / Jabu Discovery</span><h3>Backlog</h3></div>
+      <div class="jtools">
+        <input type="search" id="jq" placeholder="Search the backlog" aria-label="Search the backlog">
+        <button class="chip" data-role="" aria-pressed="true">All</button>
+        <button class="chip" data-role="PM" aria-pressed="false">PM</button>
+        <button class="chip" data-role="UXR" aria-pressed="false">UXR</button>
+        <button class="chip" data-role="D" aria-pressed="false">Design</button>
+        <label class="jsort">Sort
+          <select id="js"><option value="rank">Rank: Impact / Effort</option><option value="day">Execution order</option><option value="sp">Story Points</option></select>
+        </label>
+      </div>
+      <div class="sprint">
+        <div class="shead"><b>JABU Sprint 1 · Discovery</b><span class="cnt" id="jc"></span><span class="tot"><span id="jsp"></span></span></div>
+        <ul class="jl" id="jl"></ul>
+      </div>
+      <aside class="panel" id="jp" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section class="sec" id="matrix">
+    <h2>Impact / Effort matrix</h2>
+    <p class="insight">The same scoring outside Jira: Job Story, Impact, Effort and their ratio, descending. The values are computed by a script, not by hand.</p>
+    <div class="tbl mx"><table><thead><tr><th>#</th><th>Job Story</th><th>Impact</th><th>Effort</th><th>Impact / Effort</th><th>Priority</th><th>Why this Impact</th></tr></thead><tbody><tr><td class="num">1</td><td><span class="tid r3">D-7</span> <b>Offline prototype cards</b><br><span class="jsx">When an interview happens in a store without stable internet, I want to print the key screens of the three prototypes as cards, so that the concept test isn’t ruined by the connection.</span></td><td class="num"><span class="imp i2">2</span></td><td class="num"><span class="sp">1</span></td><td class="num"><b>2.00</b></td><td><span class="pr" data-p="Highest"></span> Highest</td><td class="why">Lets us test prototypes in a store with no internet.</td></tr><tr><td class="num">2</td><td><span class="tid r1">PM-1</span> <b>Metric tree, OST and decision rules</b><br><span class="jsx">When I, as a PM, start a one-week sprint with six hypotheses, I want to link them to the metric tree and write success and kill criteria for the top three upfront, so that on Friday the decision follows rules, not impressions.</span></td><td class="num"><span class="imp i5">5</span></td><td class="num"><span class="sp">3</span></td><td class="num"><b>1.67</b></td><td><span class="pr" data-p="Highest"></span> Highest</td><td class="why">Without rules written upfront, Friday’s choice is by impression; every task depends on it.</td></tr><tr><td class="num">3</td><td><span class="tid r1">PM-5</span> <b>WhatsApp ordering feasibility</b><br><span class="jsx">When I, as a PM, consider repeat ordering in WhatsApp, I want to assess WhatsApp Business API limits, message costs and the link to the cart in one call with the tech lead, so that I don’t show customers a solution that can’t be built or costs too much.</span></td><td class="num"><span class="imp i3">3</span></td><td class="num"><span class="sp">2</span></td><td class="num"><b>1.50</b></td><td><span class="pr" data-p="Highest"></span> Highest</td><td class="why">Removes the feasibility risk for H3 but gives no data on demand.</td></tr><tr><td class="num">4</td><td><span class="tid r1">PM-3</span> <b>Existing credit funnel</b><br><span class="jsx">When I, as a PM, know credit already exists but not why it is underused, I want to build the funnel “eligible → saw the offer → took it → repaid on time”, so that I see where stores drop off and don’t test credit in the cart blindly.</span></td><td class="num"><span class="imp i4">4</span></td><td class="num"><span class="sp">3</span></td><td class="num"><b>1.33</b></td><td><span class="pr" data-p="High"></span> High</td><td class="why">Shows where stores drop off in credit; without it the H2 prototype is built blind.</td></tr><tr><td class="num">5</td><td><span class="tid r1">PM-4</span> <b>Interviews with field staff</b><br><span class="jsx">When I, as a PM, prepare for customer interviews, I want to talk to 5–6 field people — agents, dispatchers, the credit team and WhatsApp support — so that I collect the churn reasons and operational limits already known and don’t spend customer interviews on what the company already knows.</span></td><td class="num"><span class="imp i4">4</span></td><td class="num"><span class="sp">3</span></td><td class="num"><b>1.33</b></td><td><span class="pr" data-p="High"></span> High</td><td class="why">Filters out known churn reasons before interviews, so interviews go to what is new.</td></tr><tr><td class="num">6</td><td><span class="tid r1">PM-7</span> <b>Synthesis, decision log and demo</b><br><span class="jsx">When the sprint ends, I want to combine data, interviews and prototype reactions into a “what we learned → what we decided” decision log and run a demo for the CEO, so that each hypothesis gets a Go / Pivot / Kill decision with evidence.</span></td><td class="num"><span class="imp i4">4</span></td><td class="num"><span class="sp">3</span></td><td class="num"><b>1.33</b></td><td><span class="pr" data-p="High"></span> High</td><td class="why">Turns findings into a decision and a decision log — the sprint’s actual output.</td></tr><tr><td class="num">7</td><td><span class="tid r2">UXR-1</span> <b>Research plan and interview guide</b><br><span class="jsx">When I, as a researcher, receive three hypotheses and churn reasons from stakeholders, I want to write a JTBD guide — how the store buys stock today, what breaks, how it pays — with past-experience questions before any prototype, so that interviews test the hypotheses rather than confirm them.</span></td><td class="num"><span class="imp i4">4</span></td><td class="num"><span class="sp">3</span></td><td class="num"><b>1.33</b></td><td><span class="pr" data-p="High"></span> High</td><td class="why">The guide’s quality sets the quality of every interview.</td></tr><tr><td class="num">8</td><td><span class="tid r2">UXR-4</span> <b>Prototype concept test</b><br><span class="jsx">When the designer prepares prototypes, I want to show them one by one at the end of 5–6 interviews and ask for a task — choose a delivery window, take credit in the cart, repeat an order in WhatsApp — so that I see whether owners understand the solution without explanation.</span></td><td class="num"><span class="imp i4">4</span></td><td class="num"><span class="sp">3</span></td><td class="num"><b>1.33</b></td><td><span class="pr" data-p="High"></span> High</td><td class="why">Tests the reaction to H1–H3 solutions before any build.</td></tr><tr><td class="num">9</td><td><span class="tid r3">D-5</span> <b>Delivery window and shortage warning prototype</b><br><span class="jsx">When a store is waiting for stock for its shelves, I want to design delivery-window selection at checkout and a “2 items are out — replace or remove?” message before dispatch, so that I check whether predictability reduces the fear of empty shelves.</span></td><td class="num"><span class="imp i4">4</span></td><td class="num"><span class="sp">3</span></td><td class="num"><b>1.33</b></td><td><span class="pr" data-p="High"></span> High</td><td class="why">Stimulus for H1, the hypothesis with the highest ICE.</td></tr><tr><td class="num">10</td><td><span class="tid r1">PM-2</span> <b>Retention cohorts and delivery reliability</b><br><span class="jsx">When I, as a PM, suspect stores leave because of incomplete and late deliveries, I want to compare repeat orders of stores with a perfect versus a problematic first delivery across three countries, so that I can confirm or kill H1 on data and give the researcher segments for recruiting.</span></td><td class="num"><span class="imp i5">5</span></td><td class="num"><span class="sp">5</span></td><td class="num"><b>1.00</b></td><td><span class="pr" data-p="Medium"></span> Medium</td><td class="why">The only test of H1 on real data and the source of recruiting segments.</td></tr><tr><td class="num">11</td><td><span class="tid r2">UXR-3</span> <b>In-depth interviews</b><br><span class="jsx">When respondents are recruited, I want to run 10 interviews of 45 minutes — some in the store, watching how the owner checks stock and orders — so that I find the real reasons the first order did not become a habit.</span></td><td class="num"><span class="imp i5">5</span></td><td class="num"><span class="sp">5</span></td><td class="num"><b>1.00</b></td><td><span class="pr" data-p="Medium"></span> Medium</td><td class="why">The main source of evidence for all three hypotheses.</td></tr><tr><td class="num">12</td><td><span class="tid r2">UXR-5</span> <b>Synthesis: affinity map, jobs, CJM, OST</b><br><span class="jsx">When interviews and concept tests are done, I want to sort observations into an affinity map, pick out 3–5 jobs, map the purchasing journey and update the OST, so that the team decides on facts and sees opportunities we did not know about.</span></td><td class="num"><span class="imp i5">5</span></td><td class="num"><span class="sp">5</span></td><td class="num"><b>1.00</b></td><td><span class="pr" data-p="Medium"></span> Medium</td><td class="why">Turns all data into a yes / no for each hypothesis.</td></tr><tr><td class="num">13</td><td><span class="tid r1">PM-6</span> <b>Experiment cards for sprint 2</b><br><span class="jsx">When by Thursday it is clear which hypotheses are alive, I want to describe an experiment for each — a delivery-window pilot on one route, a fake door for credit in the cart, a manual WhatsApp repeat order for 30 stores — with sample, duration and threshold, so that sprint 2 starts with a launch, not with planning.</span></td><td class="num"><span class="imp i3">3</span></td><td class="num"><span class="sp">3</span></td><td class="num"><b>1.00</b></td><td><span class="pr" data-p="Medium"></span> Medium</td><td class="why">Speeds up the start of sprint 2 but does not affect this week’s decision.</td></tr><tr><td class="num">14</td><td><span class="tid r3">D-1</span> <b>Ordering and credit flow audit</b><br><span class="jsx">When I, as a designer, want to see where the app gets in the way of a repeat order, I want to go through “catalogue → cart → credit → payment → tracking” on a budget Android with slow internet, so that I find problems that explain churn beyond our hypotheses.</span></td><td class="num"><span class="imp i3">3</span></td><td class="num"><span class="sp">3</span></td><td class="num"><b>1.00</b></td><td><span class="pr" data-p="Medium"></span> Medium</td><td class="why">Maps barriers in the current flow, but without the customers’ voice.</td></tr><tr><td class="num">15</td><td><span class="tid r3">D-3</span> <b>“Credit in the cart” prototype</b><br><span class="jsx">When a store lacks the cash for the batch it needs, I want to show “Pay in 7 days” in the cart with the cost in money and the due date, so that I check whether owners understand the terms on first reading.</span></td><td class="num"><span class="imp i3">3</span></td><td class="num"><span class="sp">3</span></td><td class="num"><b>1.00</b></td><td><span class="pr" data-p="Medium"></span> Medium</td><td class="why">Stimulus for the H2 concept test; its value depends on the PM-3 funnel.</td></tr><tr><td class="num">16</td><td><span class="tid r3">D-2</span> <b>Observing interviews</b><br><span class="jsx">When the researcher runs interviews, I want to sit in on three of them, including a store visit, so that I design for the real context — noise, a queue at the till, an old phone — not for an office.</span></td><td class="num"><span class="imp i2">2</span></td><td class="num"><span class="sp">2</span></td><td class="num"><b>1.00</b></td><td><span class="pr" data-p="Medium"></span> Medium</td><td class="why">The designer hears customers first-hand — less lost in handover, but no new data.</td></tr><tr><td class="num">17</td><td><span class="tid r2">UXR-2</span> <b>Respondent recruiting</b><br><span class="jsx">When I, as a researcher, need to reach owners who are in the store all day and often without a stable connection, I want to recruit 12 people from three segments — regular buyers, those who left after 1–2 orders, credit users — via agents and WhatsApp, with interpreters and incentives, so that I can run 10 interviews this week with a buffer for no-shows.</span></td><td class="num"><span class="imp i4">4</span></td><td class="num"><span class="sp">5</span></td><td class="num"><b>0.80</b></td><td><span class="pr" data-p="Low"></span> Low</td><td class="why">No respondents, no interviews — but the task itself produces no evidence.</td></tr><tr><td class="num">18</td><td><span class="tid r3">D-4</span> <b>WhatsApp repeat-order prototype</b><br><span class="jsx">When an owner needs to restock the same goods as last time, I want to design a WhatsApp dialogue: “repeat order” → change quantities → confirm → pay, so that I check whether the owner can manage without the app.</span></td><td class="num"><span class="imp i3">3</span></td><td class="num"><span class="sp">5</span></td><td class="num"><b>0.60</b></td><td><span class="pr" data-p="Low"></span> Low</td><td class="why">Stimulus for the H3 concept test; PM-5 and interviews partly cover H3.</td></tr><tr><td class="num">19</td><td><span class="tid r3">D-6</span> <b>Demo visualisation</b><br><span class="jsx">When the researcher finishes the synthesis, I want to lay out the journey map and OST as “now / with the solution”, so that the CEO sees the problems and solutions in 10 minutes.</span></td><td class="num"><span class="imp i1">1</span></td><td class="num"><span class="sp">2</span></td><td class="num"><b>0.50</b></td><td><span class="pr" data-p="Lowest"></span> Lowest</td><td class="why">Helps the presentation; does not affect the decision.</td></tr></tbody></table></div>
+  </section>
+
+  <section class="sec" id="map">
+    <h2>Impact × Effort map</h2>
+    <p class="insight">Four zones: quick wins (high Impact, Effort ≤ 3), big bets (high Impact, Effort ≥ 5), fill-ins, and costly low-return tasks. High Impact means 4 or 5.</p>
+    <div class="maplegend"><span class="qw">Quick wins</span><span class="bb">Big bets</span><span class="fi">Fill-ins</span><span class="mp">Costly, low return</span></div>
+    <p class="small">Impact ↑ · Effort (SP) →</p>
+    <div class="map"><div class="ax-y num">5</div><div class="cell z-qw"></div><div class="cell z-qw"></div><div class="cell z-qw"><span class="tid r1" title="Metric tree, OST and decision rules">PM-1</span></div><div class="cell z-bb"><span class="tid r1" title="Retention cohorts and delivery reliability">PM-2</span><span class="tid r2" title="In-depth interviews">UXR-3</span><span class="tid r2" title="Synthesis: affinity map, jobs, CJM, OST">UXR-5</span></div><div class="cell z-bb"></div><div class="ax-y num">4</div><div class="cell z-qw"></div><div class="cell z-qw"></div><div class="cell z-qw"><span class="tid r1" title="Existing credit funnel">PM-3</span><span class="tid r1" title="Interviews with field staff">PM-4</span><span class="tid r1" title="Synthesis, decision log and demo">PM-7</span><span class="tid r2" title="Research plan and interview guide">UXR-1</span><span class="tid r2" title="Prototype concept test">UXR-4</span><span class="tid r3" title="Delivery window and shortage warning prototype">D-5</span></div><div class="cell z-bb"><span class="tid r2" title="Respondent recruiting">UXR-2</span></div><div class="cell z-bb"></div><div class="ax-y num">3</div><div class="cell z-fi"></div><div class="cell z-fi"><span class="tid r1" title="WhatsApp ordering feasibility">PM-5</span></div><div class="cell z-fi"><span class="tid r1" title="Experiment cards for sprint 2">PM-6</span><span class="tid r3" title="Ordering and credit flow audit">D-1</span><span class="tid r3" title="“Credit in the cart” prototype">D-3</span></div><div class="cell z-mp"><span class="tid r3" title="WhatsApp repeat-order prototype">D-4</span></div><div class="cell z-mp"></div><div class="ax-y num">2</div><div class="cell z-fi"><span class="tid r3" title="Offline prototype cards">D-7</span></div><div class="cell z-fi"><span class="tid r3" title="Observing interviews">D-2</span></div><div class="cell z-fi"></div><div class="cell z-mp"></div><div class="cell z-mp"></div><div class="ax-y num">1</div><div class="cell z-fi"></div><div class="cell z-fi"><span class="tid r3" title="Demo visualisation">D-6</span></div><div class="cell z-fi"></div><div class="cell z-mp"></div><div class="cell z-mp"></div><div></div><div class="ax-x num">1</div><div class="ax-x num">2</div><div class="ax-x num">3</div><div class="ax-x num">5</div><div class="ax-x num">8</div></div>
+  </section>
+
+  <section class="sec" id="plan">
+    <h2>From rank to plan: where Impact × Effort goes wrong</h2>
+    <p class="insight">The method scores return per Story Point but cannot see dependencies. So the Jira rank answers “what is worth more per unit of effort”, while the order of work is still set by the critical path. Below are three places where these answers diverge and what I did about it.</p>
+    <ul class="list"><li><span class="n">1</span><div><b>D-7 ranks first (2.00) even though it cannot start before Thursday.</b>1 SP divides any Impact with almost no loss, so small tasks float up. A high rank means “cheap and useful”, not “do first” — in the plan D-7 stays on Thursday after D-3–D-5.</div></li><li><span class="n">2</span><div><b>The UXR-3 deep interviews get only Medium (1.00).</b>Effort 5 honestly reflects the volume, but without interviews the sprint gives no answer. Critical-path tasks carry a critical-path label in Jira and are never cut, whatever their rank.</div></li><li><span class="n">3</span><div><b>Recruiting UXR-2 is Low (0.80), yet every interview depends on it.</b>A low rank is a signal not to drop the task but to make it cheaper: recruit through the field agents from PM-4 and the lists from PM-2, not from scratch.</div></li></ul>
+    <h3 class="sub">What we cut if capacity drops by 20% (−12 SP)</h3>
+    <p class="small">We go from the bottom of the rank and skip critical-path tasks — without them the sprint gives no decision.</p>
+    <div class="tbl wrapcells"><table><thead><tr><th>Task</th><th>Impact / Effort</th><th>SP</th><th>Decision</th></tr></thead><tbody><tr><td><span class="tid r3">D-6</span> Demo visualisation</td><td class="num">0.50</td><td class="num"><span class="sp">2</span></td><td>Drop: the demo is built from the synthesis artefacts.</td></tr><tr><td><span class="tid r3">D-4</span> WhatsApp repeat-order prototype</td><td class="num">0.60</td><td class="num"><span class="sp">5</span></td><td>Drop: H3 is checked by interviews and the PM-5 feasibility note, no prototype.</td></tr><tr><td><span class="tid r2">UXR-2</span> Respondent recruiting</td><td class="num">0.80</td><td class="num"><span class="sp">5</span></td><td>Keep — critical path, but make it cheaper via agents.</td></tr><tr><td><span class="tid r3">D-2</span> Observing interviews</td><td class="num">1.00</td><td class="num"><span class="sp">2</span></td><td>Drop: the designer watches interview recordings instead of joining live.</td></tr><tr><td><span class="tid r3">D-1</span> Ordering and credit flow audit</td><td class="num">1.00</td><td class="num"><span class="sp">3</span></td><td>Drop: the flow audit moves to sprint 2.</td></tr></tbody></table></div>
+  </section>
+
+  <section class="sec" id="decisions">
+    <h2>How decisions were made</h2>
+    <ul class="list"><li><span class="n">1</span><div><b>Scored the existing backlog, not a new one</b>Moved all 19 tasks from the previous step into Jira with the same Story Points, so you can see how the picture changes when value is added to effort.</div></li><li><span class="n">2</span><div><b>Tied Impact to the sprint decision</b>“General importance” is scored by feel. The question “can the result change the decision on H1–H3” gives the same score from different people.</div></li><li><span class="n">3</span><div><b>Separated priority from order</b>Priority and rank in Jira follow Impact / Effort; execution order follows the critical path. The critical-path label protects tasks the sprint cannot answer without.</div></li><li><span class="n">4</span><div><b>Used the rank to cut scope</b>The method’s main use in a sprint is deciding fast what to drop when people or time run short, without re-arguing every task.</div></li></ul>
+  </section>
+</main>
+<footer class="wrap">Training case from a Product Management course. Jabu is a real Y Combinator company (S21), but the tasks, estimates and priorities here are my study plan, not company data. Jira is a trademark of Atlassian; the mock-up on this page is not affiliated with Atlassian.</footer>
+
+<script>
+(function () {
+  var D = {"rows": [{"k": "JABU-19", "id": "D-7", "t": "Offline prototype cards", "h": "H1–H3", "sp": 1, "imp": 2, "r": "2.00", "rv": 2.0, "p": "Highest", "rank": 1, "day": 3, "when": "Thu", "dep": "D-3, D-4, D-5 → UXR-4", "s": "When an interview happens in a store without stable internet, I want to print the key screens of the three prototypes as cards, so that the concept test isn’t ruined by the connection.", "d": "A print-ready PDF.", "w": "Lets us test prototypes in a store with no internet.", "c": false, "role": "D"}, {"k": "JABU-1", "id": "PM-1", "t": "Metric tree, OST and decision rules", "h": "H1–H3", "sp": 3, "imp": 5, "r": "1.67", "rv": 1.67, "p": "Highest", "rank": 2, "day": 0, "when": "Mon", "dep": "—", "s": "When I, as a PM, start a one-week sprint with six hypotheses, I want to link them to the metric tree and write success and kill criteria for the top three upfront, so that on Friday the decision follows rules, not impressions.", "d": "Metric tree and OST on one page; success and kill criteria agreed with the CEO.", "w": "Without rules written upfront, Friday’s choice is by impression; every task depends on it.", "c": true, "role": "PM"}, {"k": "JABU-5", "id": "PM-5", "t": "WhatsApp ordering feasibility", "h": "H3", "sp": 2, "imp": 3, "r": "1.50", "rv": 1.5, "p": "Highest", "rank": 3, "day": 1, "when": "Tue", "dep": "→ D-4", "s": "When I, as a PM, consider repeat ordering in WhatsApp, I want to assess WhatsApp Business API limits, message costs and the link to the cart in one call with the tech lead, so that I don’t show customers a solution that can’t be built or costs too much.", "d": "A “can / can’t / what it costs” note for H3.", "w": "Removes the feasibility risk for H3 but gives no data on demand.", "c": false, "role": "PM"}, {"k": "JABU-3", "id": "PM-3", "t": "Existing credit funnel", "h": "H2", "sp": 3, "imp": 4, "r": "1.33", "rv": 1.33, "p": "High", "rank": 4, "day": 2, "when": "Wed", "dep": "PM-1 → D-3", "s": "When I, as a PM, know credit already exists but not why it is underused, I want to build the funnel “eligible → saw the offer → took it → repaid on time”, so that I see where stores drop off and don’t test credit in the cart blindly.", "d": "Funnel by country and the overdue rate as a guardrail.", "w": "Shows where stores drop off in credit; without it the H2 prototype is built blind.", "c": false, "role": "PM"}, {"k": "JABU-4", "id": "PM-4", "t": "Interviews with field staff", "h": "H1–H3", "sp": 3, "imp": 4, "r": "1.33", "rv": 1.33, "p": "High", "rank": 5, "day": 0, "when": "Mon", "dep": "→ UXR-1, D-5", "s": "When I, as a PM, prepare for customer interviews, I want to talk to 5–6 field people — agents, dispatchers, the credit team and WhatsApp support — so that I collect the churn reasons and operational limits already known and don’t spend customer interviews on what the company already knows.", "d": "A list of churn reasons marked “fact / opinion”; handed to UXR-1.", "w": "Filters out known churn reasons before interviews, so interviews go to what is new.", "c": false, "role": "PM"}, {"k": "JABU-7", "id": "PM-7", "t": "Synthesis, decision log and demo", "h": "H1–H3", "sp": 3, "imp": 4, "r": "1.33", "rv": 1.33, "p": "High", "rank": 6, "day": 4, "when": "Fri", "dep": "UXR-5, D-6, PM-6", "s": "When the sprint ends, I want to combine data, interviews and prototype reactions into a “what we learned → what we decided” decision log and run a demo for the CEO, so that each hypothesis gets a Go / Pivot / Kill decision with evidence.", "d": "Decision log and a 20-minute demo.", "w": "Turns findings into a decision and a decision log — the sprint’s actual output.", "c": true, "role": "PM"}, {"k": "JABU-8", "id": "UXR-1", "t": "Research plan and interview guide", "h": "H1–H3", "sp": 3, "imp": 4, "r": "1.33", "rv": 1.33, "p": "High", "rank": 7, "day": 0, "when": "Mon", "dep": "PM-1, PM-4", "s": "When I, as a researcher, receive three hypotheses and churn reasons from stakeholders, I want to write a JTBD guide — how the store buys stock today, what breaks, how it pays — with past-experience questions before any prototype, so that interviews test the hypotheses rather than confirm them.", "d": "Guide and screener; the guide piloted with one agent.", "w": "The guide’s quality sets the quality of every interview.", "c": true, "role": "UXR"}, {"k": "JABU-11", "id": "UXR-4", "t": "Prototype concept test", "h": "H1–H3", "sp": 3, "imp": 4, "r": "1.33", "rv": 1.33, "p": "High", "rank": 8, "day": 3, "when": "Thu–Fri", "dep": "D-3, D-4, D-5, D-7", "s": "When the designer prepares prototypes, I want to show them one by one at the end of 5–6 interviews and ask for a task — choose a delivery window, take credit in the cart, repeat an order in WhatsApp — so that I see whether owners understand the solution without explanation.", "d": "An “understood / completed / objections” table per prototype.", "w": "Tests the reaction to H1–H3 solutions before any build.", "c": true, "role": "UXR"}, {"k": "JABU-17", "id": "D-5", "t": "Delivery window and shortage warning prototype", "h": "H1", "sp": 3, "imp": 4, "r": "1.33", "rv": 1.33, "p": "High", "rank": 9, "day": 3, "when": "Thu", "dep": "PM-4 → UXR-4", "s": "When a store is waiting for stock for its shelves, I want to design delivery-window selection at checkout and a “2 items are out — replace or remove?” message before dispatch, so that I check whether predictability reduces the fear of empty shelves.", "d": "Prototype by Thursday 12:00.", "w": "Stimulus for H1, the hypothesis with the highest ICE.", "c": false, "role": "D"}, {"k": "JABU-2", "id": "PM-2", "t": "Retention cohorts and delivery reliability", "h": "H1", "sp": 5, "imp": 5, "r": "1.00", "rv": 1.0, "p": "Medium", "rank": 10, "day": 0, "when": "Mon–Wed", "dep": "PM-1 → UXR-2", "s": "When I, as a PM, suspect stores leave because of incomplete and late deliveries, I want to compare repeat orders of stores with a perfect versus a problematic first delivery across three countries, so that I can confirm or kill H1 on data and give the researcher segments for recruiting.", "d": "M1 cohort table by segment; store lists for recruiting by Tuesday evening.", "w": "The only test of H1 on real data and the source of recruiting segments.", "c": false, "role": "PM"}, {"k": "JABU-10", "id": "UXR-3", "t": "In-depth interviews", "h": "H1–H3", "sp": 5, "imp": 5, "r": "1.00", "rv": 1.0, "p": "Medium", "rank": 11, "day": 1, "when": "Tue–Thu", "dep": "UXR-1, UXR-2", "s": "When respondents are recruited, I want to run 10 interviews of 45 minutes — some in the store, watching how the owner checks stock and orders — so that I find the real reasons the first order did not become a habit.", "d": "10 interviews; notes on the shared board within 2 hours of each.", "w": "The main source of evidence for all three hypotheses.", "c": true, "role": "UXR"}, {"k": "JABU-12", "id": "UXR-5", "t": "Synthesis: affinity map, jobs, CJM, OST", "h": "H1–H3", "sp": 5, "imp": 5, "r": "1.00", "rv": 1.0, "p": "Medium", "rank": 12, "day": 4, "when": "Fri", "dep": "UXR-3, UXR-4 → PM-7, D-6", "s": "When interviews and concept tests are done, I want to sort observations into an affinity map, pick out 3–5 jobs, map the purchasing journey and update the OST, so that the team decides on facts and sees opportunities we did not know about.", "d": "Affinity map, jobs, CJM and an updated OST by Friday 13:00.", "w": "Turns all data into a yes / no for each hypothesis.", "c": true, "role": "UXR"}, {"k": "JABU-6", "id": "PM-6", "t": "Experiment cards for sprint 2", "h": "H1–H3", "sp": 3, "imp": 3, "r": "1.00", "rv": 1.0, "p": "Medium", "rank": 13, "day": 3, "when": "Thu", "dep": "PM-2, PM-3, PM-5", "s": "When by Thursday it is clear which hypotheses are alive, I want to describe an experiment for each — a delivery-window pilot on one route, a fake door for credit in the cart, a manual WhatsApp repeat order for 30 stores — with sample, duration and threshold, so that sprint 2 starts with a launch, not with planning.", "d": "3 experiment cards agreed with ops and the tech lead.", "w": "Speeds up the start of sprint 2 but does not affect this week’s decision.", "c": false, "role": "PM"}, {"k": "JABU-13", "id": "D-1", "t": "Ordering and credit flow audit", "h": "H1, H2", "sp": 3, "imp": 3, "r": "1.00", "rv": 1.0, "p": "Medium", "rank": 14, "day": 0, "when": "Mon", "dep": "—", "s": "When I, as a designer, want to see where the app gets in the way of a repeat order, I want to go through “catalogue → cart → credit → payment → tracking” on a budget Android with slow internet, so that I find problems that explain churn beyond our hypotheses.", "d": "10–15 issues with priority and screenshots.", "w": "Maps barriers in the current flow, but without the customers’ voice.", "c": false, "role": "D"}, {"k": "JABU-15", "id": "D-3", "t": "“Credit in the cart” prototype", "h": "H2", "sp": 3, "imp": 3, "r": "1.00", "rv": 1.0, "p": "Medium", "rank": 15, "day": 2, "when": "Wed", "dep": "PM-3 → UXR-4", "s": "When a store lacks the cash for the batch it needs, I want to show “Pay in 7 days” in the cart with the cost in money and the due date, so that I check whether owners understand the terms on first reading.", "d": "A clickable prototype by Wednesday evening.", "w": "Stimulus for the H2 concept test; its value depends on the PM-3 funnel.", "c": false, "role": "D"}, {"k": "JABU-14", "id": "D-2", "t": "Observing interviews", "h": "H1–H3", "sp": 2, "imp": 2, "r": "1.00", "rv": 1.0, "p": "Medium", "rank": 16, "day": 1, "when": "Tue–Wed", "dep": "UXR-3", "s": "When the researcher runs interviews, I want to sit in on three of them, including a store visit, so that I design for the real context — noise, a queue at the till, an old phone — not for an office.", "d": "Notes on the shared board.", "w": "The designer hears customers first-hand — less lost in handover, but no new data.", "c": false, "role": "D"}, {"k": "JABU-9", "id": "UXR-2", "t": "Respondent recruiting", "h": "H1–H3", "sp": 5, "imp": 4, "r": "0.80", "rv": 0.8, "p": "Low", "rank": 17, "day": 0, "when": "Mon–Tue", "dep": "PM-2", "s": "When I, as a researcher, need to reach owners who are in the store all day and often without a stable connection, I want to recruit 12 people from three segments — regular buyers, those who left after 1–2 orders, credit users — via agents and WhatsApp, with interpreters and incentives, so that I can run 10 interviews this week with a buffer for no-shows.", "d": "12 confirmed slots, ≥ 3 per segment, at least 2 countries.", "w": "No respondents, no interviews — but the task itself produces no evidence.", "c": true, "role": "UXR"}, {"k": "JABU-16", "id": "D-4", "t": "WhatsApp repeat-order prototype", "h": "H3", "sp": 5, "imp": 3, "r": "0.60", "rv": 0.6, "p": "Low", "rank": 18, "day": 2, "when": "Wed–Thu", "dep": "PM-5 → UXR-4", "s": "When an owner needs to restock the same goods as last time, I want to design a WhatsApp dialogue: “repeat order” → change quantities → confirm → pay, so that I check whether the owner can manage without the app.", "d": "A clickable dialogue prototype by Thursday 12:00.", "w": "Stimulus for the H3 concept test; PM-5 and interviews partly cover H3.", "c": false, "role": "D"}, {"k": "JABU-18", "id": "D-6", "t": "Demo visualisation", "h": "H1–H3", "sp": 2, "imp": 1, "r": "0.50", "rv": 0.5, "p": "Lowest", "rank": 19, "day": 4, "when": "Fri", "dep": "UXR-5 → PM-7", "s": "When the researcher finishes the synthesis, I want to lay out the journey map and OST as “now / with the solution”, so that the CEO sees the problems and solutions in 10 minutes.", "d": "A Figma page for the demo.", "w": "Helps the presentation; does not affect the decision.", "c": false, "role": "D"}], "L": {"story": "Job Story", "done": "Done when", "why": "Why this Impact", "sp": "Story Points", "imp": "Impact", "ratio": "Impact / Effort", "prio": "Priority", "epic": "Epic", "dep": "Dependencies", "when": "When", "assignee": "Assignee", "status": "Status", "todo": "To Do", "labels": "Labels", "rank": "Rank", "details": "Details", "roles": {"PM": "PM", "UXR": "UX researcher", "D": "Designer"}}}, R = D.rows, L = D.L, role = "", q = "", sort = "rank";
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function pr(p) { return '<span class="pr" data-p="' + p + '"></span>'; }
+  function render() {
+    var list = R.filter(function (x) {
+      return (!role || x.role === role) && (!q || (x.k + " " + x.id + " " + x.t + " " + x.s).toLowerCase().indexOf(q) >= 0);
+    }).slice();
+    list.sort(function (a, b) {
+      if (sort === "day") return a.day - b.day || a.rank - b.rank;
+      if (sort === "sp") return b.sp - a.sp || a.rank - b.rank;
+      return a.rank - b.rank;
+    });
+    $("jc").textContent = list.length + " " + "issues";
+    $("jsp").textContent = list.reduce(function (s, x) { return s + x.sp; }, 0) + " SP";
+    $("jl").innerHTML = list.length ? list.map(function (x) {
+      return '<li><button class="row" data-id="' + x.id + '"><span class="ty"></span><span class="key">' + x.k + '</span>' +
+        '<span class="sum">' + esc(x.t) + '</span><span class="epic">' + esc(x.h) + '</span>' +
+        '<span class="lbl' + (x.c ? "" : " hide") + '">critical-path</span><span class="ji">I' + x.imp + ' · ' + x.r + '</span>' +
+        pr(x.p) + '<span class="spb">' + x.sp + '</span></button></li>';
+    }).join("") : '<li class="empty">Nothing found</li>';
+  }
+  function open(id) {
+    var x = R.filter(function (r) { return r.id === id; })[0]; if (!x) return;
+    var f = [[L.status, L.todo], [L.assignee, '<span class="av ' + x.role + '" style="display:inline-grid;vertical-align:middle;margin-right:6px">' + x.role + '</span>' + L.roles[x.role]],
+      [L.sp, x.sp], [L.imp, x.imp], [L.ratio, "<b>" + x.r + "</b>"], [L.prio, pr(x.p) + " " + x.p], [L.rank, "#" + x.rank],
+      [L.epic, esc(x.h)], [L.when, esc(x.when)], [L.dep, esc(x.dep)], [L.labels, "discovery" + (x.c ? ", critical-path" : "")]];
+    $("jp").innerHTML = '<div class="ptop"><span class="ty"></span>' + x.k + ' · ' + x.id + '<button class="x" aria-label="Close">✕</button></div>' +
+      '<h4>' + esc(x.t) + '</h4><span class="st">' + L.todo + '</span>' +
+      '<div class="tx"><b>' + L.story + '</b>' + esc(x.s) + '<b>' + L.done + '</b>' + esc(x.d) + '<b>' + L.why + '</b>' + esc(x.w) + '</div>' +
+      '<div class="fl"><b>' + L.details + '</b><dl>' + f.map(function (p) { return "<dt>" + p[0] + "</dt><dd>" + p[1] + "</dd>"; }).join("") + '</dl></div>';
+    $("jp").classList.add("open");
+    $("jp").querySelector(".x").focus();
+  }
+  $("jl").addEventListener("click", function (ev) { var b = ev.target.closest(".row"); if (b) open(b.getAttribute("data-id")); });
+  $("jp").addEventListener("click", function (ev) { if (ev.target.closest(".x")) $("jp").classList.remove("open"); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") $("jp").classList.remove("open"); });
+  $("jq").addEventListener("input", function () { q = this.value.trim().toLowerCase(); render(); });
+  $("js").addEventListener("change", function () { sort = this.value; render(); });
+  Array.prototype.forEach.call(document.querySelectorAll("#jira-app .chip"), function (c) {
+    c.addEventListener("click", function () {
+      role = c.getAttribute("data-role");
+      Array.prototype.forEach.call(document.querySelectorAll("#jira-app .chip"), function (o) { o.setAttribute("aria-pressed", o === c ? "true" : "false"); });
+      render();
+    });
+  });
+  render();
+})();
+</script>
+
+<!-- Shared by the case pages (inlined by build.py): highlights the section you are reading in the sticky top nav, shows reading progress,
+     and offers "← Back" to return to where you were before jumping to a section (button, Alt+← or the browser's back). -->
+<style>
+.nav { position: sticky; }
+.nav a.active { background: var(--ink); color: var(--bg); }
+.nav a.active:hover { background: var(--ink); color: var(--bg); }
+.nav .progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--focus); transform-origin: 0 50%; transform: scaleX(0); }
+.backjump { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 12;
+  font: inherit; font-size: 14px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  padding: 9px 14px; border-radius: 999px; cursor: pointer; box-shadow: 0 6px 24px rgb(15 23 42 / .16); }
+.backjump:hover { border-color: var(--ink-2); }
+@media (prefers-reduced-motion: no-preference) { .nav a { transition: background .15s, color .15s; } }
+</style>
+<script>
+(function () {
+  const nav = document.querySelector(".nav");
+  if (!nav) return;
+  const row = nav.querySelector(".wrap");
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const pairs = links.map(a => [a, document.getElementById(a.getAttribute("href").slice(1))]).filter(p => p[1]);
+  const bar = document.createElement("div");
+  bar.className = "progress";
+  bar.setAttribute("aria-hidden", "true");
+  nav.appendChild(bar);
+  let current = null, ticking = false;
+
+  function update() {
+    ticking = false;
+    const line = nav.getBoundingClientRect().bottom + 24;
+    let active = null;
+    for (const [a, sec] of pairs) if (sec.getBoundingClientRect().top <= line) active = a;
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atEnd && pairs.length) active = pairs[pairs.length - 1][0];
+    if (active !== current) {
+      if (current) { current.classList.remove("active"); current.removeAttribute("aria-current"); }
+      if (active) {
+        active.classList.add("active");
+        active.setAttribute("aria-current", "location");
+        // keep the active link visible in the horizontally scrolling nav (phones) without moving the page
+        const left = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
+        row.scrollTo({ left: Math.max(0, left), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+      current = active;
+    }
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
+  }
+  // one step back: remember the scroll position before every in-page jump
+  const ru = (document.documentElement.lang || "ru").slice(0, 2) === "ru";
+  const back = document.createElement("button");
+  back.type = "button"; back.className = "backjump"; back.hidden = true;
+  back.textContent = ru ? "\u2190 \u041d\u0430\u0437\u0430\u0434" : "\u2190 Back";
+  back.title = ru ? "\u0412\u0435\u0440\u043d\u0443\u0442\u044c\u0441\u044f \u0442\u0443\u0434\u0430, \u0433\u0434\u0435 \u0432\u044b \u0431\u044b\u043b\u0438 \u00b7 Alt + \u2190" : "Return to where you were \u00b7 Alt + \u2190"; // RU text escaped so English pages stay Cyrillic-free
+  document.body.appendChild(back);
+  const jumps = [];
+  const sync = () => { back.hidden = !jumps.length; };
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => {
+    if (a.getAttribute("href").length < 2) return;
+    jumps.push({ y: window.scrollY, h: location.hash }); if (jumps.length > 50) jumps.shift(); sync();
+  }));
+  function goBack() {
+    if (!jumps.length) return;
+    const y = jumps.pop().y;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    window.scrollTo({ top: y, behavior: "auto" });
+    sync();
+  }
+  back.addEventListener("click", goBack);
+  // the browser's own back: drop the jump it just undid (clicking a link also fires popstate, so compare hashes)
+  window.addEventListener("popstate", () => { if (jumps.length && location.hash === jumps[jumps.length - 1].h) { jumps.pop(); sync(); } });
+  document.addEventListener("keydown", e => { if (e.altKey && e.key === "ArrowLeft" && jumps.length) { e.preventDefault(); goBack(); } });
+
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  update();
+})();
+</script>
+
+<a class="pf-home" href="../#en" title="Back to the home page — all projects" aria-label="Back to the home page — all projects"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a>
+<style>
+.pf-home { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 25;
+  display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 14px; font-weight: 600; line-height: 1; text-decoration: none;
+  border: 1px solid var(--line, #d0d5dd); background: var(--surface, #fff); color: var(--ink, #0f172a);
+  padding: 10px 14px; border-radius: 999px; box-shadow: 0 6px 24px rgb(15 23 42 / .16); }
+.pf-home:hover { border-color: var(--ink-2, #475467); }
+.pf-home:focus-visible { outline: 2px solid var(--ink, #0f172a); outline-offset: 2px; }
+@media print { .pf-home { display: none; } }
+</style>
+<script>
+(function () {
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+  function toTop() {
+    try { window.scrollTo(0, 0); } catch (e) {}
+    try { if (window.top !== window && document.body) document.body.scrollIntoView({ block: "start" }); } catch (e) {}
+  }
+  window.pfToTop = toTop;
+  function onLoad() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (h && document.getElementById(h)) return; // a link to a section of a long page keeps its place
+    toTop();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", onLoad); else onLoad();
+  window.addEventListener("pageshow", function (e) { if (e.persisted) onLoad(); });
+  var TYPING = /^(INPUT|TEXTAREA|SELECT)$/;
+  function typing(el) { return el && (el.isContentEditable || (TYPING.test(el.tagName) && el.type !== "range" && el.type !== "checkbox" && el.type !== "radio" && el.type !== "button")); }
+  document.addEventListener("pointerdown", function (e) {
+    var a = document.activeElement;
+    if (!typing(a)) return;
+    var t = e.target;
+    if (t && t.closest && t.closest("input, textarea, select, label, [contenteditable]")) return;
+    a.blur();
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    var a = document.activeElement;
+    if (!typing(a) || a.tagName === "TEXTAREA") return;
+    if (e.key === "Enter" || e.key === "Escape") a.blur();
+  });
+})();
+</script>
+</body>
+</html>

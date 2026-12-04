@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Приоритизация Impact × Effort в Jira · Jabu (YC S21) — Томирис (Гулсара) Жайлаубеккызы</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Учебный кейс: 19 Discovery-задач спринта Jabu перенесены в бэклог Jira, у каждой Story Points и Impact 1–5, приоритет по Impact / Effort и матрица Impact × Effort.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Jabu Impact x Effort case (shares the sprint case tokens): context, metric, hypotheses, effort, backlog, job stories, week, risks. Same tokens as the other cases. */
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --surface-2: #eceff4; --ink: #131a26; --ink-2: #485264; --muted: #7a8496; --line: #dde2ea;
+  --focus: #2a78d6; --good: #11764f; --good-bg: #e3f4ec; --warn: #8a5a00; --warn-bg: #fff4de;
+  --c1: #2a78d6; --c1-t: #e8f1fc; --c2: #1baf7a; --c3: #eb6834; --c3-t: #fdece4; --base-bar: #c3c8d1;
+  --f-display: "Unbounded", "Onest", system-ui, sans-serif;
+  --f-body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e121a; --surface: #161c27; --surface-2: #1e2633; --ink: #eef1f6; --ink-2: #b6bfcc; --muted: #8b95a6; --line: #2a3344;
+    --focus: #5598e7; --good: #4fd09b; --good-bg: #123327; --warn: #f0c46a; --warn-bg: #33270f;
+    --c1: #3987e5; --c1-t: #16263d; --c2: #199e70; --c3: #d95926; --c3-t: #362018; --base-bar: #4a5263; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e121a; --surface: #161c27; --surface-2: #1e2633; --ink: #eef1f6; --ink-2: #b6bfcc; --muted: #8b95a6; --line: #2a3344;
+  --focus: #5598e7; --good: #4fd09b; --good-bg: #123327; --warn: #f0c46a; --warn-bg: #33270f;
+  --c1: #3987e5; --c1-t: #16263d; --c2: #199e70; --c3: #d95926; --c3-t: #362018; --base-bar: #4a5263; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+.num { font-variant-numeric: tabular-nums; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; gap: 6px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+.nav a { flex: none; text-decoration: none; color: var(--ink-2); font-size: 14px; padding: 6px 12px; border-radius: 999px; }
+.nav a.back { color: var(--ink); font-weight: 600; }
+.nav a.lang { margin-left: auto; font-weight: 700; font-family: var(--f-mono); font-size: 13px; border: 1px solid var(--line); }
+.nav a:hover { background: var(--surface-2); color: var(--ink); }
+
+.hero { padding-block: 56px 32px; display: grid; gap: 22px; }
+.hero h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(34px, 6vw, 64px); line-height: 1.04; letter-spacing: -.02em; }
+.hero h1 span { color: var(--muted); font-weight: 500; }
+.lead { font-size: clamp(16px, 1.6vw, 19px); color: var(--ink-2); max-width: 66ch; }
+.note { display: inline-flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; font-size: 13px; color: var(--warn); background: var(--warn-bg); padding: 6px 12px; border-radius: 999px; }
+.crmlink { width: fit-content; font-weight: 600; color: var(--c1); text-decoration: none; font-size: 15px; }
+.crmlink:hover { text-decoration: underline; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 18px 16px; display: grid; gap: 6px; align-content: start; }
+.kpi .v { font-family: var(--f-display); font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; letter-spacing: -.01em; }
+.kpi .v.bad { color: var(--c3); }
+.kpi .d { font-size: 13.5px; color: var(--ink-2); }
+
+
+:root { --todo-bg: #e9ecf1; --todo-ink: #44546f; --todo-bd: #c7ced9; --prog-bg: #e3eeff; --prog-ink: #0b57c9; --prog-bd: #9cc0f5;
+  --done-bg: #dcf5e7; --done-ink: #12704a; --done-bd: #94d8b4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --todo-bg: #262e3b; --todo-ink: #c3cbd8; --todo-bd: #3c4658;
+  --prog-bg: #13284a; --prog-ink: #8ab8ff; --prog-bd: #2b5ba3; --done-bg: #10332a; --done-ink: #6fdcaa; --done-bd: #23714f; } }
+.hero { padding-block: 40px 20px; }
+.sec { padding-block: 28px; border-top: 1px solid var(--line); scroll-margin-top: 64px; display: grid; gap: 16px; }
+.sec h2 { font-family: var(--f-display); font-size: clamp(22px, 3vw, 30px); font-weight: 700; letter-spacing: -.01em; }
+.insight { font-size: 16px; color: var(--ink-2); max-width: 78ch; }
+.canvas { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow-x: auto; padding: 16px; }
+.wf { display: block; min-width: 860px; width: 100%; height: auto; font-family: var(--f-body); }
+.wf .node rect { stroke-width: 1.5; }
+.wf .node text { font-size: 12.5px; font-weight: 700; letter-spacing: .03em; }
+.wf .todo rect { fill: var(--todo-bg); stroke: var(--todo-bd); } .wf .todo text { fill: var(--todo-ink); }
+.wf .prog rect { fill: var(--prog-bg); stroke: var(--prog-bd); } .wf .prog text { fill: var(--prog-ink); }
+.wf .done rect { fill: var(--done-bg); stroke: var(--done-bd); } .wf .done text { fill: var(--done-ink); }
+.wf .edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.wf .ahp { fill: var(--muted); }
+.wf .el { font-size: 11.5px; fill: var(--ink-2); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.hint { font-size: 13px; color: var(--muted); display: none; }
+@media (max-width: 900px) { .hint { display: block; } }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; border: 1px solid; white-space: nowrap; }
+.pill.todo { background: var(--todo-bg); color: var(--todo-ink); border-color: var(--todo-bd); }
+.pill.prog { background: var(--prog-bg); color: var(--prog-ink); border-color: var(--prog-bd); }
+.pill.done { background: var(--done-bg); color: var(--done-ink); border-color: var(--done-bd); }
+.legend .pill { text-transform: none; letter-spacing: 0; font-weight: 600; }
+.howto { font-size: 14px; color: var(--ink-2); background: var(--surface-2); border-radius: 10px; padding: 12px 14px; max-width: 90ch; }
+.tbl { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow-x: auto; }
+.tbl table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 560px; }
+.tbl th, .tbl td { padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl th { font-size: 12px; font-family: var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.tbl td:first-child, .tbl td:nth-child(2) { white-space: nowrap; }
+.tbl tr:last-child td { border-bottom: 0; }
+.hyps { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; align-items: start; }
+.hyp { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: grid; gap: 12px; }
+.hyp .hh { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.hyp .hid { font-family: var(--f-mono); font-weight: 600; font-size: 13px; background: var(--c1-t); color: var(--c1); padding: 2px 8px; border-radius: 6px; }
+.hyp .seg { font-weight: 600; flex: 1; min-width: 0; }
+.hyp .ice { font-family: var(--f-mono); font-size: 12.5px; color: var(--ink-2); border: 1px solid var(--line); padding: 2px 8px; border-radius: 999px; }
+.hyp dl { margin: 0; display: grid; gap: 6px; font-size: 14.5px; color: var(--ink-2); }
+.hyp dt { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-top: 4px; }
+.hyp dd { margin: 0; }
+.board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+.col { background: var(--surface-2); border-radius: var(--r); padding: 10px; display: grid; gap: 8px; align-content: start; }
+.col h3 { font-size: 12px; font-family: var(--f-mono); text-transform: uppercase; letter-spacing: .05em; display: flex; justify-content: space-between; padding: 4px 6px; border-radius: 6px; }
+.col.todo h3 { color: var(--todo-ink); background: var(--todo-bg); } .col.prog h3 { color: var(--prog-ink); background: var(--prog-bg); } .col.done h3 { color: var(--done-ink); background: var(--done-bg); }
+.col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.col li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: grid; gap: 6px; font-size: 14px; }
+.col li .tk { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); }
+.col li .th { justify-self: start; font-family: var(--f-mono); font-size: 11px; background: var(--c1-t); color: var(--c1); padding: 1px 6px; border-radius: 5px; }
+.col li.empty { background: transparent; border-style: dashed; color: var(--muted); font-size: 13px; text-align: center; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 80ch; }
+.list li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; font-size: 15px; color: var(--ink-2); }
+.list li b { display: block; color: var(--ink); font-weight: 600; }
+.list .n { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-family: var(--f-mono); font-size: 13px; font-weight: 600; }
+.list .n.fix { background: var(--good-bg); color: var(--good); }
+footer { padding-block: 24px 40px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+@media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .hyps { grid-template-columns: minmax(0, 1fr); } .tbl th, .tbl td { padding: 9px 10px; } }
+/* sprint-backlog specifics */
+:root { --r1: var(--c1); --r1-t: var(--c1-t); --r2: #11815a; --r2-t: #e0f4ea; --r3: #c4511f; --r3-t: var(--c3-t); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --r2: #4fd09b; --r2-t: #123327; --r3: #f08a5d; } }
+.pdf { width: fit-content; font-weight: 600; color: var(--c1); text-decoration: none; font-size: 15px; }
+.pdf:hover { text-decoration: underline; }
+.bul { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--ink-2); max-width: 80ch; }
+.formula { font-family: var(--f-mono); font-size: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow-x: auto; white-space: nowrap; }
+.mgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.mcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 6px; align-content: start; }
+.mcard.main { border-color: var(--c1); background: var(--c1-t); }
+.mcard b { font-size: 16px; }
+.mcard span:last-child { color: var(--ink-2); font-size: 14.5px; }
+.oid { font-family: var(--f-mono); font-size: 12px; font-weight: 600; color: var(--muted); margin-right: 4px; }
+.tbl.wrapcells td:first-child, .tbl.wrapcells td:nth-child(2) { white-space: normal; }
+.tbl td.num { white-space: nowrap; }
+.tbl td.dep { font-family: var(--f-mono); font-size: 12.5px; white-space: nowrap; color: var(--ink-2); }
+.tbl tr.tot td { font-weight: 700; }
+.small { font-size: 13px; color: var(--muted); }
+.hyp .ht { font-size: 15px; color: var(--ink); }
+.hyp dd.ok { color: var(--good); }
+.hyp dd.kill { color: var(--c3); }
+.sp { display: inline-grid; place-items: center; min-width: 26px; height: 24px; padding: 0 6px; border-radius: 7px; background: var(--surface-2); font-family: var(--f-mono); font-size: 12.5px; font-weight: 600; }
+.tid { display: inline-block; font-family: var(--f-mono); font-size: 12px; font-weight: 600; padding: 2px 7px; border-radius: 6px; white-space: nowrap; margin: 1px 0; }
+.tid.r1 { background: var(--r1-t); color: var(--r1); } .tid.r2 { background: var(--r2-t); color: var(--r2); } .tid.r3 { background: var(--r3-t); color: var(--r3); }
+.rdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 0; }
+.rdot.r1 { background: var(--r1); } .rdot.r2 { background: var(--r2); } .rdot.r3 { background: var(--r3); }
+.roles { display: grid; gap: 20px; }
+.role { display: grid; gap: 8px; }
+.role h3 { font-size: 17px; font-weight: 700; }
+.js { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.js summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px; }
+.js summary::-webkit-details-marker { display: none; }
+.js summary::after { content: "+"; margin-left: auto; font-family: var(--f-mono); color: var(--muted); }
+.js[open] summary::after { content: "−"; }
+.js .jt { font-weight: 600; flex: 1 1 220px; min-width: 0; }
+.js .jm { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.js dl { margin: 0; padding: 0 14px 14px; display: grid; gap: 4px; font-size: 14.5px; color: var(--ink-2); }
+.js dt { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-top: 8px; }
+.js dd { margin: 0; }
+.crit { font-size: 14.5px; background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 12px 14px; max-width: 90ch; }
+.list .n { background: var(--c1-t); color: var(--c1); }
+.list li { align-items: start; }
+.src { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 14px; color: var(--ink-2); }
+.src a { color: var(--c1); }
+h3.sub { font-size: 18px; font-weight: 700; margin-top: 8px; }
+@media (max-width: 700px) { .mgrid { grid-template-columns: minmax(0, 1fr); } }
+
+/* prioritisation case specifics */
+.links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.imp { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; font-family: var(--f-mono); font-size: 12.5px; font-weight: 700; }
+.imp.i5 { background: var(--c1); color: #fff; } .imp.i4 { background: var(--c1-t); color: var(--c1); border: 1px solid var(--c1); }
+.imp.i3 { background: var(--c1-t); color: var(--c1); } .imp.i2 { background: var(--surface-2); color: var(--ink-2); } .imp.i1 { background: var(--surface-2); color: var(--muted); }
+.pr::before { display: inline-block; width: 16px; text-align: center; font-weight: 800; font-family: var(--f-mono); }
+.pr[data-p="Highest"]::before { content: "⇈"; color: #d1372e; } .pr[data-p="High"]::before { content: "↑"; color: #e2553a; }
+.pr[data-p="Medium"]::before { content: "="; color: #d89a00; } .pr[data-p="Low"]::before { content: "↓"; color: #2a78d6; }
+.pr[data-p="Lowest"]::before { content: "⇊"; color: #2a78d6; }
+.jsx { font-size: 13.5px; color: var(--ink-2); }
+.tbl td.why { font-size: 13.5px; color: var(--ink-2); min-width: 200px; }
+.tbl.mx table { min-width: 900px; }
+.tbl.mx td:nth-child(2) { white-space: normal; min-width: 340px; }
+/* Jira-style mock */
+.jira { --j-bg: #ffffff; --j-side: #f7f8f9; --j-line: #dcdfe4; --j-ink: #172b4d; --j-sub: #626f86; --j-blue: #0c66e4; --j-blue-t: #e9f2ff; --j-hover: #f1f2f4;
+  background: var(--j-bg); color: var(--j-ink); border: 1px solid var(--j-line); border-radius: var(--r); overflow: hidden; font-size: 14px; position: relative; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .jira { --j-bg: #1d2125; --j-side: #22272b; --j-line: #38414a; --j-ink: #dee4ea; --j-sub: #9fadbc; --j-blue: #579dff; --j-blue-t: #1c2b41; --j-hover: #282e33; } }
+:root[data-theme="dark"] .jira { --j-bg: #1d2125; --j-side: #22272b; --j-line: #38414a; --j-ink: #dee4ea; --j-sub: #9fadbc; --j-blue: #579dff; --j-blue-t: #1c2b41; --j-hover: #282e33; }
+.jira .jbar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--j-line); background: var(--j-side); font-size: 12.5px; color: var(--j-sub); }
+.jira .jbar .dot { width: 22px; height: 22px; border-radius: 6px; background: var(--j-blue); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 12px; }
+.jira .jbar .mock { margin-left: auto; font-family: var(--f-mono); font-size: 11px; border: 1px dashed var(--j-sub); border-radius: 999px; padding: 2px 8px; }
+.jira .jhead { padding: 14px 16px 6px; display: grid; gap: 4px; }
+.jira .crumb { font-size: 12.5px; color: var(--j-sub); }
+.jira h3 { font-size: 22px; font-weight: 600; }
+.jira .jtools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 16px 12px; }
+.jira input[type=search] { border: 2px solid var(--j-line); background: var(--j-bg); color: var(--j-ink); border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 14px; width: 210px; max-width: 100%; }
+.jira input[type=search]:focus { border-color: var(--j-blue); outline: none; }
+.jira .chip { border: 1px solid var(--j-line); background: var(--j-bg); color: var(--j-ink); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.jira .chip[aria-pressed=true] { background: var(--j-blue-t); border-color: var(--j-blue); color: var(--j-blue); font-weight: 600; }
+.jira select { border: 1px solid var(--j-line); background: var(--j-bg); color: var(--j-ink); border-radius: 6px; padding: 6px 8px; font: inherit; font-size: 13px; }
+.jira .jsort { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--j-sub); }
+.jira .sprint { margin: 0 12px 12px; border-radius: 8px; background: var(--j-side); }
+.jira .shead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; font-size: 13px; }
+.jira .shead b { font-size: 14px; } .jira .shead .cnt { color: var(--j-sub); }
+.jira .tot { margin-left: auto; display: flex; gap: 4px; }
+.jira .tot span { font-family: var(--f-mono); font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--j-line); }
+.jira ul.jl { list-style: none; margin: 0; padding: 0 0 6px; }
+.jira .row { display: grid; grid-template-columns: 18px 74px minmax(0, 1fr) auto auto auto 26px auto; align-items: center; gap: 10px; padding: 7px 12px;
+  background: var(--j-bg); border-top: 1px solid var(--j-line); cursor: pointer; width: 100%; text-align: left; font: inherit; color: inherit; border-left: 0; border-right: 0; border-bottom: 0; }
+.jira .row:hover { background: var(--j-hover); }
+.jira .ty { width: 16px; height: 16px; border-radius: 3px; background: #4bade8; display: grid; place-items: center; }
+.jira .ty::after { content: ""; width: 7px; height: 4px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translate(1px, -1px); }
+.jira .key { font-size: 12.5px; color: var(--j-sub); font-weight: 600; white-space: nowrap; }
+.jira .sum { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jira .epic { font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 1px 6px; border-radius: 3px; background: #dfd8fd; color: #5e4db2; white-space: nowrap; }
+.jira .lbl { font-size: 11px; padding: 1px 6px; border-radius: 3px; border: 1px solid var(--j-line); color: var(--j-sub); white-space: nowrap; }
+.jira .lbl.hide { visibility: hidden; }
+.jira .ji { font-family: var(--f-mono); font-size: 11.5px; font-weight: 700; color: var(--j-blue); white-space: nowrap; }
+.jira .av { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 700; color: #fff; }
+.jira .av.PM { background: #2a78d6; } .jira .av.UXR { background: #11815a; } .jira .av.D { background: #c4511f; }
+.jira .spb { font-family: var(--f-mono); font-size: 12px; font-weight: 600; min-width: 24px; text-align: center; padding: 1px 6px; border-radius: 999px; background: var(--j-line); }
+.jira .empty { padding: 18px; text-align: center; color: var(--j-sub); }
+@media (max-width: 760px) { .jira .row { grid-template-columns: 18px 64px minmax(0, 1fr) 26px auto; } .jira .epic, .jira .lbl, .jira .ji { display: none; } .jira .jsort { margin-left: 0; } }
+.jira .panel { position: absolute; inset: 0 0 0 auto; width: min(460px, 100%); background: var(--j-bg); border-left: 1px solid var(--j-line); box-shadow: -8px 0 24px rgba(9,30,66,.18);
+  overflow-y: auto; padding: 16px 18px 24px; display: none; gap: 12px; align-content: start; }
+.jira .panel.open { display: grid; }
+.jira .panel .ptop { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--j-sub); }
+.jira .panel .x { margin-left: auto; border: 0; background: var(--j-hover); color: var(--j-ink); border-radius: 6px; width: 30px; height: 30px; cursor: pointer; font-size: 16px; }
+.jira .panel h4 { font-size: 19px; font-weight: 600; margin: 0; }
+.jira .panel .st { justify-self: start; font-size: 12px; font-weight: 700; text-transform: uppercase; background: var(--j-hover); padding: 3px 8px; border-radius: 3px; }
+.jira .panel .fl { border: 1px solid var(--j-line); border-radius: 8px; }
+.jira .panel .fl > b { display: block; padding: 8px 12px; border-bottom: 1px solid var(--j-line); font-size: 13px; }
+.jira .panel dl { margin: 0; display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 8px 10px; padding: 10px 12px; font-size: 13.5px; }
+.jira .panel dt { color: var(--j-sub); }
+.jira .panel dd { margin: 0; }
+.jira .panel .tx { font-size: 14px; line-height: 1.5; }
+.jira .panel .tx b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--j-sub); margin: 8px 0 2px; }
+/* map */
+.map { display: grid; grid-template-columns: 28px repeat(5, minmax(0, 1fr)); gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; overflow-x: auto; min-width: 0; }
+.map .cell { min-height: 58px; border-radius: 8px; padding: 6px; display: flex; flex-wrap: wrap; gap: 4px; align-content: flex-start; }
+.map .z-qw { background: var(--good-bg); } .map .z-bb { background: var(--c1-t); } .map .z-fi { background: var(--surface-2); } .map .z-mp { background: var(--c3-t); }
+.map .ax-y, .map .ax-x { font-family: var(--f-mono); font-size: 12px; color: var(--muted); display: grid; place-items: center; }
+.maplegend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13.5px; color: var(--ink-2); }
+.maplegend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.maplegend .qw::before { background: var(--good-bg); border: 1px solid var(--good); } .maplegend .bb::before { background: var(--c1-t); border: 1px solid var(--c1); }
+.maplegend .fi::before { background: var(--surface-2); border: 1px solid var(--muted); } .maplegend .mp::before { background: var(--c3-t); border: 1px solid var(--c3); }
+.list li div b { display: block; }
+</style>
+</head>
+<body>
+
+
+<nav class="nav" aria-label="Разделы кейса">
+  <div class="wrap">
+    <a href="./#ru" class="back">← Все проекты</a>
+    <a href="#scales">Шкалы</a>
+    <a href="#jira">Jira</a>
+    <a href="#matrix">Матрица</a>
+    <a href="#map">Карта</a>
+    <a href="#plan">От ранга к плану</a>
+    <a href="#decisions">Решения</a>
+    <a href="en/jabu-prioritization.html" class="lang">EN</a>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <span class="eyebrow">Учебный кейс · Product Discovery · уровень Hard</span>
+  <h1>Приоритизация Discovery-бэклога <span>· Jabu, YC S21</span></h1>
+  <p class="lead">Продолжение кейса про недельный Discovery-спринт для Jabu — B2B-доставки продуктов в магазины у дома в Намибии, Замбии и ЮАР. Я перенесла все 19 задач в бэклог Jira, оценила каждую по Effort (Story Points) и Impact (1–5), расставила приоритеты по Impact / Effort и проверила, где этот метод ошибается для задач с зависимостями.</p>
+  <span class="note">Учебный план, а не работа внутри Jabu. Бэклог Jira ниже — интерактивная имитация, а не скриншот рабочего пространства.</span>
+  <div class="links">
+    <a class="pdf" href="files/jabu-prioritization-jira.csv" download>CSV для импорта в Jira ↓</a>
+    <a class="pdf" href="jabu-sprint-backlog.html">← Предыдущий шаг: бэклог спринта</a>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><span class="eyebrow">Задач</span><span class="v num">19</span><span class="d">перенесены в бэклог Jira</span></div>
+    <div class="kpi"><span class="eyebrow">Effort</span><span class="v num">62 SP</span><span class="d">по шкале 1 · 2 · 3 · 5 · 8</span></div>
+    <div class="kpi"><span class="eyebrow">Highest</span><span class="v num">3</span><span class="d">Impact / Effort ≥ 1,5</span></div>
+    <div class="kpi"><span class="eyebrow">Режем первыми</span><span class="v num">12 SP</span><span class="d">если ёмкость команды упадёт на 20%</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="sec" id="scales">
+    <h2>Шкалы оценки</h2>
+    <p class="insight">Impact — это не ценность для бизнеса вообще, а вклад задачи в решение спринта: подтвердить или закрыть гипотезы H1–H3 о метрике M1 repeat rate. Effort — Story Points из прошлого шага: объём, неопределённость и зависимости.</p>
+    <div class="tbl wrapcells"><table><thead><tr><th>Impact</th><th>Значение</th><th>Проверочный вопрос</th></tr></thead><tbody><tr><td class="num"><span class="imp i5">5</span></td><td><b>Без задачи решение по гипотезам в пятницу невозможно</b></td><td>Если её убрать, спринт закончится без ответа «да / нет»?</td></tr><tr><td class="num"><span class="imp i4">4</span></td><td><b>Даёт прямые доказательства за или против гипотезы</b></td><td>Меняет ли её результат решение по H1, H2 или H3?</td></tr><tr><td class="num"><span class="imp i3">3</span></td><td><b>Снижает риск или готовит важный вход для другой задачи</b></td><td>Станет ли без неё другая задача заметно хуже?</td></tr><tr><td class="num"><span class="imp i2">2</span></td><td><b>Ускоряет работу команды или улучшает качество</b></td><td>Это про «как», а не про «что решаем»?</td></tr><tr><td class="num"><span class="imp i1">1</span></td><td><b>Коммуникация, полезно, но необязательно</b></td><td>Спринт обойдётся без неё без потерь для решения?</td></tr></tbody></table></div>
+    <h3 class="sub">Приоритет в Jira</h3>
+    <div class="tbl"><table><thead><tr><th>Impact / Effort</th><th>Приоритет</th><th>Задач</th></tr></thead><tbody><tr><td class="num">≥ 1,5</td><td><span class="pr" data-p="Highest"></span> Highest</td><td class="num">3</td></tr><tr><td class="num">1,25–1,49</td><td><span class="pr" data-p="High"></span> High</td><td class="num">6</td></tr><tr><td class="num">1,0–1,24</td><td><span class="pr" data-p="Medium"></span> Medium</td><td class="num">7</td></tr><tr><td class="num">0,6–0,99</td><td><span class="pr" data-p="Low"></span> Low</td><td class="num">2</td></tr><tr><td class="num">< 0,6</td><td><span class="pr" data-p="Lowest"></span> Lowest</td><td class="num">1</td></tr></tbody></table></div>
+    <p class="small">При равном соотношении выше стоит задача с бо́льшим Impact, затем — с меньшим Effort.</p>
+  </section>
+
+  <section class="sec" id="jira">
+    <h2>Бэклог в Jira</h2>
+    <p class="insight">Все 19 задач заведены как Task в одном спринте. Story Points — стандартное поле, Impact — пользовательское поле (число 1–5), приоритет выставлен по Impact / Effort, а порядок в бэклоге (rank) — по тому же соотношению. Эпики — гипотезы H1–H3. Нажмите на задачу, чтобы открыть карточку; переключите сортировку, чтобы сравнить ранг с порядком выполнения.</p>
+    <div class="jira" id="jira-app">
+      <div class="jbar"><span class="dot">J</span><span>Jabu Discovery</span><span class="mock">Интерактивная имитация интерфейса</span></div>
+      <div class="jhead"><span class="crumb">Проекты / Jabu Discovery</span><h3>Бэклог</h3></div>
+      <div class="jtools">
+        <input type="search" id="jq" placeholder="Поиск по бэклогу" aria-label="Поиск по бэклогу">
+        <button class="chip" data-role="" aria-pressed="true">Все</button>
+        <button class="chip" data-role="PM" aria-pressed="false">PM</button>
+        <button class="chip" data-role="UXR" aria-pressed="false">UXR</button>
+        <button class="chip" data-role="D" aria-pressed="false">Design</button>
+        <label class="jsort">Сортировка
+          <select id="js"><option value="rank">Ранг: Impact / Effort</option><option value="day">Порядок выполнения</option><option value="sp">Story Points</option></select>
+        </label>
+      </div>
+      <div class="sprint">
+        <div class="shead"><b>JABU Спринт 1 · Discovery</b><span class="cnt" id="jc"></span><span class="tot"><span id="jsp"></span></span></div>
+        <ul class="jl" id="jl"></ul>
+      </div>
+      <aside class="panel" id="jp" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section class="sec" id="matrix">
+    <h2>Матрица Impact / Effort</h2>
+    <p class="insight">Та же оценка отдельно от Jira: Job Story, Impact, Effort и их отношение, по убыванию. Значения посчитаны скриптом, а не вручную.</p>
+    <div class="tbl mx"><table><thead><tr><th>#</th><th>Job Story</th><th>Impact</th><th>Effort</th><th>Impact / Effort</th><th>Приоритет</th><th>Почему такой Impact</th></tr></thead><tbody><tr><td class="num">1</td><td><span class="tid r3">D-7</span> <b>Офлайн-карточки прототипов</b><br><span class="jsx">Когда интервью проходит в магазине без стабильного интернета, я хочу распечатать ключевые экраны трёх прототипов карточками, чтобы концепт-тест не сорвался из-за связи.</span></td><td class="num"><span class="imp i2">2</span></td><td class="num"><span class="sp">1</span></td><td class="num"><b>2,00</b></td><td><span class="pr" data-p="Highest"></span> Highest</td><td class="why">Позволяет тестировать прототипы в магазине без интернета.</td></tr><tr><td class="num">2</td><td><span class="tid r1">PM-1</span> <b>Дерево метрик, OST и правила решений</b><br><span class="jsx">Когда я, как продакт, начинаю недельный спринт с шестью гипотезами, я хочу связать их с деревом метрик и заранее записать для трёх приоритетных критерии успеха и отказа, чтобы в пятницу решение принималось по правилам, а не по впечатлениям.</span></td><td class="num"><span class="imp i5">5</span></td><td class="num"><span class="sp">3</span></td><td class="num"><b>1,67</b></td><td><span class="pr" data-p="Highest"></span> Highest</td><td class="why">Без заранее записанных правил выбор в пятницу будет по впечатлениям; от неё зависят все задачи.</td></tr><tr><td class="num">3</td><td><span class="tid r1">PM-5</span> <b>Осуществимость заказа в WhatsApp</b><br><span class="jsx">Когда я, как продакт, рассматриваю повтор заказа в WhatsApp, я хочу за один созвон с техлидом оценить ограничения WhatsApp Business API, стоимость сообщений и связь с корзиной, чтобы не показывать клиентам решение, которое нельзя или слишком дорого сделать.</span></td><td class="num"><span class="imp i3">3</span></td><td class="num"><span class="sp">2</span></td><td class="num"><b>1,50</b></td><td><span class="pr" data-p="Highest"></span> Highest</td><td class="why">Закрывает риск осуществимости H3, но не даёт данных о спросе.</td></tr><tr><td class="num">4</td><td><span class="tid r1">PM-3</span> <b>Воронка существующего кредита</b><br><span class="jsx">Когда я, как продакт, знаю, что кредит уже есть, но не знаю, почему им мало пользуются, я хочу построить воронку «имеет право → видел предложение → взял → вернул вовремя», чтобы понять, где теряются магазины, и не тестировать кредит в корзине вслепую.</span></td><td class="num"><span class="imp i4">4</span></td><td class="num"><span class="sp">3</span></td><td class="num"><b>1,33</b></td><td><span class="pr" data-p="High"></span> High</td><td class="why">Показывает, где магазины теряются в кредите; без неё прототип H2 делается вслепую.</td></tr><tr><td class="num">5</td><td><span class="tid r1">PM-4</span> <b>Интервью с людьми из поля</b><br><span class="jsx">Когда я, как продакт, готовлюсь к интервью с клиентами, я хочу поговорить с 5–6 людьми из поля — агентами, диспетчерами, кредитной командой и поддержкой в WhatsApp, — чтобы собрать уже известные причины оттока и ограничения операций и не тратить интервью с клиентами на то, что компания уже знает.</span></td><td class="num"><span class="imp i4">4</span></td><td class="num"><span class="sp">3</span></td><td class="num"><b>1,33</b></td><td><span class="pr" data-p="High"></span> High</td><td class="why">Отсекает уже известные причины оттока до интервью — интервью тратятся на новое.</td></tr><tr><td class="num">6</td><td><span class="tid r1">PM-7</span> <b>Синтез, decision log и демо</b><br><span class="jsx">Когда спринт заканчивается, я хочу свести данные, интервью и реакцию на прототипы в decision log «что узнали → что решили» и провести демо для CEO, чтобы по каждой гипотезе было решение Go / Pivot / Kill с доказательствами.</span></td><td class="num"><span class="imp i4">4</span></td><td class="num"><span class="sp">3</span></td><td class="num"><b>1,33</b></td><td><span class="pr" data-p="High"></span> High</td><td class="why">Превращает находки в решение и decision log — это и есть результат спринта.</td></tr><tr><td class="num">7</td><td><span class="tid r2">UXR-1</span> <b>План исследования и гайд интервью</b><br><span class="jsx">Когда я, как исследователь, получаю три гипотезы и причины оттока от стейкхолдеров, я хочу написать JTBD-гайд — как магазин закупается сейчас, что ломается, как платит, — где вопросы о прошлом опыте идут до показа прототипов, чтобы интервью проверяли гипотезы, а не подтверждали их.</span></td><td class="num"><span class="imp i4">4</span></td><td class="num"><span class="sp">3</span></td><td class="num"><b>1,33</b></td><td><span class="pr" data-p="High"></span> High</td><td class="why">Качество гайда определяет качество всех интервью.</td></tr><tr><td class="num">8</td><td><span class="tid r2">UXR-4</span> <b>Концепт-тест прототипов</b><br><span class="jsx">Когда дизайнер готовит прототипы, я хочу в конце 5–6 интервью показать их по одному и попросить выполнить задачу — выбрать окно доставки, взять кредит в корзине, повторить заказ в WhatsApp, — чтобы увидеть, понимают ли владельцы решение без объяснений.</span></td><td class="num"><span class="imp i4">4</span></td><td class="num"><span class="sp">3</span></td><td class="num"><b>1,33</b></td><td><span class="pr" data-p="High"></span> High</td><td class="why">Проверяет реакцию на решения H1–H3 до разработки.</td></tr><tr><td class="num">9</td><td><span class="tid r3">D-5</span> <b>Прототип окна доставки и предупреждения о нехватке</b><br><span class="jsx">Когда магазин ждёт товар для полок, я хочу спроектировать выбор окна доставки при заказе и сообщение «2 товара закончились — заменить или убрать?» до отгрузки, чтобы проверить, снижает ли предсказуемость страх остаться с пустыми полками.</span></td><td class="num"><span class="imp i4">4</span></td><td class="num"><span class="sp">3</span></td><td class="num"><b>1,33</b></td><td><span class="pr" data-p="High"></span> High</td><td class="why">Стимул для H1 — гипотезы с наибольшим ICE.</td></tr><tr><td class="num">10</td><td><span class="tid r1">PM-2</span> <b>Когорты retention и надёжность доставки</b><br><span class="jsx">Когда я, как продакт, предполагаю, что магазины уходят из-за неполных и поздних доставок, я хочу сравнить повторные заказы у магазинов с идеальной и проблемной первой доставкой по трём странам, чтобы подтвердить или закрыть H1 на данных и дать исследователю сегменты для рекрутинга.</span></td><td class="num"><span class="imp i5">5</span></td><td class="num"><span class="sp">5</span></td><td class="num"><b>1,00</b></td><td><span class="pr" data-p="Medium"></span> Medium</td><td class="why">Единственная проверка H1 на реальных данных и источник сегментов для рекрутинга.</td></tr><tr><td class="num">11</td><td><span class="tid r2">UXR-3</span> <b>Глубинные интервью</b><br><span class="jsx">Когда респонденты набраны, я хочу провести 10 интервью по 45 минут — часть в магазине, наблюдая, как владелец проверяет остатки и заказывает, — чтобы найти реальные причины, почему первый заказ не стал привычкой.</span></td><td class="num"><span class="imp i5">5</span></td><td class="num"><span class="sp">5</span></td><td class="num"><b>1,00</b></td><td><span class="pr" data-p="Medium"></span> Medium</td><td class="why">Главный источник доказательств сразу по трём гипотезам.</td></tr><tr><td class="num">12</td><td><span class="tid r2">UXR-5</span> <b>Синтез: affinity map, jobs, CJM, OST</b><br><span class="jsx">Когда собраны интервью и концепт-тесты, я хочу разложить наблюдения в affinity map, выделить 3–5 jobs, построить карту пути закупки и обновить OST, чтобы команда решала по фактам и увидела возможности, о которых мы не знали.</span></td><td class="num"><span class="imp i5">5</span></td><td class="num"><span class="sp">5</span></td><td class="num"><b>1,00</b></td><td><span class="pr" data-p="Medium"></span> Medium</td><td class="why">Сводит все данные в ответ «да / нет» по каждой гипотезе.</td></tr><tr><td class="num">13</td><td><span class="tid r1">PM-6</span> <b>Карточки экспериментов на спринт 2</b><br><span class="jsx">Когда к четвергу станет понятно, какие гипотезы живы, я хочу описать для каждой эксперимент — пилот окна доставки на одном маршруте, fake door кредита в корзине, ручной повтор заказа в WhatsApp на 30 магазинах — с выборкой, сроком и порогом, чтобы спринт 2 начался с запуска, а не с планирования.</span></td><td class="num"><span class="imp i3">3</span></td><td class="num"><span class="sp">3</span></td><td class="num"><b>1,00</b></td><td><span class="pr" data-p="Medium"></span> Medium</td><td class="why">Ускоряет старт спринта 2, но на решение этой недели не влияет.</td></tr><tr><td class="num">14</td><td><span class="tid r3">D-1</span> <b>Аудит флоу заказа и кредита</b><br><span class="jsx">Когда я, как дизайнер, хочу понять, где приложение мешает повторному заказу, я хочу пройти путь «каталог → корзина → кредит → оплата → отслеживание» на бюджетном Android с медленным интернетом, чтобы найти проблемы, которые объясняют отток помимо наших гипотез.</span></td><td class="num"><span class="imp i3">3</span></td><td class="num"><span class="sp">3</span></td><td class="num"><b>1,00</b></td><td><span class="pr" data-p="Medium"></span> Medium</td><td class="why">Даёт карту барьеров в текущем флоу, но без голоса клиентов.</td></tr><tr><td class="num">15</td><td><span class="tid r3">D-3</span> <b>Прототип «кредит в корзине»</b><br><span class="jsx">Когда магазину не хватает денег на нужную партию, я хочу показать в корзине «Оплатить через 7 дней» со стоимостью в деньгах и датой платежа, чтобы проверить, понимают ли владельцы условия с первого прочтения.</span></td><td class="num"><span class="imp i3">3</span></td><td class="num"><span class="sp">3</span></td><td class="num"><b>1,00</b></td><td><span class="pr" data-p="Medium"></span> Medium</td><td class="why">Стимул для концепт-теста H2; ценность зависит от воронки PM-3.</td></tr><tr><td class="num">16</td><td><span class="tid r3">D-2</span> <b>Наблюдение на интервью</b><br><span class="jsx">Когда исследователь проводит интервью, я хочу присутствовать на трёх из них, включая визит в магазин, чтобы проектировать под реальный контекст — шум, очередь у кассы, старый телефон, — а не под офис.</span></td><td class="num"><span class="imp i2">2</span></td><td class="num"><span class="sp">2</span></td><td class="num"><b>1,00</b></td><td><span class="pr" data-p="Medium"></span> Medium</td><td class="why">Дизайнер слышит клиентов сам — меньше потерь при передаче, но новых данных нет.</td></tr><tr><td class="num">17</td><td><span class="tid r2">UXR-2</span> <b>Рекрутинг респондентов</b><br><span class="jsx">Когда мне, как исследователю, нужно поговорить с владельцами, которые весь день в магазине и часто без стабильной связи, я хочу набрать 12 человек из трёх сегментов — заказывают регулярно, ушли после 1–2 заказов, брали кредит — через агентов и WhatsApp, с переводчиками и вознаграждением, чтобы провести 10 интервью на этой неделе с запасом на неявки.</span></td><td class="num"><span class="imp i4">4</span></td><td class="num"><span class="sp">5</span></td><td class="num"><b>0,80</b></td><td><span class="pr" data-p="Low"></span> Low</td><td class="why">Без респондентов нет интервью, но сама задача доказательств не даёт.</td></tr><tr><td class="num">18</td><td><span class="tid r3">D-4</span> <b>Прототип повтора заказа в WhatsApp</b><br><span class="jsx">Когда владельцу нужно пополнить те же товары, что и в прошлый раз, я хочу спроектировать диалог в WhatsApp: «повторить заказ» → изменить количество → подтвердить → оплатить, — чтобы проверить, справится ли владелец без приложения.</span></td><td class="num"><span class="imp i3">3</span></td><td class="num"><span class="sp">5</span></td><td class="num"><b>0,60</b></td><td><span class="pr" data-p="Low"></span> Low</td><td class="why">Стимул для концепт-теста H3; H3 частично проверяют PM-5 и интервью.</td></tr><tr><td class="num">19</td><td><span class="tid r3">D-6</span> <b>Визуализация для демо</b><br><span class="jsx">Когда исследователь закончит синтез, я хочу оформить карту пути и OST в виде «сейчас / с решением», чтобы CEO за 10 минут увидел проблемы и решения.</span></td><td class="num"><span class="imp i1">1</span></td><td class="num"><span class="sp">2</span></td><td class="num"><b>0,50</b></td><td><span class="pr" data-p="Lowest"></span> Lowest</td><td class="why">Помогает презентации, на решение не влияет.</td></tr></tbody></table></div>
+  </section>
+
+  <section class="sec" id="map">
+    <h2>Карта Impact × Effort</h2>
+    <p class="insight">Четыре зоны: быстрые победы (высокий Impact, Effort ≤ 3), крупные ставки (высокий Impact, Effort ≥ 5), мелкие задачи и дорогие задачи с низкой отдачей. Высокий Impact — 4 и 5.</p>
+    <div class="maplegend"><span class="qw">Быстрые победы</span><span class="bb">Крупные ставки</span><span class="fi">Мелкие задачи</span><span class="mp">Дорого и мало отдачи</span></div>
+    <p class="small">Impact ↑ · Effort (SP) →</p>
+    <div class="map"><div class="ax-y num">5</div><div class="cell z-qw"></div><div class="cell z-qw"></div><div class="cell z-qw"><span class="tid r1" title="Дерево метрик, OST и правила решений">PM-1</span></div><div class="cell z-bb"><span class="tid r1" title="Когорты retention и надёжность доставки">PM-2</span><span class="tid r2" title="Глубинные интервью">UXR-3</span><span class="tid r2" title="Синтез: affinity map, jobs, CJM, OST">UXR-5</span></div><div class="cell z-bb"></div><div class="ax-y num">4</div><div class="cell z-qw"></div><div class="cell z-qw"></div><div class="cell z-qw"><span class="tid r1" title="Воронка существующего кредита">PM-3</span><span class="tid r1" title="Интервью с людьми из поля">PM-4</span><span class="tid r1" title="Синтез, decision log и демо">PM-7</span><span class="tid r2" title="План исследования и гайд интервью">UXR-1</span><span class="tid r2" title="Концепт-тест прототипов">UXR-4</span><span class="tid r3" title="Прототип окна доставки и предупреждения о нехватке">D-5</span></div><div class="cell z-bb"><span class="tid r2" title="Рекрутинг респондентов">UXR-2</span></div><div class="cell z-bb"></div><div class="ax-y num">3</div><div class="cell z-fi"></div><div class="cell z-fi"><span class="tid r1" title="Осуществимость заказа в WhatsApp">PM-5</span></div><div class="cell z-fi"><span class="tid r1" title="Карточки экспериментов на спринт 2">PM-6</span><span class="tid r3" title="Аудит флоу заказа и кредита">D-1</span><span class="tid r3" title="Прототип «кредит в корзине»">D-3</span></div><div class="cell z-mp"><span class="tid r3" title="Прототип повтора заказа в WhatsApp">D-4</span></div><div class="cell z-mp"></div><div class="ax-y num">2</div><div class="cell z-fi"><span class="tid r3" title="Офлайн-карточки прототипов">D-7</span></div><div class="cell z-fi"><span class="tid r3" title="Наблюдение на интервью">D-2</span></div><div class="cell z-fi"></div><div class="cell z-mp"></div><div class="cell z-mp"></div><div class="ax-y num">1</div><div class="cell z-fi"></div><div class="cell z-fi"><span class="tid r3" title="Визуализация для демо">D-6</span></div><div class="cell z-fi"></div><div class="cell z-mp"></div><div class="cell z-mp"></div><div></div><div class="ax-x num">1</div><div class="ax-x num">2</div><div class="ax-x num">3</div><div class="ax-x num">5</div><div class="ax-x num">8</div></div>
+  </section>
+
+  <section class="sec" id="plan">
+    <h2>От ранга к плану: где Impact × Effort ошибается</h2>
+    <p class="insight">Метод оценивает отдачу на один Story Point, но не видит зависимостей. Поэтому ранг в Jira отвечает на вопрос «что ценнее на единицу усилий», а порядок работ по-прежнему задаёт критический путь. Ниже — три места, где эти ответы расходятся, и что я с этим сделала.</p>
+    <ul class="list"><li><span class="n">1</span><div><b>D-7 стоит в ранге первой (2,00), хотя её нельзя начать раньше четверга.</b>1 SP делит любой Impact почти без потерь: мелкие задачи всплывают наверх. Высокий ранг значит «дёшево и полезно», а не «делать первой» — в плане D-7 остаётся в четверг после D-3–D-5.</div></li><li><span class="n">2</span><div><b>Глубинные интервью UXR-3 получают лишь Medium (1,00).</b>Effort 5 честно отражает объём, но без интервью спринт не даёт ответа. Задачи критического пути помечены в Jira меткой critical-path и не режутся, какой бы ни был ранг.</div></li><li><span class="n">3</span><div><b>Рекрутинг UXR-2 — Low (0,80), но от него зависят все интервью.</b>Низкий ранг — сигнал не отменить задачу, а удешевить её: рекрутить через полевых агентов из PM-4 и списки из PM-2, а не с нуля.</div></li></ul>
+    <h3 class="sub">Что режем, если ёмкость упадёт на 20% (−12 SP)</h3>
+    <p class="small">Идём снизу ранга и пропускаем задачи критического пути — без них спринт не даст решения.</p>
+    <div class="tbl wrapcells"><table><thead><tr><th>Задача</th><th>Impact / Effort</th><th>SP</th><th>Решение</th></tr></thead><tbody><tr><td><span class="tid r3">D-6</span> Визуализация для демо</td><td class="num">0,50</td><td class="num"><span class="sp">2</span></td><td>Убираем: демо собираем из артефактов синтеза.</td></tr><tr><td><span class="tid r3">D-4</span> Прототип повтора заказа в WhatsApp</td><td class="num">0,60</td><td class="num"><span class="sp">5</span></td><td>Убираем: H3 проверяем интервью и оценкой осуществимости PM-5, без прототипа.</td></tr><tr><td><span class="tid r2">UXR-2</span> Рекрутинг респондентов</td><td class="num">0,80</td><td class="num"><span class="sp">5</span></td><td>Оставляем — критический путь, но удешевляем через агентов.</td></tr><tr><td><span class="tid r3">D-2</span> Наблюдение на интервью</td><td class="num">1,00</td><td class="num"><span class="sp">2</span></td><td>Убираем: дизайнер смотрит записи интервью вместо живого участия.</td></tr><tr><td><span class="tid r3">D-1</span> Аудит флоу заказа и кредита</td><td class="num">1,00</td><td class="num"><span class="sp">3</span></td><td>Убираем: аудит флоу переносим в спринт 2.</td></tr></tbody></table></div>
+  </section>
+
+  <section class="sec" id="decisions">
+    <h2>Как принимались решения</h2>
+    <ul class="list"><li><span class="n">1</span><div><b>Оценивала существующий бэклог, а не новый</b>Перенесла в Jira все 19 задач из прошлого шага с теми же Story Points: так видно, как меняется картина, когда к оценке усилий добавляется ценность.</div></li><li><span class="n">2</span><div><b>Привязала Impact к решению спринта</b>«Важность вообще» оценивается по ощущениям. Вопрос «меняет ли результат решение по H1–H3» даёт одинаковую оценку у разных людей.</div></li><li><span class="n">3</span><div><b>Разделила приоритет и порядок</b>Priority и rank в Jira — по Impact / Effort, порядок выполнения — по критическому пути. Метка critical-path защищает задачи, без которых спринт не даст ответа.</div></li><li><span class="n">4</span><div><b>Использовала ранг для сокращения объёма</b>Главная польза метода в спринте — быстро решить, что убрать при нехватке людей или времени, не споря заново о каждой задаче.</div></li></ul>
+  </section>
+</main>
+<footer class="wrap">Учебный кейс курса Product Management. Jabu — реальная компания из Y Combinator (S21), но задачи, оценки и приоритеты здесь — мой учебный план, а не данные компании. Jira — товарный знак Atlassian; макет на странице не связан с Atlassian.</footer>
+
+<script>
+(function () {
+  var D = {"rows": [{"k": "JABU-19", "id": "D-7", "t": "Офлайн-карточки прототипов", "h": "H1–H3", "sp": 1, "imp": 2, "r": "2,00", "rv": 2.0, "p": "Highest", "rank": 1, "day": 3, "when": "Чт", "dep": "D-3, D-4, D-5 → UXR-4", "s": "Когда интервью проходит в магазине без стабильного интернета, я хочу распечатать ключевые экраны трёх прототипов карточками, чтобы концепт-тест не сорвался из-за связи.", "d": "PDF для печати.", "w": "Позволяет тестировать прототипы в магазине без интернета.", "c": false, "role": "D"}, {"k": "JABU-1", "id": "PM-1", "t": "Дерево метрик, OST и правила решений", "h": "H1–H3", "sp": 3, "imp": 5, "r": "1,67", "rv": 1.67, "p": "Highest", "rank": 2, "day": 0, "when": "Пн", "dep": "—", "s": "Когда я, как продакт, начинаю недельный спринт с шестью гипотезами, я хочу связать их с деревом метрик и заранее записать для трёх приоритетных критерии успеха и отказа, чтобы в пятницу решение принималось по правилам, а не по впечатлениям.", "d": "Дерево метрик и OST на одной странице; критерии успеха и отказа согласованы с CEO.", "w": "Без заранее записанных правил выбор в пятницу будет по впечатлениям; от неё зависят все задачи.", "c": true, "role": "PM"}, {"k": "JABU-5", "id": "PM-5", "t": "Осуществимость заказа в WhatsApp", "h": "H3", "sp": 2, "imp": 3, "r": "1,50", "rv": 1.5, "p": "Highest", "rank": 3, "day": 1, "when": "Вт", "dep": "→ D-4", "s": "Когда я, как продакт, рассматриваю повтор заказа в WhatsApp, я хочу за один созвон с техлидом оценить ограничения WhatsApp Business API, стоимость сообщений и связь с корзиной, чтобы не показывать клиентам решение, которое нельзя или слишком дорого сделать.", "d": "Заметка «можно / нельзя / сколько стоит» для H3.", "w": "Закрывает риск осуществимости H3, но не даёт данных о спросе.", "c": false, "role": "PM"}, {"k": "JABU-3", "id": "PM-3", "t": "Воронка существующего кредита", "h": "H2", "sp": 3, "imp": 4, "r": "1,33", "rv": 1.33, "p": "High", "rank": 4, "day": 2, "when": "Ср", "dep": "PM-1 → D-3", "s": "Когда я, как продакт, знаю, что кредит уже есть, но не знаю, почему им мало пользуются, я хочу построить воронку «имеет право → видел предложение → взял → вернул вовремя», чтобы понять, где теряются магазины, и не тестировать кредит в корзине вслепую.", "d": "Воронка по странам и доля просрочки как guardrail.", "w": "Показывает, где магазины теряются в кредите; без неё прототип H2 делается вслепую.", "c": false, "role": "PM"}, {"k": "JABU-4", "id": "PM-4", "t": "Интервью с людьми из поля", "h": "H1–H3", "sp": 3, "imp": 4, "r": "1,33", "rv": 1.33, "p": "High", "rank": 5, "day": 0, "when": "Пн", "dep": "→ UXR-1, D-5", "s": "Когда я, как продакт, готовлюсь к интервью с клиентами, я хочу поговорить с 5–6 людьми из поля — агентами, диспетчерами, кредитной командой и поддержкой в WhatsApp, — чтобы собрать уже известные причины оттока и ограничения операций и не тратить интервью с клиентами на то, что компания уже знает.", "d": "Список причин оттока с пометкой «факт / мнение»; передан в UXR-1.", "w": "Отсекает уже известные причины оттока до интервью — интервью тратятся на новое.", "c": false, "role": "PM"}, {"k": "JABU-7", "id": "PM-7", "t": "Синтез, decision log и демо", "h": "H1–H3", "sp": 3, "imp": 4, "r": "1,33", "rv": 1.33, "p": "High", "rank": 6, "day": 4, "when": "Пт", "dep": "UXR-5, D-6, PM-6", "s": "Когда спринт заканчивается, я хочу свести данные, интервью и реакцию на прототипы в decision log «что узнали → что решили» и провести демо для CEO, чтобы по каждой гипотезе было решение Go / Pivot / Kill с доказательствами.", "d": "Decision log и 20-минутное демо.", "w": "Превращает находки в решение и decision log — это и есть результат спринта.", "c": true, "role": "PM"}, {"k": "JABU-8", "id": "UXR-1", "t": "План исследования и гайд интервью", "h": "H1–H3", "sp": 3, "imp": 4, "r": "1,33", "rv": 1.33, "p": "High", "rank": 7, "day": 0, "when": "Пн", "dep": "PM-1, PM-4", "s": "Когда я, как исследователь, получаю три гипотезы и причины оттока от стейкхолдеров, я хочу написать JTBD-гайд — как магазин закупается сейчас, что ломается, как платит, — где вопросы о прошлом опыте идут до показа прототипов, чтобы интервью проверяли гипотезы, а не подтверждали их.", "d": "Гайд и скрининг-анкета; гайд пройден пилотно с одним агентом.", "w": "Качество гайда определяет качество всех интервью.", "c": true, "role": "UXR"}, {"k": "JABU-11", "id": "UXR-4", "t": "Концепт-тест прототипов", "h": "H1–H3", "sp": 3, "imp": 4, "r": "1,33", "rv": 1.33, "p": "High", "rank": 8, "day": 3, "when": "Чт–Пт", "dep": "D-3, D-4, D-5, D-7", "s": "Когда дизайнер готовит прототипы, я хочу в конце 5–6 интервью показать их по одному и попросить выполнить задачу — выбрать окно доставки, взять кредит в корзине, повторить заказ в WhatsApp, — чтобы увидеть, понимают ли владельцы решение без объяснений.", "d": "Таблица «понял / справился / возражения» по каждому прототипу.", "w": "Проверяет реакцию на решения H1–H3 до разработки.", "c": true, "role": "UXR"}, {"k": "JABU-17", "id": "D-5", "t": "Прототип окна доставки и предупреждения о нехватке", "h": "H1", "sp": 3, "imp": 4, "r": "1,33", "rv": 1.33, "p": "High", "rank": 9, "day": 3, "when": "Чт", "dep": "PM-4 → UXR-4", "s": "Когда магазин ждёт товар для полок, я хочу спроектировать выбор окна доставки при заказе и сообщение «2 товара закончились — заменить или убрать?» до отгрузки, чтобы проверить, снижает ли предсказуемость страх остаться с пустыми полками.", "d": "Прототип к четвергу 12:00.", "w": "Стимул для H1 — гипотезы с наибольшим ICE.", "c": false, "role": "D"}, {"k": "JABU-2", "id": "PM-2", "t": "Когорты retention и надёжность доставки", "h": "H1", "sp": 5, "imp": 5, "r": "1,00", "rv": 1.0, "p": "Medium", "rank": 10, "day": 0, "when": "Пн–Ср", "dep": "PM-1 → UXR-2", "s": "Когда я, как продакт, предполагаю, что магазины уходят из-за неполных и поздних доставок, я хочу сравнить повторные заказы у магазинов с идеальной и проблемной первой доставкой по трём странам, чтобы подтвердить или закрыть H1 на данных и дать исследователю сегменты для рекрутинга.", "d": "Таблица M1-когорт по сегментам; списки магазинов для рекрутинга к вечеру вторника.", "w": "Единственная проверка H1 на реальных данных и источник сегментов для рекрутинга.", "c": false, "role": "PM"}, {"k": "JABU-10", "id": "UXR-3", "t": "Глубинные интервью", "h": "H1–H3", "sp": 5, "imp": 5, "r": "1,00", "rv": 1.0, "p": "Medium", "rank": 11, "day": 1, "when": "Вт–Чт", "dep": "UXR-1, UXR-2", "s": "Когда респонденты набраны, я хочу провести 10 интервью по 45 минут — часть в магазине, наблюдая, как владелец проверяет остатки и заказывает, — чтобы найти реальные причины, почему первый заказ не стал привычкой.", "d": "10 интервью; заметки в общем борде не позже чем через 2 часа после каждого.", "w": "Главный источник доказательств сразу по трём гипотезам.", "c": true, "role": "UXR"}, {"k": "JABU-12", "id": "UXR-5", "t": "Синтез: affinity map, jobs, CJM, OST", "h": "H1–H3", "sp": 5, "imp": 5, "r": "1,00", "rv": 1.0, "p": "Medium", "rank": 12, "day": 4, "when": "Пт", "dep": "UXR-3, UXR-4 → PM-7, D-6", "s": "Когда собраны интервью и концепт-тесты, я хочу разложить наблюдения в affinity map, выделить 3–5 jobs, построить карту пути закупки и обновить OST, чтобы команда решала по фактам и увидела возможности, о которых мы не знали.", "d": "Affinity map, jobs, CJM и обновлённый OST к пятнице 13:00.", "w": "Сводит все данные в ответ «да / нет» по каждой гипотезе.", "c": true, "role": "UXR"}, {"k": "JABU-6", "id": "PM-6", "t": "Карточки экспериментов на спринт 2", "h": "H1–H3", "sp": 3, "imp": 3, "r": "1,00", "rv": 1.0, "p": "Medium", "rank": 13, "day": 3, "when": "Чт", "dep": "PM-2, PM-3, PM-5", "s": "Когда к четвергу станет понятно, какие гипотезы живы, я хочу описать для каждой эксперимент — пилот окна доставки на одном маршруте, fake door кредита в корзине, ручной повтор заказа в WhatsApp на 30 магазинах — с выборкой, сроком и порогом, чтобы спринт 2 начался с запуска, а не с планирования.", "d": "3 карточки экспериментов, согласованные с ops и техлидом.", "w": "Ускоряет старт спринта 2, но на решение этой недели не влияет.", "c": false, "role": "PM"}, {"k": "JABU-13", "id": "D-1", "t": "Аудит флоу заказа и кредита", "h": "H1, H2", "sp": 3, "imp": 3, "r": "1,00", "rv": 1.0, "p": "Medium", "rank": 14, "day": 0, "when": "Пн", "dep": "—", "s": "Когда я, как дизайнер, хочу понять, где приложение мешает повторному заказу, я хочу пройти путь «каталог → корзина → кредит → оплата → отслеживание» на бюджетном Android с медленным интернетом, чтобы найти проблемы, которые объясняют отток помимо наших гипотез.", "d": "10–15 проблем с приоритетом и скриншотами.", "w": "Даёт карту барьеров в текущем флоу, но без голоса клиентов.", "c": false, "role": "D"}, {"k": "JABU-15", "id": "D-3", "t": "Прототип «кредит в корзине»", "h": "H2", "sp": 3, "imp": 3, "r": "1,00", "rv": 1.0, "p": "Medium", "rank": 15, "day": 2, "when": "Ср", "dep": "PM-3 → UXR-4", "s": "Когда магазину не хватает денег на нужную партию, я хочу показать в корзине «Оплатить через 7 дней» со стоимостью в деньгах и датой платежа, чтобы проверить, понимают ли владельцы условия с первого прочтения.", "d": "Кликабельный прототип к вечеру среды.", "w": "Стимул для концепт-теста H2; ценность зависит от воронки PM-3.", "c": false, "role": "D"}, {"k": "JABU-14", "id": "D-2", "t": "Наблюдение на интервью", "h": "H1–H3", "sp": 2, "imp": 2, "r": "1,00", "rv": 1.0, "p": "Medium", "rank": 16, "day": 1, "when": "Вт–Ср", "dep": "UXR-3", "s": "Когда исследователь проводит интервью, я хочу присутствовать на трёх из них, включая визит в магазин, чтобы проектировать под реальный контекст — шум, очередь у кассы, старый телефон, — а не под офис.", "d": "Заметки в общем борде.", "w": "Дизайнер слышит клиентов сам — меньше потерь при передаче, но новых данных нет.", "c": false, "role": "D"}, {"k": "JABU-9", "id": "UXR-2", "t": "Рекрутинг респондентов", "h": "H1–H3", "sp": 5, "imp": 4, "r": "0,80", "rv": 0.8, "p": "Low", "rank": 17, "day": 0, "when": "Пн–Вт", "dep": "PM-2", "s": "Когда мне, как исследователю, нужно поговорить с владельцами, которые весь день в магазине и часто без стабильной связи, я хочу набрать 12 человек из трёх сегментов — заказывают регулярно, ушли после 1–2 заказов, брали кредит — через агентов и WhatsApp, с переводчиками и вознаграждением, чтобы провести 10 интервью на этой неделе с запасом на неявки.", "d": "12 подтверждённых слотов, ≥ 3 в каждом сегменте, минимум 2 страны.", "w": "Без респондентов нет интервью, но сама задача доказательств не даёт.", "c": true, "role": "UXR"}, {"k": "JABU-16", "id": "D-4", "t": "Прототип повтора заказа в WhatsApp", "h": "H3", "sp": 5, "imp": 3, "r": "0,60", "rv": 0.6, "p": "Low", "rank": 18, "day": 2, "when": "Ср–Чт", "dep": "PM-5 → UXR-4", "s": "Когда владельцу нужно пополнить те же товары, что и в прошлый раз, я хочу спроектировать диалог в WhatsApp: «повторить заказ» → изменить количество → подтвердить → оплатить, — чтобы проверить, справится ли владелец без приложения.", "d": "Кликабельный прототип диалога к четвергу 12:00.", "w": "Стимул для концепт-теста H3; H3 частично проверяют PM-5 и интервью.", "c": false, "role": "D"}, {"k": "JABU-18", "id": "D-6", "t": "Визуализация для демо", "h": "H1–H3", "sp": 2, "imp": 1, "r": "0,50", "rv": 0.5, "p": "Lowest", "rank": 19, "day": 4, "when": "Пт", "dep": "UXR-5 → PM-7", "s": "Когда исследователь закончит синтез, я хочу оформить карту пути и OST в виде «сейчас / с решением», чтобы CEO за 10 минут увидел проблемы и решения.", "d": "Страница в Figma для демо.", "w": "Помогает презентации, на решение не влияет.", "c": false, "role": "D"}], "L": {"story": "Job Story", "done": "Готово, когда", "why": "Почему такой Impact", "sp": "Story Points", "imp": "Impact", "ratio": "Impact / Effort", "prio": "Приоритет", "epic": "Эпик", "dep": "Зависимости", "when": "Когда", "assignee": "Исполнитель", "status": "Статус", "todo": "К выполнению", "labels": "Метки", "rank": "Ранг", "details": "Подробности", "roles": {"PM": "Продакт", "UXR": "UX-исследователь", "D": "Дизайнер"}}}, R = D.rows, L = D.L, role = "", q = "", sort = "rank";
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function pr(p) { return '<span class="pr" data-p="' + p + '"></span>'; }
+  function render() {
+    var list = R.filter(function (x) {
+      return (!role || x.role === role) && (!q || (x.k + " " + x.id + " " + x.t + " " + x.s).toLowerCase().indexOf(q) >= 0);
+    }).slice();
+    list.sort(function (a, b) {
+      if (sort === "day") return a.day - b.day || a.rank - b.rank;
+      if (sort === "sp") return b.sp - a.sp || a.rank - b.rank;
+      return a.rank - b.rank;
+    });
+    $("jc").textContent = list.length + " " + "задач";
+    $("jsp").textContent = list.reduce(function (s, x) { return s + x.sp; }, 0) + " SP";
+    $("jl").innerHTML = list.length ? list.map(function (x) {
+      return '<li><button class="row" data-id="' + x.id + '"><span class="ty"></span><span class="key">' + x.k + '</span>' +
+        '<span class="sum">' + esc(x.t) + '</span><span class="epic">' + esc(x.h) + '</span>' +
+        '<span class="lbl' + (x.c ? "" : " hide") + '">critical-path</span><span class="ji">I' + x.imp + ' · ' + x.r + '</span>' +
+        pr(x.p) + '<span class="spb">' + x.sp + '</span></button></li>';
+    }).join("") : '<li class="empty">Ничего не найдено</li>';
+  }
+  function open(id) {
+    var x = R.filter(function (r) { return r.id === id; })[0]; if (!x) return;
+    var f = [[L.status, L.todo], [L.assignee, '<span class="av ' + x.role + '" style="display:inline-grid;vertical-align:middle;margin-right:6px">' + x.role + '</span>' + L.roles[x.role]],
+      [L.sp, x.sp], [L.imp, x.imp], [L.ratio, "<b>" + x.r + "</b>"], [L.prio, pr(x.p) + " " + x.p], [L.rank, "#" + x.rank],
+      [L.epic, esc(x.h)], [L.when, esc(x.when)], [L.dep, esc(x.dep)], [L.labels, "discovery" + (x.c ? ", critical-path" : "")]];
+    $("jp").innerHTML = '<div class="ptop"><span class="ty"></span>' + x.k + ' · ' + x.id + '<button class="x" aria-label="Закрыть">✕</button></div>' +
+      '<h4>' + esc(x.t) + '</h4><span class="st">' + L.todo + '</span>' +
+      '<div class="tx"><b>' + L.story + '</b>' + esc(x.s) + '<b>' + L.done + '</b>' + esc(x.d) + '<b>' + L.why + '</b>' + esc(x.w) + '</div>' +
+      '<div class="fl"><b>' + L.details + '</b><dl>' + f.map(function (p) { return "<dt>" + p[0] + "</dt><dd>" + p[1] + "</dd>"; }).join("") + '</dl></div>';
+    $("jp").classList.add("open");
+    $("jp").querySelector(".x").focus();
+  }
+  $("jl").addEventListener("click", function (ev) { var b = ev.target.closest(".row"); if (b) open(b.getAttribute("data-id")); });
+  $("jp").addEventListener("click", function (ev) { if (ev.target.closest(".x")) $("jp").classList.remove("open"); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") $("jp").classList.remove("open"); });
+  $("jq").addEventListener("input", function () { q = this.value.trim().toLowerCase(); render(); });
+  $("js").addEventListener("change", function () { sort = this.value; render(); });
+  Array.prototype.forEach.call(document.querySelectorAll("#jira-app .chip"), function (c) {
+    c.addEventListener("click", function () {
+      role = c.getAttribute("data-role");
+      Array.prototype.forEach.call(document.querySelectorAll("#jira-app .chip"), function (o) { o.setAttribute("aria-pressed", o === c ? "true" : "false"); });
+      render();
+    });
+  });
+  render();
+})();
+</script>
+
+<!-- Shared by the case pages (inlined by build.py): highlights the section you are reading in the sticky top nav, shows reading progress,
+     and offers "← Back" to return to where you were before jumping to a section (button, Alt+← or the browser's back). -->
+<style>
+.nav { position: sticky; }
+.nav a.active { background: var(--ink); color: var(--bg); }
+.nav a.active:hover { background: var(--ink); color: var(--bg); }
+.nav .progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--focus); transform-origin: 0 50%; transform: scaleX(0); }
+.backjump { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 12;
+  font: inherit; font-size: 14px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  padding: 9px 14px; border-radius: 999px; cursor: pointer; box-shadow: 0 6px 24px rgb(15 23 42 / .16); }
+.backjump:hover { border-color: var(--ink-2); }
+@media (prefers-reduced-motion: no-preference) { .nav a { transition: background .15s, color .15s; } }
+</style>
+<script>
+(function () {
+  const nav = document.querySelector(".nav");
+  if (!nav) return;
+  const row = nav.querySelector(".wrap");
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const pairs = links.map(a => [a, document.getElementById(a.getAttribute("href").slice(1))]).filter(p => p[1]);
+  const bar = document.createElement("div");
+  bar.className = "progress";
+  bar.setAttribute("aria-hidden", "true");
+  nav.appendChild(bar);
+  let current = null, ticking = false;
+
+  function update() {
+    ticking = false;
+    const line = nav.getBoundingClientRect().bottom + 24;
+    let active = null;
+    for (const [a, sec] of pairs) if (sec.getBoundingClientRect().top <= line) active = a;
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atEnd && pairs.length) active = pairs[pairs.length - 1][0];
+    if (active !== current) {
+      if (current) { current.classList.remove("active"); current.removeAttribute("aria-current"); }
+      if (active) {
+        active.classList.add("active");
+        active.setAttribute("aria-current", "location");
+        // keep the active link visible in the horizontally scrolling nav (phones) without moving the page
+        const left = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
+        row.scrollTo({ left: Math.max(0, left), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+      current = active;
+    }
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
+  }
+  // one step back: remember the scroll position before every in-page jump
+  const ru = (document.documentElement.lang || "ru").slice(0, 2) === "ru";
+  const back = document.createElement("button");
+  back.type = "button"; back.className = "backjump"; back.hidden = true;
+  back.textContent = ru ? "\u2190 \u041d\u0430\u0437\u0430\u0434" : "\u2190 Back";
+  back.title = ru ? "\u0412\u0435\u0440\u043d\u0443\u0442\u044c\u0441\u044f \u0442\u0443\u0434\u0430, \u0433\u0434\u0435 \u0432\u044b \u0431\u044b\u043b\u0438 \u00b7 Alt + \u2190" : "Return to where you were \u00b7 Alt + \u2190"; // RU text escaped so English pages stay Cyrillic-free
+  document.body.appendChild(back);
+  const jumps = [];
+  const sync = () => { back.hidden = !jumps.length; };
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => {
+    if (a.getAttribute("href").length < 2) return;
+    jumps.push({ y: window.scrollY, h: location.hash }); if (jumps.length > 50) jumps.shift(); sync();
+  }));
+  function goBack() {
+    if (!jumps.length) return;
+    const y = jumps.pop().y;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    window.scrollTo({ top: y, behavior: "auto" });
+    sync();
+  }
+  back.addEventListener("click", goBack);
+  // the browser's own back: drop the jump it just undid (clicking a link also fires popstate, so compare hashes)
+  window.addEventListener("popstate", () => { if (jumps.length && location.hash === jumps[jumps.length - 1].h) { jumps.pop(); sync(); } });
+  document.addEventListener("keydown", e => { if (e.altKey && e.key === "ArrowLeft" && jumps.length) { e.preventDefault(); goBack(); } });
+
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  update();
+})();
+</script>
+
+<a class="pf-home" href="./#ru" title="На главную — все проекты" aria-label="На главную — все проекты"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg><span>Главная</span></a>
+<style>
+.pf-home { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 25;
+  display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 14px; font-weight: 600; line-height: 1; text-decoration: none;
+  border: 1px solid var(--line, #d0d5dd); background: var(--surface, #fff); color: var(--ink, #0f172a);
+  padding: 10px 14px; border-radius: 999px; box-shadow: 0 6px 24px rgb(15 23 42 / .16); }
+.pf-home:hover { border-color: var(--ink-2, #475467); }
+.pf-home:focus-visible { outline: 2px solid var(--ink, #0f172a); outline-offset: 2px; }
+@media print { .pf-home { display: none; } }
+</style>
+<script>
+(function () {
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+  function toTop() {
+    try { window.scrollTo(0, 0); } catch (e) {}
+    try { if (window.top !== window && document.body) document.body.scrollIntoView({ block: "start" }); } catch (e) {}
+  }
+  window.pfToTop = toTop;
+  function onLoad() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (h && document.getElementById(h)) return; // a link to a section of a long page keeps its place
+    toTop();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", onLoad); else onLoad();
+  window.addEventListener("pageshow", function (e) { if (e.persisted) onLoad(); });
+  var TYPING = /^(INPUT|TEXTAREA|SELECT)$/;
+  function typing(el) { return el && (el.isContentEditable || (TYPING.test(el.tagName) && el.type !== "range" && el.type !== "checkbox" && el.type !== "radio" && el.type !== "button")); }
+  document.addEventListener("pointerdown", function (e) {
+    var a = document.activeElement;
+    if (!typing(a)) return;
+    var t = e.target;
+    if (t && t.closest && t.closest("input, textarea, select, label, [contenteditable]")) return;
+    a.blur();
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    var a = document.activeElement;
+    if (!typing(a) || a.tagName === "TEXTAREA") return;
+    if (e.key === "Enter" || e.key === "Escape") a.blur();
+  });
+})();
+</script>
+</body>
+</html>

@@ -16,6 +16,8 @@ The owner writes in Russian; reply in Russian unless she switches.
   - `booklover.src.html` + `booklover_text.py` — BookLover retention case (training case, data from the course brief). The page uses `{{key}}` placeholders; `booklover_text.py` holds every text as (Russian, English). Builds `booklover-retention.html` + `en/booklover-retention.html`. SQL in `files/booklover-retention.sql`.
   - `pp.src.html` + `projectpro_text.py` + `ppsim.js` — ProjectPro B2B SaaS retention case (training case, totals from the course brief), a 10-step CRM-style page. `{{key}}` placeholders and the script's `T` come from `projectpro_text.py`; `ppsim.js` generates 2 045 demo accounts that add up exactly to the brief's totals. Builds `projectpro-retention.html` + `en/projectpro-retention.html`.
 
+  - `jabu_prio.src.html` + `jabu_prio_text.py` — Jabu Impact × Effort case (Hard level): interactive Jira-style backlog mock (labelled as a mock-up), matrix, map, limits of the method. Tasks, Job Stories and SP are imported from `jabu_sprint_text.TASKS`; Impact scores live in `SCORES`. Builds `jabu-prioritization.html` + `en/…` and `files/jabu-prioritization-jira.csv`.
+
 ## Adding a project
 1. Put the case page in `src/` (or as a plain page at the root plus `en/` copy) and files in `files/`.
 2. Add an object to `PROJECTS` in `src/home.src.html` with `ru` and `en` for every text and URL.
