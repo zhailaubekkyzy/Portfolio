@@ -9,6 +9,7 @@
   src/jabu.src.html  -> jabu-discovery.html + en/jabu-discovery.html  (texts, diagram and board in jabu_text.py)
   src/jabu_sprint.src.html -> jabu-sprint-backlog.html + en/jabu-sprint-backlog.html  (texts and tables in jabu_sprint_text.py)
   src/jabu_prio.src.html -> jabu-prioritization.html + en/jabu-prioritization.html  (texts, Jira mock data in jabu_prio_text.py)
+  src/kids.src.html  -> kids-ai-launch.html + en/kids-ai-launch.html  (texts and blocks in kids_text.py)
   src/navspy.html    -> appended to both case pages (active section in the top nav)
   src/crm.src.html   -> rfm-dashboard.html       + en/rfm-dashboard.html  (via src/en_crm.py; sim.js + analytics.js inlined)
 
@@ -20,7 +21,7 @@ import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src")
 sys.path.insert(0, SRC)
-import en_case, en_crm, booklover_text, blcrm_text, projectpro_text, financeapp_text, ajtbd_text, jabu_text, jabu_sprint_text, jabu_prio_text  # noqa: E402
+import en_case, en_crm, booklover_text, blcrm_text, projectpro_text, financeapp_text, ajtbd_text, jabu_text, jabu_sprint_text, jabu_prio_text, kids_text  # noqa: E402
 import json, html
 
 CYR = re.compile("[А-Яа-яЁё]")
@@ -344,6 +345,26 @@ def main():
             leftovers(page, "en/jabu-prioritization.html")
         write(("jabu-prioritization.html", "en/jabu-prioritization.html")[i], wrap(page, lang))
     jabu_prio_text.write_csv(os.path.join(ROOT, "files", "jabu-prioritization-jira.csv"))
+    # "ChatGPT for kids" launch case: {{key}} placeholders filled from kids_text.py
+    kd = read("kids.src.html") + spy
+    for i, lang in enumerate(("ru", "en")):
+        tx = {k: v[i] for k, v in kids_text.T.items()}
+        tx.update(kids_text.build(i))
+        tx.update({
+            "back_href": ("./#ru", "../#en")[i],
+            "lang_href": ("en/kids-ai-launch.html", "../kids-ai-launch.html")[i],
+            "lang_label": ("EN", "RU")[i],
+        })
+        def sub9(m):
+            k = m.group(1)
+            if k not in tx:
+                print(f"  ! kids: missing key {k}")
+                return k
+            return tx[k]
+        page = re.sub(r"\{\{(\w+)\}\}", sub9, kd)
+        if lang == "en":
+            leftovers(page, "en/kids-ai-launch.html")
+        write(("kids-ai-launch.html", "en/kids-ai-launch.html")[i], wrap(page, lang))
     print("Done.")
 
 

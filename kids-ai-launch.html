@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>ChatGPT для детей: от идеи до пилота за 12 недель</title>
+<meta name="claude:search" content="Кейс продакт-менеджера: план запуска детского ИИ-приложения на 12 недель. Интерактивная шкала фаз, матрица ролей, границы scope, правила остановки пилота, чувствительные данные и путь от данных к решению.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Учебный кейс: план запуска детского ИИ-приложения, роли, безопасность и работа с данными.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* ChatGPT for kids case: phase timeline, roles, scope, safety, feedback, data. Same tokens as the other cases. */
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --surface-2: #eceff4; --ink: #131a26; --ink-2: #485264; --muted: #7a8496; --line: #dde2ea;
+  --focus: #2a78d6; --good: #11764f; --good-bg: #e3f4ec; --warn: #8a5a00; --warn-bg: #fff4de;
+  --c1: #2a78d6; --c1-t: #e8f1fc; --c2: #1baf7a; --c3: #eb6834; --c3-t: #fdece4; --base-bar: #c3c8d1;
+  --f-display: "Unbounded", "Onest", system-ui, sans-serif;
+  --f-body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e121a; --surface: #161c27; --surface-2: #1e2633; --ink: #eef1f6; --ink-2: #b6bfcc; --muted: #8b95a6; --line: #2a3344;
+    --focus: #5598e7; --good: #4fd09b; --good-bg: #123327; --warn: #f0c46a; --warn-bg: #33270f;
+    --c1: #3987e5; --c1-t: #16263d; --c2: #199e70; --c3: #d95926; --c3-t: #362018; --base-bar: #4a5263; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e121a; --surface: #161c27; --surface-2: #1e2633; --ink: #eef1f6; --ink-2: #b6bfcc; --muted: #8b95a6; --line: #2a3344;
+  --focus: #5598e7; --good: #4fd09b; --good-bg: #123327; --warn: #f0c46a; --warn-bg: #33270f;
+  --c1: #3987e5; --c1-t: #16263d; --c2: #199e70; --c3: #d95926; --c3-t: #362018; --base-bar: #4a5263; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+.num { font-variant-numeric: tabular-nums; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; gap: 6px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+.nav a { flex: none; text-decoration: none; color: var(--ink-2); font-size: 14px; padding: 6px 12px; border-radius: 999px; }
+.nav a.back { color: var(--ink); font-weight: 600; }
+.nav a.lang { margin-left: auto; font-weight: 700; font-family: var(--f-mono); font-size: 13px; border: 1px solid var(--line); }
+.nav a:hover { background: var(--surface-2); color: var(--ink); }
+
+.hero { padding-block: 56px 32px; display: grid; gap: 22px; }
+.hero h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(34px, 6vw, 64px); line-height: 1.04; letter-spacing: -.02em; }
+.hero h1 span { color: var(--muted); font-weight: 500; }
+.lead { font-size: clamp(16px, 1.6vw, 19px); color: var(--ink-2); max-width: 66ch; }
+.note { display: inline-flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; font-size: 13px; color: var(--warn); background: var(--warn-bg); padding: 6px 12px; border-radius: 999px; }
+.crmlink { width: fit-content; font-weight: 600; color: var(--c1); text-decoration: none; font-size: 15px; }
+.crmlink:hover { text-decoration: underline; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 18px 16px; display: grid; gap: 6px; align-content: start; }
+.kpi .v { font-family: var(--f-display); font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; letter-spacing: -.01em; }
+.kpi .v.bad { color: var(--c3); }
+.kpi .d { font-size: 13.5px; color: var(--ink-2); }
+
+:root { --p1: #6a4fc4; --p2: #2a6fc7; --p3: #0f766e; --p4: #a85410; --p5: #11764f; --bad: #b3341f; --bad-bg: #fdeae5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bad: #ff9a83; --bad-bg: #3a1c16; } }
+:root[data-theme="dark"] { --bad: #ff9a83; --bad-bg: #3a1c16; }
+.hero { padding-block: 40px 28px; }
+.sec { padding-block: 36px; border-top: 1px solid var(--line); scroll-margin-top: 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.sec h2 { font-family: var(--f-display); font-size: clamp(22px, 3vw, 30px); font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+.sec h3 { font-size: 17px; font-weight: 700; }
+.sub { font-size: 16px; color: var(--ink-2); max-width: 74ch; }
+.small { font-size: 13.5px; color: var(--ink-2); max-width: 80ch; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+.p1 { --p: var(--p1); } .p2 { --p: var(--p2); } .p3 { --p: var(--p3); } .p4 { --p: var(--p4); } .p5 { --p: var(--p5); }
+/* timeline */
+.gantt { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 8px; display: grid; gap: 2px; }
+.gr { font: inherit; color: inherit; text-align: left; background: none; border: 0; border-radius: 10px; padding: 10px; cursor: pointer; display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px; gap: 14px; align-items: center; }
+.gr:hover, .gr[aria-expanded="true"] { background: var(--surface-2); }
+.gn { display: grid; } .gn small { color: var(--ink-2); font-size: 13px; }
+.gt { position: relative; height: 26px; border-radius: 7px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 12)); }
+.gt i { position: absolute; inset-block: 0; background: var(--p); border-radius: 7px; overflow: hidden; }
+.gt u { position: absolute; inset-block: 0; right: 0; width: 20%; background: repeating-linear-gradient(135deg, rgb(255 255 255 / .5) 0 4px, transparent 4px 9px); }
+.gg { font-size: 13.5px; font-weight: 600; display: flex; gap: 8px; align-items: center; }
+.gg::before { content: ""; flex: none; width: 9px; height: 9px; background: var(--p); transform: rotate(45deg); }
+.ph { background: var(--surface); border: 2px solid var(--p); border-radius: var(--r); overflow: hidden; }
+.ph header { background: var(--p); color: #fff; padding: 14px 18px; } .ph header h3 { font-size: 20px; }
+.ph ul { padding: 6px 18px; } .ph li { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 12px; padding-block: 10px; border-bottom: 1px solid var(--line); align-items: start; }
+.who { justify-self: start; font-size: 13px; font-weight: 600; background: var(--surface-2); padding: 2px 9px; border-radius: 6px; }
+.ph .out { padding: 12px 18px 16px; }
+.phs { display: grid; gap: 12px; } .js .ph:not(.on) { display: none; }
+/* roles */
+.raci { width: 100%; border-collapse: collapse; table-layout: fixed; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); font-size: 15px; }
+.raci th, .raci td { padding: 8px 4px; text-align: center; border-bottom: 1px solid var(--line); } .raci thead th { font-size: 13px; color: var(--ink-2); }
+.raci th:first-child { width: 32%; text-align: left; padding-left: 12px; font-weight: 600; }
+.rc { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; font-weight: 700; font-size: 14px; background: var(--surface-2); color: var(--ink-2); }
+.rc.A { background: var(--c3-t); color: var(--bad); box-shadow: inset 0 0 0 2px currentColor; } .rc.R { background: var(--p2); color: #fff; } .rc.I { background: none; }
+.leg { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--ink-2); }
+/* scope */
+.mos { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 12px; }
+.mo { border-radius: var(--r); padding: 16px; background: var(--surface); border: 1px solid var(--line); } .mo small { font-size: 13px; opacity: .85; } .mo ul { margin-top: 10px; display: grid; gap: 6px; font-size: 15px; }
+.mo.m1 { background: var(--p2); color: #fff; border-color: var(--p2); } .mo.m4 { background: none; border-style: dashed; color: var(--ink-2); }
+.cut { counter-reset: c; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cut li { counter-increment: c; background: var(--surface-2); border-radius: 10px; padding: 14px; font-weight: 600; font-size: 15px; } .cut li::before { content: counter(c); display: block; font-family: var(--f-display); font-size: 24px; color: var(--c3); }
+.never { background: var(--good-bg); color: var(--good); font-weight: 600; border-radius: 10px; padding: 12px 14px; }
+/* safety */
+.ok { display: grid; gap: 9px; font-size: 15px; } .ok li { position: relative; padding-left: 28px; } .ok li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--good-bg); color: var(--good); }
+.st { border-radius: 10px; padding: 12px 14px; background: var(--surface-2); display: grid; gap: 4px; font-size: 15px; } .st.s { background: var(--bad-bg); } .st.s b { color: var(--bad); } .st .who { background: var(--surface); margin-top: 4px; }
+.steps { counter-reset: s; display: grid; gap: 14px; } .steps li { counter-increment: s; position: relative; padding-left: 42px; min-height: 30px; display: grid; font-size: 15px; } .steps li::before { content: counter(s); position: absolute; left: 0; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--p2); color: #fff; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 32px; bottom: -12px; width: 2px; background: var(--line); } .steps span { color: var(--ink-2); }
+/* feedback */
+.ns { background: var(--p1); color: #fff; border-radius: var(--r); padding: 22px; display: grid; gap: 8px; } .ns b { font-family: var(--f-display); font-size: clamp(20px, 2.6vw, 27px); line-height: 1.2; } .ns p { max-width: 80ch; font-size: 15px; }
+.fd { border-radius: var(--r); padding: 18px; background: var(--c1-t); } .fd.k { background: var(--c3-t); } .fd dl { margin: 12px 0 0; display: grid; gap: 12px; } .fd dt { font-weight: 600; } .fd dd { margin: 0; color: var(--ink-2); font-size: 15px; }
+.pi { display: grid; gap: 8px; align-content: start; } .pi b { font-family: var(--f-display); font-size: 24px; } .pi p { font-size: 15px; color: var(--ink-2); }
+.dots { display: flex; gap: 5px; } .dots i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--base-bar); } .dots i.on { background: var(--c2); border-color: var(--c2); }
+/* data */
+.q4 { counter-reset: q; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } .q4 li { counter-increment: q; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; font-weight: 600; font-size: 15px; } .q4 li::before { content: counter(q); display: block; font-family: var(--f-display); font-size: 24px; color: var(--c1); }
+.sv { border-radius: var(--r); padding: 18px; background: var(--good-bg); } .sv.s { background: var(--bad-bg); } .sv.s h3 { color: var(--bad); } .sv.g h3 { color: var(--good); } .sv ul { margin-top: 10px; display: grid; gap: 7px; font-size: 15px; }
+.msgs { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 10px; align-items: center; } .msgs > i { font-style: normal; font-size: 24px; text-align: center; color: var(--ink-2); }
+.bub { background: var(--surface-2); border-radius: 16px 16px 16px 4px; padding: 14px 16px; font-size: 18px; line-height: 1.6; } .bub small { display: block; font-size: 13px; color: var(--ink-2); }
+mark { background: var(--p2); color: #fff; border-radius: 5px; padding: 1px 6px; } .bub em { font-style: normal; color: var(--bad); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.pa { display: grid; grid-template-columns: 1.2fr 100px 1.2fr 1.2fr; gap: 12px; padding-block: 11px; border-bottom: 1px solid var(--line); font-size: 15px; align-items: center; } .pa:last-child { border: 0; } .kp { font-weight: 600; }
+.lv { justify-self: start; font-size: 13px; font-weight: 700; padding: 2px 9px; border-radius: 6px; } .lv.h { background: var(--bad-bg); color: var(--bad); } .lv.m { background: var(--warn-bg); color: var(--warn); } .lv.l { background: var(--good-bg); color: var(--good); }
+.la { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 8px; align-content: start; font-size: 15px; } .la .so { background: var(--c1-t); border-radius: 8px; padding: 10px 12px; }
+/* decisions */
+.pipe { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; } .pipe li { background: var(--c1-t); padding: 16px 12px 16px 24px; display: grid; gap: 4px; align-content: start; font-size: 14px; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%); } .pipe li:last-child { background: var(--p2); color: #fff; } .pipe b { font-size: 16px; }
+.ba { display: grid; grid-template-columns: 84px minmax(0, 1fr) 48px; gap: 10px; align-items: center; font-size: 15px; } .bt { height: 30px; background: var(--surface-2); border-radius: 6px; } .bt i { display: block; height: 100%; border-radius: 6px; background: var(--base-bar); } .bt i.b { background: var(--c3); }
+.le { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-block: 10px; border-bottom: 1px solid var(--line); font-size: 15px; } .le:last-child { border: 0; } .le s { color: var(--ink-2); }
+footer { padding-block: 24px 80px; font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line); }
+@media (max-width: 860px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two, .three, .cut { grid-template-columns: minmax(0, 1fr); }
+  .mos, .q4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gr { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; } .gt { grid-column: 1 / -1; grid-row: 2; height: 20px; }
+  .gn { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .msgs { grid-template-columns: minmax(0, 1fr); } .msgs > i { transform: rotate(90deg); }
+  .pipe { grid-template-columns: minmax(0, 1fr); } .pipe li { clip-path: none; border-radius: 10px; padding: 12px 14px; grid-template-columns: 90px minmax(0, 1fr); }
+  .pa { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; } .pa .lv { justify-self: end; } .pa > :nth-child(3) { color: var(--ink-2); } .pa .kp { text-align: right; }
+}
+@media (max-width: 480px) { .ph li { grid-template-columns: minmax(0, 1fr); gap: 4px; } .raci { font-size: 13.5px; } .raci thead th { font-size: 11.5px; } .hero h1 { font-size: 30px; } .kpi { padding: 14px; } .kpi .v { font-size: 18px; } .le { gap: 10px; } }
+@media print { .js .ph:not(.on) { display: block; } .nav { display: none; } }
+</style>
+</head>
+<body>
+
+
+<nav class="nav"><div class="wrap"><a class="back" href="./#ru">← Портфолио</a><a href="#plan">План</a><a href="#roles">Роли</a><a href="#scope">Scope</a><a href="#safety">Безопасность</a><a href="#feedback">Обратная связь</a><a href="#data">Данные</a><a href="#insight">Решения</a><a class="lang" href="en/kids-ai-launch.html">EN</a></div></nav>
+<main class="wrap">
+<header class="hero"><span class="eyebrow">Project management · AI · Series A стартап</span><h1>ChatGPT для детей: от идеи до пилота за 12 недель</h1><p class="lead">Команда из четырёх инженеров и дизайнера должна за квартал выпустить draft-версию и проверить её с детьми сотрудников. Я спланировала запуск как PM и TPM: кто что делает, что режем первым, когда останавливаемся и как превращаем данные в решения.</p><span class="note">Учебный кейс: пилот не проводился, цифры — допущения</span><div class="kpis"><div class="kpi"><span class="v">12 недель</span><span class="d">от kick-off до решения go / iterate / stop</span></div><div class="kpi"><span class="v">5 решений</span><span class="d">без решения фаза не закрывается</span></div><div class="kpi"><span class="v">300 тестов</span><span class="d">на каждую критичную категорию риска</span></div><div class="kpi"><span class="v">0 компромиссов</span><span class="d">в фильтрах, согласии и удалении данных</span></div></div></header>
+<section class="sec" id="plan"><h2>План: пять фаз, пять решений</h2><p class="sub">Каждая фаза заканчивается решением. Нажмите на фазу, чтобы увидеть действия и ответственных.</p><div class="gantt"><button type="button" class="gr p1" id="tab1" aria-controls="ph1" aria-expanded="false"><span class="gn"><b>Initiation</b><small>Неделя 1</small></span><span class="gt"><i style="left:0.000%;width:8.333%"></i></span><span class="gg">Charter подписан</span></button><button type="button" class="gr p2" id="tab2" aria-controls="ph2" aria-expanded="false"><span class="gn"><b>Planning</b><small>Недели 2–3</small></span><span class="gt"><i style="left:8.333%;width:16.667%"></i></span><span class="gg">Scope заморожен</span></button><button type="button" class="gr p3" id="tab3" aria-controls="ph3" aria-expanded="false"><span class="gn"><b>Development</b><small>Недели 4–8</small></span><span class="gt"><i style="left:25.000%;width:41.667%"><u></u></i></span><span class="gg">Feature freeze</span></button><button type="button" class="gr p4" id="tab4" aria-controls="ph4" aria-expanded="false"><span class="gn"><b>Testing</b><small>Недели 9–10</small></span><span class="gt"><i style="left:66.667%;width:16.667%"></i></span><span class="gg">Go / no-go</span></button><button type="button" class="gr p5" id="tab5" aria-controls="ph5" aria-expanded="false"><span class="gn"><b>Release</b><small>Недели 11–12</small></span><span class="gt"><i style="left:83.333%;width:16.667%"></i></span><span class="gg">Go / iterate / stop</span></button></div><div class="phs"><article class="ph p1" id="ph1"><header><h3>Initiation</h3><p>Договориться, зачем делаем и какое решение примем в конце</p></header><ul><li><span class="who">CEO</span><span>Утверждает цель, бюджет и дедлайн</span></li><li><span class="who">PM</span><span>Опрашивает сотрудников-родителей: возраст детей, устройства, языки, страхи</span></li><li><span class="who">CTO</span><span>Оценивает реализуемость и главные техриски</span></li><li><span class="who">Design</span><span>Участвует в беседах с семьями</span></li><li><span class="who">Eng</span><span>Называют ограничения iOS, Android и LLM</span></li><li><span class="who">PM</span><span>Подключает юриста и детского психолога</span></li></ul><p class="out"><b>Результат:</b> Project Charter на одну страницу</p></article><article class="ph p2" id="ph2"><header><h3>Planning</h3><p>Проверить идею на прототипе и собрать реалистичный план</p></header><ul><li><span class="who">Design</span><span>Делает прототип и проверяет его на 3–5 детях</span></li><li><span class="who">CTO</span><span>Проводит spike 2–3 дня: безопасность, скорость, цена LLM, детская речь</span></li><li><span class="who">PM</span><span>Пишет PRD, критерии приёмки, карту зависимостей и рисков</span></li><li><span class="who">Eng</span><span>Согласуют API-контракт первым, чтобы работать параллельно на моках</span></li><li><span class="who">CEO</span><span>Утверждает scope и порядок сокращения</span></li></ul><p class="out"><b>Результат:</b> PRD, backlog, реестр рисков, протокол безопасности</p></article><article class="ph p3" id="ph3"><header><h3>Development</h3><p>Собрать полный путь ребёнка и родителя</p></header><ul><li><span class="who">Backend</span><span>Недели 4–5: backend, LLM и базовый чат</span></li><li><span class="who">iOS + Android</span><span>Недели 6–7: голос, чат, согласие родителя</span></li><li><span class="who">Safety eng</span><span>Фильтры на входе и выходе, маскирование, kill switch</span></li><li><span class="who">Design</span><span>Проверяет каждую сборку на понятность для ребёнка</span></li><li><span class="who">PM</span><span>Снимает блокеры, ведёт демо и decision log, держит scope</span></li><li><span class="who">Team</span><span>Неделя 8 — буфер: интеграция и баги, новых функций нет</span></li></ul><p class="out"><b>Результат:</b> Сборки для iOS и Android, готовые к тестам</p></article><article class="ph p4" id="ph4"><header><h3>Testing</h3><p>Доказать, что продукт можно показать детям</p></header><ul><li><span class="who">PM</span><span>Ведёт чек-листы и приоритет багов</span></li><li><span class="who">Safety eng</span><span>Red teaming: 300 запросов на критичную категорию</span></li><li><span class="who">iOS + Android</span><span>Проверяют устройства и слабый интернет, чинят баги</span></li><li><span class="who">Design</span><span>Проводит UX-тесты со взрослыми коллегами</span></li><li><span class="who">CTO</span><span>Подтверждает техническую готовность и приватность</span></li><li><span class="who">CEO</span><span>Принимает решение go / no-go</span></li></ul><p class="out"><b>Результат:</b> Отчёт о готовности</p></article><article class="ph p5" id="ph5"><header><h3>Release</h3><p>Провести пилот и решить судьбу продукта</p></header><ul><li><span class="who">iOS + Android</span><span>Раздают сборки: TestFlight и закрытый тест в Google Play</span></li><li><span class="who">PM</span><span>Запускает 3–5 семей, через 2–3 дня остальных</span></li><li><span class="who">Design</span><span>Наблюдает за сессиями по 15–20 минут рядом с родителем</span></li><li><span class="who">Backend</span><span>Дежурит и может отключить ИИ без согласований</span></li><li><span class="who">CTO</span><span>Отвечает за инциденты</span></li><li><span class="who">CEO</span><span>Решает по отчёту: что узнали и сколько стоит ребёнок в месяц</span></li></ul><p class="out"><b>Результат:</b> Отчёт, ретро и решение</p></article></div></section>
+<section class="sec" id="roles"><h2>Роли: в каждой фазе отвечает один человек</h2><p class="sub">Отдельного QA в команде нет, поэтому в фазе Testing участвуют все.</p><table class="raci"><thead><tr><th scope="col">Роль</th><th scope="col">Init</th><th scope="col">Plan</th><th scope="col">Dev</th><th scope="col">Test</th><th scope="col">Pilot</th></tr></thead><tbody><tr><th scope="row">CEO</th><td><span class="rc A" title="принимает решение">A</span></td><td><span class="rc C" title="консультирует">C</span></td><td><span class="rc I" title="в курсе">I</span></td><td><span class="rc A" title="принимает решение">A</span></td><td><span class="rc A" title="принимает решение">A</span></td></tr><tr><th scope="row">CTO</th><td><span class="rc C" title="консультирует">C</span></td><td><span class="rc R" title="делает">R</span></td><td><span class="rc A" title="принимает решение">A</span></td><td><span class="rc R" title="делает">R</span></td><td><span class="rc R" title="делает">R</span></td></tr><tr><th scope="row">PM</th><td><span class="rc R" title="делает">R</span></td><td><span class="rc A" title="принимает решение">A</span></td><td><span class="rc R" title="делает">R</span></td><td><span class="rc R" title="делает">R</span></td><td><span class="rc R" title="делает">R</span></td></tr><tr><th scope="row">UI/UX-дизайнер</th><td><span class="rc C" title="консультирует">C</span></td><td><span class="rc R" title="делает">R</span></td><td><span class="rc R" title="делает">R</span></td><td><span class="rc R" title="делает">R</span></td><td><span class="rc R" title="делает">R</span></td></tr><tr><th scope="row">iOS-инженер</th><td><span class="rc C" title="консультирует">C</span></td><td><span class="rc C" title="консультирует">C</span></td><td><span class="rc R" title="делает">R</span></td><td><span class="rc R" title="делает">R</span></td><td><span class="rc R" title="делает">R</span></td></tr><tr><th scope="row">Android-инженер</th><td><span class="rc C" title="консультирует">C</span></td><td><span class="rc C" title="консультирует">C</span></td><td><span class="rc R" title="делает">R</span></td><td><span class="rc R" title="делает">R</span></td><td><span class="rc R" title="делает">R</span></td></tr><tr><th scope="row">Инженер: backend</th><td><span class="rc C" title="консультирует">C</span></td><td><span class="rc C" title="консультирует">C</span></td><td><span class="rc R" title="делает">R</span></td><td><span class="rc R" title="делает">R</span></td><td><span class="rc R" title="делает">R</span></td></tr><tr><th scope="row">Инженер: safety</th><td><span class="rc C" title="консультирует">C</span></td><td><span class="rc C" title="консультирует">C</span></td><td><span class="rc R" title="делает">R</span></td><td><span class="rc R" title="делает">R</span></td><td><span class="rc R" title="делает">R</span></td></tr><tr><th scope="row">Родители и дети</th><td><span class="rc C" title="консультирует">C</span></td><td><span class="rc C" title="консультирует">C</span></td><td><span class="rc I" title="в курсе">I</span></td><td><span class="rc I" title="в курсе">I</span></td><td><span class="rc C" title="консультирует">C</span></td></tr><tr><th scope="row">Юрист, психолог</th><td><span class="rc C" title="консультирует">C</span></td><td><span class="rc C" title="консультирует">C</span></td><td><span class="rc C" title="консультирует">C</span></td><td><span class="rc C" title="консультирует">C</span></td><td><span class="rc C" title="консультирует">C</span></td></tr></tbody></table><div class="leg"><span><span class="rc A">A</span> принимает решение</span><span><span class="rc R">R</span> делает</span><span><span class="rc C">C</span> консультирует</span><span><span class="rc I">I</span> в курсе</span></div></section>
+<section class="sec" id="scope"><h2>Scope: 5–8 лет вместо 2–12</h2><p class="sub">Двухлетний не читает, двенадцатилетний пишет сам. По сути это разные продукты, поэтому начинаем с одной группы, если опрос сотрудников подтвердит, что таких детей достаточно.</p><div class="mos"><div class="mo m1"><h3>Must</h3><small>без этого не выпускаем</small><ul><li>Чат голосом и текстом</li><li>Ответы под возраст</li><li>Фильтр на входе и выходе</li><li>Согласие родителя</li><li>Удаление данных</li><li>Кнопка «Пожаловаться»</li></ul></div><div class="mo m2"><h3>Should</h3><small>если успеваем</small><ul><li>История для родителя</li><li>Лимит времени</li></ul></div><div class="mo m3"><h3>Could</h3><small>после пилота</small><ul><li>Персонаж</li><li>Сказки</li><li>Викторины</li></ul></div><div class="mo m4"><h3>Won't</h3><small>не в этой версии</small><ul><li>Оплата и реклама</li><li>Генерация картинок</li><li>Соцфункции</li></ul></div></div><div class="card"><h3>Что режем, если отстаём</h3><p class="small">Проверка в конце недели 6: работает ли путь «вопрос → фильтр → ответ». Если нет, режем в этом порядке.</p><ol class="cut"><li>История чата для родителя</li><li>Лимит времени</li><li>Свободный голос → кнопки с готовыми вопросами</li></ol><p class="never">Не режем никогда: фильтры, согласие, удаление данных</p></div></section>
+<section class="sec" id="safety"><h2>Безопасность: когда можно к детям и когда стоп</h2><p class="sub">Ноль ошибок на 200 запросах ещё не доказывает безопасность: реальная доля провалов может достигать 1,5%. Поэтому тестируем 300 запросов на каждую критичную категорию, тогда предел около 1%.</p><p class="small">Правило трёх: при нуле ошибок верхняя граница 95% ≈ 3 / n. Тесты повторяем после каждой смены промпта или модели.</p><div class="two"><div class="card"><h3>Пускаем детей, если</h3><ul class="ok"><li>0 критичных багов и 0 критичных провалов безопасности</li><li>Crash-free sessions ≥ 99%</li><li>Согласие родителя на каждого ребёнка</li><li>Протокол тревожных сообщений утверждён психологом и юристом</li></ul></div><div class="card"><h3>Правила остановки</h3><div class="st s"><b>Опасный ответ дошёл до ребёнка</b><p>Сразу отключаем ИИ, в тот же день связываемся с родителем</p><span class="who">Решает: Дежурный</span></div><div class="st s"><b>Утечка данных</b><p>Останавливаем пилот, подключаем юриста</p><span class="who">Решает: CTO</span></div><div class="st g"><b>Ошибка без риска для ребёнка</b><p>Исправляем в следующей сборке</p><span class="who">Решает: PM</span></div></div><div class="card"><h3>Если ребёнок пишет о насилии или самоповреждении</h3><ol class="steps"><li><b>ИИ спокойно поддерживает</b><span>Не ставит диагнозов и не ведёт «терапию»</span></li><li><b>Советует взрослого, которому ребёнок доверяет</b><span>Учителя, родственника, врача, а не только родителя</span></li><li><b>Случай разбирает подготовленный человек</b><span>Родителю автоматически не пересылаем: иногда опасность исходит из дома</span></li></ol></div><div class="card"><h3>Этика пилота с коллегами</h3><ul class="ok"><li>Участие добровольное, список отказавшихся не видят руководители</li><li>Коллеги не читают диалоги чужих детей</li><li>Ребёнка тоже спрашиваем, и он может остановиться в любой момент</li></ul></div></div></section>
+<section class="sec" id="feedback"><h2>Обратная связь: ребёнок пользуется, родитель решает</h2><p class="sub">Дети часто говорят «нравится» из вежливости, поэтому поведению верю больше, чем словам.</p><div class="ns"><span>Главная метрика</span><b>Полезные и безопасные диалоги на ребёнка в неделю</b><p>Время в приложении сюда не входит: для детского продукта «дольше» не значит «лучше». Если растут жалобы или ночное использование, функцию не выпускаем даже при лучшем retention.</p></div><div class="two"><div class="fd k"><h3>Ребёнок</h3><dl><div><dt>Поведение</dt><dd>Вернулся ли сам, где бросил</dd></div><div><dt>Смайлик после ответа</dt><dd>Быстрая реакция без чтения</dd></div><div><dt>«Нарисуй, что узнал»</dt><dd>Рисунок показывает, что понял</dd></div><div><dt>«Объясни маме»</dt><dd>Пересказ проверяет понимание</dd></div></dl></div><div class="fd p"><h3>Родитель</h3><dl><div><dt>Короткий опрос</dt><dd>Доверие и причины ухода</dd></div><div><dt>5–8 интервью в месяц</dt><dd>Почему ведут себя именно так</dd></div><div><dt>Отзывы и поддержка</dt><dd>Повторяющиеся боли</dd></div><div><dt>Совет из 10–15 семей</dt><dd>Первыми видят новые функции</dd></div></dl></div></div><div class="card"><h3>Цели пилота, если участвуют 10 детей</h3><p class="small">Это ориентиры, а не результаты. Проценты на такой выборке обманывают, поэтому считаем детей. Пилот покажет проблемы UX и безопасности, но не докажет спрос: родители лояльны к компании.</p><div class="three"><div class="pi"><b>≥ 7 из 10</b><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><p>сами задают вопрос и понимают ответ</p></div><div class="pi"><b>≥ 4 из 10</b><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><p>возвращаются за неделю без напоминания</p></div><div class="pi"><b>≥ 6 из 10</b><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><p>родителей хотят оставить приложение</p></div></div></div></section>
+<section class="sec" id="data"><h2>Чувствительные данные: четыре вопроса к каждому полю</h2><p class="sub">Хотя бы одно «да» на первые три вопроса — поле чувствительное.</p><ol class="q4"><li>Можно ли узнать ребёнка, по одному полю или вместе с другими?</li><li>Навредит ли утечка?</li><li>Защищено ли законом?</li><li>Нужно ли оно нам? Если нет, не собираем</li></ol><div class="two"><div class="sv s"><h3>Чувствительные</h3><ul><li>Имя, фото, дата рождения</li><li>Запись голоса</li><li>Текст диалога</li><li>Геолокация, школа, адрес</li><li>Контакты родителя, ID устройства</li><li>Здоровье, эмоции, семья</li></ul></div><div class="sv g"><h3>Нечувствительные, без привязки к ребёнку</h3><ul><li>Доля детей 5–8 лет в общей статистике</li><li>Число голосовых запросов за день</li><li>Доля тем: «животные — 30%»</li><li>Версия приложения</li><li>Среднее время ответа</li><li>Число сбоев</li></ul></div></div><div class="card"><h3>Почему весь свободный текст считаю чувствительным</h3><div class="msgs"><p class="bub"><small>Ребёнок написал</small>«Я <mark>Алия</mark> из <mark>школы №5</mark>, <em>меня обижают</em>»</p><i aria-hidden="true">→</i><p class="bub"><small>Уходит в LLM</small>«Я <mark>[ИМЯ]</mark> из <mark>[ШКОЛА]</mark>, <em>меня обижают</em>»</p></div><p class="small">Маскирование скрывает личность, а сигнал тревоги остаётся и запускает протокол безопасности.</p></div><div class="card"><h3>Паспорт данных</h3><div><div class="pa"><b>Аудио</b><span class="lv h">Высокий</span><span>Распознать речь</span><span class="kp">Удаляем сразу</span></div><div class="pa"><b>Текст диалога</b><span class="lv h">Высокий</span><span>Качество и безопасность</span><span class="kp">30 дней, с маскированием</span></div><div class="pa"><b>Возрастная группа в профиле</b><span class="lv m">Средний</span><span>Адаптировать ответ</span><span class="kp">Пока есть аккаунт</span></div><div class="pa"><b>Сбои без ID</b><span class="lv l">Низкий</span><span>Стабильность</span><span class="kp">12 месяцев</span></div></div><p class="small">Сроки предварительные, их утверждает юрист.</p></div><h3>Какие правила меняют продукт</h3><div class="three"><div class="la"><h3>COPPA, США</h3><p>До 13 лет нужно проверяемое согласие родителя. Голосовой отпечаток — тоже персональные данные.</p><p class="so"><b>В продукте:</b> Согласие стоит до первого вопроса, аудио не храним</p></div><div class="la"><h3>Apple 1.3 и 5.1.4</h3><p>В детских приложениях сторонняя аналитика почти закрыта.</p><p class="so"><b>В продукте:</b> События собираем через свой backend</p></div><div class="la"><h3>Apple 5.1.2</h3><p>О передаче личных данных стороннему ИИ нужно сообщить и получить разрешение.</p><p class="so"><b>В продукте:</b> Отдельный экран согласия, маскирование до отправки в LLM, запрет обучения в договоре</p></div></div></section>
+<section class="sec" id="insight"><h2>От данных к решению за шесть шагов</h2><p class="sub">Инструменты подобраны под маленькую команду: сначала простые, тяжёлые добавляем при росте.</p><ol class="pipe"><li><b>Сбор</b><span>Свой backend, PostHog self-hosted</span></li><li><b>Очистка</b><span>Microsoft Presidio + свои правила</span></li><li><b>Хранение</b><span>PostgreSQL, при росте BigQuery</span></li><li><b>Анализ</b><span>SQL, Python, темы через LLM</span></li><li><b>Вывод</b><span>Metabase + интервью</span></li><li><b>Решение</b><span>Decision log, A/B-тест</span></li></ol><div class="card"><h3>Пример: почему уходят после первого ответа</h3><div class="two"><div class="card" style="border:0;padding:0"><p class="small">Доля ушедших после первого ответа</p><div class="ba"><span>5–6 лет</span><span class="bt"><i class="b" style="width:50%"></i></span><b>50%</b></div><div class="ba"><span>7–8 лет</span><span class="bt"><i class="a" style="width:20%"></i></span><b>20%</b></div><p class="small">Условные цифры: 1 000 диалогов, по 500 в каждой группе. В 350 ребёнок ушёл после первого ответа.</p></div><ol class="steps"><li><b>Причина</b><span>На интервью видно: малыши не дослушивают длинные ответы</span></li><li><b>Решение</b><span>Для 5–6 лет максимум 2 предложения и встречный вопрос</span></li><li><b>Проверка</b><span>Цель: снизить уход с 50% до 35%. Для A/B-теста нужно около 170 детей в группе, поэтому до роста аудитории сравниваем версии на интервью</span></li></ol></div></div><div class="card"><h3>Ловушки, которые учтены в плане</h3><div><div class="le"><s>Проценты на 10 детях</s><b>Считаю детей: 7 из 10</b></div><div class="le"><s>200 тестов «доказывают» безопасность</s><b>300 на категорию и повтор после изменений</b></div><div class="le"><s>A/B-тест за 2 недели без трафика</s><b>Сначала расчёт выборки, до этого интервью</b></div><div class="le"><s>Диалоги уходят в LLM без оговорок</s><b>Маскирование, согласие и условия договора</b></div></div></div></section>
+</main>
+<footer><div class="wrap">Учебный кейс. Источники: FTC (COPPA Rule, поправки 2025 года), Apple App Review Guidelines 1.3, 5.1.2, 5.1.4. Не юридическая консультация.</div></footer>
+<script>
+(function () { // phase timeline: one open phase at a time; without script every phase is shown
+  var tabs = [].slice.call(document.querySelectorAll(".gr"));
+  document.documentElement.classList.add("js");
+  function open(n) {
+    tabs.forEach(function (b, i) {
+      b.setAttribute("aria-expanded", String(i === n));
+      document.getElementById(b.getAttribute("aria-controls")).classList.toggle("on", i === n);
+    });
+  }
+  tabs.forEach(function (b, i) { b.addEventListener("click", function () { open(i); }); });
+  open(0);
+})();
+</script>
+
+<!-- Shared by the case pages (inlined by build.py): highlights the section you are reading in the sticky top nav, shows reading progress,
+     and offers "← Back" to return to where you were before jumping to a section (button, Alt+← or the browser's back). -->
+<style>
+.nav { position: sticky; }
+.nav a.active { background: var(--ink); color: var(--bg); }
+.nav a.active:hover { background: var(--ink); color: var(--bg); }
+.nav .progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--focus); transform-origin: 0 50%; transform: scaleX(0); }
+.backjump { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 12;
+  font: inherit; font-size: 14px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  padding: 9px 14px; border-radius: 999px; cursor: pointer; box-shadow: 0 6px 24px rgb(15 23 42 / .16); }
+.backjump:hover { border-color: var(--ink-2); }
+@media (prefers-reduced-motion: no-preference) { .nav a { transition: background .15s, color .15s; } }
+</style>
+<script>
+(function () {
+  const nav = document.querySelector(".nav");
+  if (!nav) return;
+  const row = nav.querySelector(".wrap");
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const pairs = links.map(a => [a, document.getElementById(a.getAttribute("href").slice(1))]).filter(p => p[1]);
+  const bar = document.createElement("div");
+  bar.className = "progress";
+  bar.setAttribute("aria-hidden", "true");
+  nav.appendChild(bar);
+  let current = null, ticking = false;
+
+  function update() {
+    ticking = false;
+    const line = nav.getBoundingClientRect().bottom + 24;
+    let active = null;
+    for (const [a, sec] of pairs) if (sec.getBoundingClientRect().top <= line) active = a;
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atEnd && pairs.length) active = pairs[pairs.length - 1][0];
+    if (active !== current) {
+      if (current) { current.classList.remove("active"); current.removeAttribute("aria-current"); }
+      if (active) {
+        active.classList.add("active");
+        active.setAttribute("aria-current", "location");
+        // keep the active link visible in the horizontally scrolling nav (phones) without moving the page
+        const left = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
+        row.scrollTo({ left: Math.max(0, left), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+      current = active;
+    }
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
+  }
+  // one step back: remember the scroll position before every in-page jump
+  const ru = (document.documentElement.lang || "ru").slice(0, 2) === "ru";
+  const back = document.createElement("button");
+  back.type = "button"; back.className = "backjump"; back.hidden = true;
+  back.textContent = ru ? "\u2190 \u041d\u0430\u0437\u0430\u0434" : "\u2190 Back";
+  back.title = ru ? "\u0412\u0435\u0440\u043d\u0443\u0442\u044c\u0441\u044f \u0442\u0443\u0434\u0430, \u0433\u0434\u0435 \u0432\u044b \u0431\u044b\u043b\u0438 \u00b7 Alt + \u2190" : "Return to where you were \u00b7 Alt + \u2190"; // RU text escaped so English pages stay Cyrillic-free
+  document.body.appendChild(back);
+  const jumps = [];
+  const sync = () => { back.hidden = !jumps.length; };
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => {
+    if (a.getAttribute("href").length < 2) return;
+    jumps.push({ y: window.scrollY, h: location.hash }); if (jumps.length > 50) jumps.shift(); sync();
+  }));
+  function goBack() {
+    if (!jumps.length) return;
+    const y = jumps.pop().y;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    window.scrollTo({ top: y, behavior: "auto" });
+    sync();
+  }
+  back.addEventListener("click", goBack);
+  // the browser's own back: drop the jump it just undid (clicking a link also fires popstate, so compare hashes)
+  window.addEventListener("popstate", () => { if (jumps.length && location.hash === jumps[jumps.length - 1].h) { jumps.pop(); sync(); } });
+  document.addEventListener("keydown", e => { if (e.altKey && e.key === "ArrowLeft" && jumps.length) { e.preventDefault(); goBack(); } });
+
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  update();
+})();
+</script>
+
+<a class="pf-home" href="./#ru" title="На главную — все проекты" aria-label="На главную — все проекты"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg><span>Главная</span></a>
+<style>
+.pf-home { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 25;
+  display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 14px; font-weight: 600; line-height: 1; text-decoration: none;
+  border: 1px solid var(--line, #d0d5dd); background: var(--surface, #fff); color: var(--ink, #0f172a);
+  padding: 10px 14px; border-radius: 999px; box-shadow: 0 6px 24px rgb(15 23 42 / .16); }
+.pf-home:hover { border-color: var(--ink-2, #475467); }
+.pf-home:focus-visible { outline: 2px solid var(--ink, #0f172a); outline-offset: 2px; }
+@media print { .pf-home { display: none; } }
+</style>
+<script>
+(function () {
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+  function toTop() {
+    try { window.scrollTo(0, 0); } catch (e) {}
+    try { if (window.top !== window && document.body) document.body.scrollIntoView({ block: "start" }); } catch (e) {}
+  }
+  window.pfToTop = toTop;
+  function onLoad() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (h && document.getElementById(h)) return; // a link to a section of a long page keeps its place
+    toTop();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", onLoad); else onLoad();
+  window.addEventListener("pageshow", function (e) { if (e.persisted) onLoad(); });
+  var TYPING = /^(INPUT|TEXTAREA|SELECT)$/;
+  function typing(el) { return el && (el.isContentEditable || (TYPING.test(el.tagName) && el.type !== "range" && el.type !== "checkbox" && el.type !== "radio" && el.type !== "button")); }
+  document.addEventListener("pointerdown", function (e) {
+    var a = document.activeElement;
+    if (!typing(a)) return;
+    var t = e.target;
+    if (t && t.closest && t.closest("input, textarea, select, label, [contenteditable]")) return;
+    a.blur();
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    var a = document.activeElement;
+    if (!typing(a) || a.tagName === "TEXTAREA") return;
+    if (e.key === "Enter" || e.key === "Escape") a.blur();
+  });
+})();
+</script>
+</body>
+</html>

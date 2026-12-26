@@ -17,6 +17,7 @@ The owner writes in Russian; reply in Russian unless she switches.
   - `pp.src.html` + `projectpro_text.py` + `ppsim.js` — ProjectPro B2B SaaS retention case (training case, totals from the course brief), a 10-step CRM-style page. `{{key}}` placeholders and the script's `T` come from `projectpro_text.py`; `ppsim.js` generates 2 045 demo accounts that add up exactly to the brief's totals. Builds `projectpro-retention.html` + `en/projectpro-retention.html`.
 
   - `jabu_prio.src.html` + `jabu_prio_text.py` — Jabu Impact × Effort case (Hard level): interactive Jira-style backlog mock (labelled as a mock-up), matrix, map, limits of the method. Tasks, Job Stories and SP are imported from `jabu_sprint_text.TASKS`; Impact scores live in `SCORES`. Builds `jabu-prioritization.html` + `en/…` and `files/jabu-prioritization-jira.csv`.
+  - `kids.src.html` + `kids_text.py` — "ChatGPT for kids" launch case (training case, all figures are assumptions): phase timeline, RACI, scope, safety, feedback, data. Builds `kids-ai-launch.html` + `en/…`.
 
 ## Adding a project
 1. Put the case page in `src/` (or as a plain page at the root plus `en/` copy) and files in `files/`.

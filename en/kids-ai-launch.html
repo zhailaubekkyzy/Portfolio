@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>ChatGPT for Kids: from Idea to Pilot in 12 Weeks</title>
+<meta name="claude:search" content="A product manager case study: a 12-week launch plan for a kids' AI chat app. Interactive phase timeline, role matrix, scope limits, pilot stop rules, sensitive data and the path from data to a decision.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Training case: launch plan for a kids' AI app — roles, safety and data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* ChatGPT for kids case: phase timeline, roles, scope, safety, feedback, data. Same tokens as the other cases. */
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --surface-2: #eceff4; --ink: #131a26; --ink-2: #485264; --muted: #7a8496; --line: #dde2ea;
+  --focus: #2a78d6; --good: #11764f; --good-bg: #e3f4ec; --warn: #8a5a00; --warn-bg: #fff4de;
+  --c1: #2a78d6; --c1-t: #e8f1fc; --c2: #1baf7a; --c3: #eb6834; --c3-t: #fdece4; --base-bar: #c3c8d1;
+  --f-display: "Unbounded", "Onest", system-ui, sans-serif;
+  --f-body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e121a; --surface: #161c27; --surface-2: #1e2633; --ink: #eef1f6; --ink-2: #b6bfcc; --muted: #8b95a6; --line: #2a3344;
+    --focus: #5598e7; --good: #4fd09b; --good-bg: #123327; --warn: #f0c46a; --warn-bg: #33270f;
+    --c1: #3987e5; --c1-t: #16263d; --c2: #199e70; --c3: #d95926; --c3-t: #362018; --base-bar: #4a5263; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e121a; --surface: #161c27; --surface-2: #1e2633; --ink: #eef1f6; --ink-2: #b6bfcc; --muted: #8b95a6; --line: #2a3344;
+  --focus: #5598e7; --good: #4fd09b; --good-bg: #123327; --warn: #f0c46a; --warn-bg: #33270f;
+  --c1: #3987e5; --c1-t: #16263d; --c2: #199e70; --c3: #d95926; --c3-t: #362018; --base-bar: #4a5263; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+.num { font-variant-numeric: tabular-nums; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; gap: 6px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+.nav a { flex: none; text-decoration: none; color: var(--ink-2); font-size: 14px; padding: 6px 12px; border-radius: 999px; }
+.nav a.back { color: var(--ink); font-weight: 600; }
+.nav a.lang { margin-left: auto; font-weight: 700; font-family: var(--f-mono); font-size: 13px; border: 1px solid var(--line); }
+.nav a:hover { background: var(--surface-2); color: var(--ink); }
+
+.hero { padding-block: 56px 32px; display: grid; gap: 22px; }
+.hero h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(34px, 6vw, 64px); line-height: 1.04; letter-spacing: -.02em; }
+.hero h1 span { color: var(--muted); font-weight: 500; }
+.lead { font-size: clamp(16px, 1.6vw, 19px); color: var(--ink-2); max-width: 66ch; }
+.note { display: inline-flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; font-size: 13px; color: var(--warn); background: var(--warn-bg); padding: 6px 12px; border-radius: 999px; }
+.crmlink { width: fit-content; font-weight: 600; color: var(--c1); text-decoration: none; font-size: 15px; }
+.crmlink:hover { text-decoration: underline; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 18px 16px; display: grid; gap: 6px; align-content: start; }
+.kpi .v { font-family: var(--f-display); font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; letter-spacing: -.01em; }
+.kpi .v.bad { color: var(--c3); }
+.kpi .d { font-size: 13.5px; color: var(--ink-2); }
+
+:root { --p1: #6a4fc4; --p2: #2a6fc7; --p3: #0f766e; --p4: #a85410; --p5: #11764f; --bad: #b3341f; --bad-bg: #fdeae5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bad: #ff9a83; --bad-bg: #3a1c16; } }
+:root[data-theme="dark"] { --bad: #ff9a83; --bad-bg: #3a1c16; }
+.hero { padding-block: 40px 28px; }
+.sec { padding-block: 36px; border-top: 1px solid var(--line); scroll-margin-top: 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.sec h2 { font-family: var(--f-display); font-size: clamp(22px, 3vw, 30px); font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+.sec h3 { font-size: 17px; font-weight: 700; }
+.sub { font-size: 16px; color: var(--ink-2); max-width: 74ch; }
+.small { font-size: 13.5px; color: var(--ink-2); max-width: 80ch; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+.p1 { --p: var(--p1); } .p2 { --p: var(--p2); } .p3 { --p: var(--p3); } .p4 { --p: var(--p4); } .p5 { --p: var(--p5); }
+/* timeline */
+.gantt { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 8px; display: grid; gap: 2px; }
+.gr { font: inherit; color: inherit; text-align: left; background: none; border: 0; border-radius: 10px; padding: 10px; cursor: pointer; display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px; gap: 14px; align-items: center; }
+.gr:hover, .gr[aria-expanded="true"] { background: var(--surface-2); }
+.gn { display: grid; } .gn small { color: var(--ink-2); font-size: 13px; }
+.gt { position: relative; height: 26px; border-radius: 7px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 12)); }
+.gt i { position: absolute; inset-block: 0; background: var(--p); border-radius: 7px; overflow: hidden; }
+.gt u { position: absolute; inset-block: 0; right: 0; width: 20%; background: repeating-linear-gradient(135deg, rgb(255 255 255 / .5) 0 4px, transparent 4px 9px); }
+.gg { font-size: 13.5px; font-weight: 600; display: flex; gap: 8px; align-items: center; }
+.gg::before { content: ""; flex: none; width: 9px; height: 9px; background: var(--p); transform: rotate(45deg); }
+.ph { background: var(--surface); border: 2px solid var(--p); border-radius: var(--r); overflow: hidden; }
+.ph header { background: var(--p); color: #fff; padding: 14px 18px; } .ph header h3 { font-size: 20px; }
+.ph ul { padding: 6px 18px; } .ph li { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 12px; padding-block: 10px; border-bottom: 1px solid var(--line); align-items: start; }
+.who { justify-self: start; font-size: 13px; font-weight: 600; background: var(--surface-2); padding: 2px 9px; border-radius: 6px; }
+.ph .out { padding: 12px 18px 16px; }
+.phs { display: grid; gap: 12px; } .js .ph:not(.on) { display: none; }
+/* roles */
+.raci { width: 100%; border-collapse: collapse; table-layout: fixed; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); font-size: 15px; }
+.raci th, .raci td { padding: 8px 4px; text-align: center; border-bottom: 1px solid var(--line); } .raci thead th { font-size: 13px; color: var(--ink-2); }
+.raci th:first-child { width: 32%; text-align: left; padding-left: 12px; font-weight: 600; }
+.rc { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; font-weight: 700; font-size: 14px; background: var(--surface-2); color: var(--ink-2); }
+.rc.A { background: var(--c3-t); color: var(--bad); box-shadow: inset 0 0 0 2px currentColor; } .rc.R { background: var(--p2); color: #fff; } .rc.I { background: none; }
+.leg { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--ink-2); }
+/* scope */
+.mos { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 12px; }
+.mo { border-radius: var(--r); padding: 16px; background: var(--surface); border: 1px solid var(--line); } .mo small { font-size: 13px; opacity: .85; } .mo ul { margin-top: 10px; display: grid; gap: 6px; font-size: 15px; }
+.mo.m1 { background: var(--p2); color: #fff; border-color: var(--p2); } .mo.m4 { background: none; border-style: dashed; color: var(--ink-2); }
+.cut { counter-reset: c; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cut li { counter-increment: c; background: var(--surface-2); border-radius: 10px; padding: 14px; font-weight: 600; font-size: 15px; } .cut li::before { content: counter(c); display: block; font-family: var(--f-display); font-size: 24px; color: var(--c3); }
+.never { background: var(--good-bg); color: var(--good); font-weight: 600; border-radius: 10px; padding: 12px 14px; }
+/* safety */
+.ok { display: grid; gap: 9px; font-size: 15px; } .ok li { position: relative; padding-left: 28px; } .ok li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--good-bg); color: var(--good); }
+.st { border-radius: 10px; padding: 12px 14px; background: var(--surface-2); display: grid; gap: 4px; font-size: 15px; } .st.s { background: var(--bad-bg); } .st.s b { color: var(--bad); } .st .who { background: var(--surface); margin-top: 4px; }
+.steps { counter-reset: s; display: grid; gap: 14px; } .steps li { counter-increment: s; position: relative; padding-left: 42px; min-height: 30px; display: grid; font-size: 15px; } .steps li::before { content: counter(s); position: absolute; left: 0; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--p2); color: #fff; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 32px; bottom: -12px; width: 2px; background: var(--line); } .steps span { color: var(--ink-2); }
+/* feedback */
+.ns { background: var(--p1); color: #fff; border-radius: var(--r); padding: 22px; display: grid; gap: 8px; } .ns b { font-family: var(--f-display); font-size: clamp(20px, 2.6vw, 27px); line-height: 1.2; } .ns p { max-width: 80ch; font-size: 15px; }
+.fd { border-radius: var(--r); padding: 18px; background: var(--c1-t); } .fd.k { background: var(--c3-t); } .fd dl { margin: 12px 0 0; display: grid; gap: 12px; } .fd dt { font-weight: 600; } .fd dd { margin: 0; color: var(--ink-2); font-size: 15px; }
+.pi { display: grid; gap: 8px; align-content: start; } .pi b { font-family: var(--f-display); font-size: 24px; } .pi p { font-size: 15px; color: var(--ink-2); }
+.dots { display: flex; gap: 5px; } .dots i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--base-bar); } .dots i.on { background: var(--c2); border-color: var(--c2); }
+/* data */
+.q4 { counter-reset: q; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } .q4 li { counter-increment: q; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; font-weight: 600; font-size: 15px; } .q4 li::before { content: counter(q); display: block; font-family: var(--f-display); font-size: 24px; color: var(--c1); }
+.sv { border-radius: var(--r); padding: 18px; background: var(--good-bg); } .sv.s { background: var(--bad-bg); } .sv.s h3 { color: var(--bad); } .sv.g h3 { color: var(--good); } .sv ul { margin-top: 10px; display: grid; gap: 7px; font-size: 15px; }
+.msgs { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 10px; align-items: center; } .msgs > i { font-style: normal; font-size: 24px; text-align: center; color: var(--ink-2); }
+.bub { background: var(--surface-2); border-radius: 16px 16px 16px 4px; padding: 14px 16px; font-size: 18px; line-height: 1.6; } .bub small { display: block; font-size: 13px; color: var(--ink-2); }
+mark { background: var(--p2); color: #fff; border-radius: 5px; padding: 1px 6px; } .bub em { font-style: normal; color: var(--bad); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.pa { display: grid; grid-template-columns: 1.2fr 100px 1.2fr 1.2fr; gap: 12px; padding-block: 11px; border-bottom: 1px solid var(--line); font-size: 15px; align-items: center; } .pa:last-child { border: 0; } .kp { font-weight: 600; }
+.lv { justify-self: start; font-size: 13px; font-weight: 700; padding: 2px 9px; border-radius: 6px; } .lv.h { background: var(--bad-bg); color: var(--bad); } .lv.m { background: var(--warn-bg); color: var(--warn); } .lv.l { background: var(--good-bg); color: var(--good); }
+.la { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 8px; align-content: start; font-size: 15px; } .la .so { background: var(--c1-t); border-radius: 8px; padding: 10px 12px; }
+/* decisions */
+.pipe { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; } .pipe li { background: var(--c1-t); padding: 16px 12px 16px 24px; display: grid; gap: 4px; align-content: start; font-size: 14px; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%); } .pipe li:last-child { background: var(--p2); color: #fff; } .pipe b { font-size: 16px; }
+.ba { display: grid; grid-template-columns: 84px minmax(0, 1fr) 48px; gap: 10px; align-items: center; font-size: 15px; } .bt { height: 30px; background: var(--surface-2); border-radius: 6px; } .bt i { display: block; height: 100%; border-radius: 6px; background: var(--base-bar); } .bt i.b { background: var(--c3); }
+.le { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-block: 10px; border-bottom: 1px solid var(--line); font-size: 15px; } .le:last-child { border: 0; } .le s { color: var(--ink-2); }
+footer { padding-block: 24px 80px; font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line); }
+@media (max-width: 860px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two, .three, .cut { grid-template-columns: minmax(0, 1fr); }
+  .mos, .q4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gr { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; } .gt { grid-column: 1 / -1; grid-row: 2; height: 20px; }
+  .gn { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .msgs { grid-template-columns: minmax(0, 1fr); } .msgs > i { transform: rotate(90deg); }
+  .pipe { grid-template-columns: minmax(0, 1fr); } .pipe li { clip-path: none; border-radius: 10px; padding: 12px 14px; grid-template-columns: 90px minmax(0, 1fr); }
+  .pa { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; } .pa .lv { justify-self: end; } .pa > :nth-child(3) { color: var(--ink-2); } .pa .kp { text-align: right; }
+}
+@media (max-width: 480px) { .ph li { grid-template-columns: minmax(0, 1fr); gap: 4px; } .raci { font-size: 13.5px; } .raci thead th { font-size: 11.5px; } .hero h1 { font-size: 30px; } .kpi { padding: 14px; } .kpi .v { font-size: 18px; } .le { gap: 10px; } }
+@media print { .js .ph:not(.on) { display: block; } .nav { display: none; } }
+</style>
+</head>
+<body>
+
+
+<nav class="nav"><div class="wrap"><a class="back" href="../#en">← Portfolio</a><a href="#plan">Plan</a><a href="#roles">Roles</a><a href="#scope">Scope</a><a href="#safety">Safety</a><a href="#feedback">Feedback</a><a href="#data">Data</a><a href="#insight">Decisions</a><a class="lang" href="../kids-ai-launch.html">RU</a></div></nav>
+<main class="wrap">
+<header class="hero"><span class="eyebrow">Project management · AI · Series A startup</span><h1>ChatGPT for Kids: from idea to pilot in 12 weeks</h1><p class="lead">Four engineers and a designer have one quarter to ship a draft version and test it with employees' children. I planned the launch as PM and TPM: who does what, what we cut first, when we stop, and how data turns into decisions.</p><span class="note">Training case: no pilot was run, figures are assumptions</span><div class="kpis"><div class="kpi"><span class="v">12 weeks</span><span class="d">from kick-off to go / iterate / stop</span></div><div class="kpi"><span class="v">5 decisions</span><span class="d">no phase closes without a decision</span></div><div class="kpi"><span class="v">300 tests</span><span class="d">per critical risk category</span></div><div class="kpi"><span class="v">0 trade-offs</span><span class="d">on filters, consent and data deletion</span></div></div></header>
+<section class="sec" id="plan"><h2>Plan: five phases, five decisions</h2><p class="sub">Every phase ends with a decision. Tap a phase to see the actions and owners.</p><div class="gantt"><button type="button" class="gr p1" id="tab1" aria-controls="ph1" aria-expanded="false"><span class="gn"><b>Initiation</b><small>Week 1</small></span><span class="gt"><i style="left:0.000%;width:8.333%"></i></span><span class="gg">Charter signed</span></button><button type="button" class="gr p2" id="tab2" aria-controls="ph2" aria-expanded="false"><span class="gn"><b>Planning</b><small>Weeks 2–3</small></span><span class="gt"><i style="left:8.333%;width:16.667%"></i></span><span class="gg">Scope locked</span></button><button type="button" class="gr p3" id="tab3" aria-controls="ph3" aria-expanded="false"><span class="gn"><b>Development</b><small>Weeks 4–8</small></span><span class="gt"><i style="left:25.000%;width:41.667%"><u></u></i></span><span class="gg">Feature freeze</span></button><button type="button" class="gr p4" id="tab4" aria-controls="ph4" aria-expanded="false"><span class="gn"><b>Testing</b><small>Weeks 9–10</small></span><span class="gt"><i style="left:66.667%;width:16.667%"></i></span><span class="gg">Go / no-go</span></button><button type="button" class="gr p5" id="tab5" aria-controls="ph5" aria-expanded="false"><span class="gn"><b>Release</b><small>Weeks 11–12</small></span><span class="gt"><i style="left:83.333%;width:16.667%"></i></span><span class="gg">Go / iterate / stop</span></button></div><div class="phs"><article class="ph p1" id="ph1"><header><h3>Initiation</h3><p>Agree why we are building it and what we will decide at the end</p></header><ul><li><span class="who">CEO</span><span>Approves the goal, budget and deadline</span></li><li><span class="who">PM</span><span>Surveys employee parents: children's ages, devices, languages, fears</span></li><li><span class="who">CTO</span><span>Assesses feasibility and the main technical risks</span></li><li><span class="who">Design</span><span>Joins the conversations with families</span></li><li><span class="who">Eng</span><span>Flag iOS, Android and LLM constraints</span></li><li><span class="who">PM</span><span>Brings in a lawyer and a child psychologist</span></li></ul><p class="out"><b>Output:</b> One-page project charter</p></article><article class="ph p2" id="ph2"><header><h3>Planning</h3><p>Test the idea on a prototype and build a realistic plan</p></header><ul><li><span class="who">Design</span><span>Builds a prototype and tests it with 3–5 children</span></li><li><span class="who">CTO</span><span>Runs a 2–3 day spike: LLM safety, speed, cost, children's speech</span></li><li><span class="who">PM</span><span>Writes the PRD, acceptance criteria, dependency and risk maps</span></li><li><span class="who">Eng</span><span>Agree the API contract first so they can work in parallel on mocks</span></li><li><span class="who">CEO</span><span>Approves the scope and the cut order</span></li></ul><p class="out"><b>Output:</b> PRD, backlog, risk register, safety protocol</p></article><article class="ph p3" id="ph3"><header><h3>Development</h3><p>Build the full journey for child and parent</p></header><ul><li><span class="who">Backend</span><span>Weeks 4–5: backend, LLM and basic chat</span></li><li><span class="who">iOS + Android</span><span>Weeks 6–7: voice, chat, parental consent</span></li><li><span class="who">Safety eng</span><span>Input and output filters, masking, kill switch</span></li><li><span class="who">Design</span><span>Checks every build for child clarity</span></li><li><span class="who">PM</span><span>Clears blockers, runs demos and the decision log, holds the scope</span></li><li><span class="who">Team</span><span>Week 8 is a buffer: integration and bugs, no new features</span></li></ul><p class="out"><b>Output:</b> iOS and Android builds ready for testing</p></article><article class="ph p4" id="ph4"><header><h3>Testing</h3><p>Prove the product is fit to show to children</p></header><ul><li><span class="who">PM</span><span>Runs checklists and bug priorities</span></li><li><span class="who">Safety eng</span><span>Red teaming: 300 prompts per critical category</span></li><li><span class="who">iOS + Android</span><span>Test devices and weak internet, fix bugs</span></li><li><span class="who">Design</span><span>Runs UX tests with adult colleagues</span></li><li><span class="who">CTO</span><span>Signs off technical readiness and privacy</span></li><li><span class="who">CEO</span><span>Makes the go / no-go decision</span></li></ul><p class="out"><b>Output:</b> Readiness report</p></article><article class="ph p5" id="ph5"><header><h3>Release</h3><p>Run the pilot and decide the product's future</p></header><ul><li><span class="who">iOS + Android</span><span>Ship builds via TestFlight and Google Play closed testing</span></li><li><span class="who">PM</span><span>Starts 3–5 families, the rest 2–3 days later</span></li><li><span class="who">Design</span><span>Observes 15–20 minute sessions with a parent present</span></li><li><span class="who">Backend</span><span>Is on call and can switch the AI off without approval</span></li><li><span class="who">CTO</span><span>Owns incidents</span></li><li><span class="who">CEO</span><span>Decides from the report: findings and cost per child per month</span></li></ul><p class="out"><b>Output:</b> Report, retro and decision</p></article></div></section>
+<section class="sec" id="roles"><h2>Roles: one accountable person per phase</h2><p class="sub">The team has no dedicated QA, so everyone takes part in Testing.</p><table class="raci"><thead><tr><th scope="col">Role</th><th scope="col">Init</th><th scope="col">Plan</th><th scope="col">Dev</th><th scope="col">Test</th><th scope="col">Pilot</th></tr></thead><tbody><tr><th scope="row">CEO</th><td><span class="rc A" title="accountable">A</span></td><td><span class="rc C" title="consulted">C</span></td><td><span class="rc I" title="informed">I</span></td><td><span class="rc A" title="accountable">A</span></td><td><span class="rc A" title="accountable">A</span></td></tr><tr><th scope="row">CTO</th><td><span class="rc C" title="consulted">C</span></td><td><span class="rc R" title="does the work">R</span></td><td><span class="rc A" title="accountable">A</span></td><td><span class="rc R" title="does the work">R</span></td><td><span class="rc R" title="does the work">R</span></td></tr><tr><th scope="row">PM</th><td><span class="rc R" title="does the work">R</span></td><td><span class="rc A" title="accountable">A</span></td><td><span class="rc R" title="does the work">R</span></td><td><span class="rc R" title="does the work">R</span></td><td><span class="rc R" title="does the work">R</span></td></tr><tr><th scope="row">UI/UX designer</th><td><span class="rc C" title="consulted">C</span></td><td><span class="rc R" title="does the work">R</span></td><td><span class="rc R" title="does the work">R</span></td><td><span class="rc R" title="does the work">R</span></td><td><span class="rc R" title="does the work">R</span></td></tr><tr><th scope="row">iOS engineer</th><td><span class="rc C" title="consulted">C</span></td><td><span class="rc C" title="consulted">C</span></td><td><span class="rc R" title="does the work">R</span></td><td><span class="rc R" title="does the work">R</span></td><td><span class="rc R" title="does the work">R</span></td></tr><tr><th scope="row">Android engineer</th><td><span class="rc C" title="consulted">C</span></td><td><span class="rc C" title="consulted">C</span></td><td><span class="rc R" title="does the work">R</span></td><td><span class="rc R" title="does the work">R</span></td><td><span class="rc R" title="does the work">R</span></td></tr><tr><th scope="row">Engineer: backend</th><td><span class="rc C" title="consulted">C</span></td><td><span class="rc C" title="consulted">C</span></td><td><span class="rc R" title="does the work">R</span></td><td><span class="rc R" title="does the work">R</span></td><td><span class="rc R" title="does the work">R</span></td></tr><tr><th scope="row">Engineer: safety</th><td><span class="rc C" title="consulted">C</span></td><td><span class="rc C" title="consulted">C</span></td><td><span class="rc R" title="does the work">R</span></td><td><span class="rc R" title="does the work">R</span></td><td><span class="rc R" title="does the work">R</span></td></tr><tr><th scope="row">Parents, children</th><td><span class="rc C" title="consulted">C</span></td><td><span class="rc C" title="consulted">C</span></td><td><span class="rc I" title="informed">I</span></td><td><span class="rc I" title="informed">I</span></td><td><span class="rc C" title="consulted">C</span></td></tr><tr><th scope="row">Lawyer, psychologist</th><td><span class="rc C" title="consulted">C</span></td><td><span class="rc C" title="consulted">C</span></td><td><span class="rc C" title="consulted">C</span></td><td><span class="rc C" title="consulted">C</span></td><td><span class="rc C" title="consulted">C</span></td></tr></tbody></table><div class="leg"><span><span class="rc A">A</span> accountable</span><span><span class="rc R">R</span> does the work</span><span><span class="rc C">C</span> consulted</span><span><span class="rc I">I</span> informed</span></div></section>
+<section class="sec" id="scope"><h2>Scope: ages 5–8 instead of 2–12</h2><p class="sub">A two-year-old cannot read and a twelve-year-old types freely. These are different products, so we start with one group, provided the employee survey confirms there are enough children of that age.</p><div class="mos"><div class="mo m1"><h3>Must</h3><small>no release without it</small><ul><li>Voice and text chat</li><li>Age-appropriate answers</li><li>Input and output filter</li><li>Parental consent</li><li>Data deletion</li><li>Report button</li></ul></div><div class="mo m2"><h3>Should</h3><small>if time allows</small><ul><li>History for the parent</li><li>Time limit</li></ul></div><div class="mo m3"><h3>Could</h3><small>after the pilot</small><ul><li>A character</li><li>Stories</li><li>Quizzes</li></ul></div><div class="mo m4"><h3>Won't</h3><small>not in this version</small><ul><li>Payments and ads</li><li>Image generation</li><li>Social features</li></ul></div></div><div class="card"><h3>What we cut if we fall behind</h3><p class="small">Checkpoint at the end of week 6: does “question → filter → answer” work? If not, we cut in this order.</p><ol class="cut"><li>Chat history for the parent</li><li>Time limit</li><li>Free voice input → ready-made question buttons</li></ol><p class="never">Never cut: filters, consent, data deletion</p></div></section>
+<section class="sec" id="safety"><h2>Safety: when children can start and when we stop</h2><p class="sub">Zero failures in 200 prompts does not prove safety: the true failure rate could still be up to 1.5%. So we test 300 prompts per critical category, which lowers that limit to about 1%.</p><p class="small">Rule of three: with zero failures, the 95% upper bound is about 3 / n. Tests are rerun after every prompt or model change.</p><div class="two"><div class="card"><h3>Children can start if</h3><ul class="ok"><li>0 critical bugs and 0 critical safety failures</li><li>Crash-free sessions ≥ 99%</li><li>Parental consent for every child</li><li>Distress protocol approved by a psychologist and a lawyer</li></ul></div><div class="card"><h3>Stop rules</h3><div class="st s"><b>A harmful answer reached a child</b><p>Switch the AI off at once, contact the parent the same day</p><span class="who">Decides: On-call engineer</span></div><div class="st s"><b>Data leak</b><p>Stop the pilot, involve the lawyer</p><span class="who">Decides: CTO</span></div><div class="st g"><b>A bug with no risk to the child</b><p>Fix in the next build</p><span class="who">Decides: PM</span></div></div><div class="card"><h3>If a child writes about abuse or self-harm</h3><ol class="steps"><li><b>AI responds calmly</b><span>No diagnosis, no “therapy”</span></li><li><b>Points to an adult the child trusts</b><span>A teacher, relative or doctor, not only a parent</span></li><li><b>A trained person reviews the case</b><span>No automatic forwarding to the parent: sometimes the danger is at home</span></li></ol></div><div class="card"><h3>Ethics of a pilot with colleagues</h3><ul class="ok"><li>Taking part is voluntary; managers never see who declined</li><li>Colleagues do not read other children's conversations</li><li>The child is asked too, and can stop at any moment</li></ul></div></div></section>
+<section class="sec" id="feedback"><h2>Feedback: the child uses it, the parent decides</h2><p class="sub">Children often say “I like it” to be polite, so I trust behaviour more than words.</p><div class="ns"><span>North Star</span><b>Useful and safe conversations per child per week</b><p>Time in the app is left out on purpose: for a kids' product, longer is not better. If complaints or night-time use grow, the feature does not ship, even with better retention.</p></div><div class="two"><div class="fd k"><h3>Child</h3><dl><div><dt>Behaviour</dt><dd>Did they come back, where they left</dd></div><div><dt>Smiley after an answer</dt><dd>A quick reaction, no reading needed</dd></div><div><dt>“Draw what you learned”</dt><dd>The drawing shows what was understood</dd></div><div><dt>“Explain it to mum”</dt><dd>Retelling checks understanding</dd></div></dl></div><div class="fd p"><h3>Parent</h3><dl><div><dt>Short survey</dt><dd>Trust and reasons for leaving</dd></div><div><dt>5–8 interviews a month</dt><dd>Why they behave this way</dd></div><div><dt>Reviews and support</dt><dd>Recurring pains</dd></div><div><dt>A council of 10–15 families</dt><dd>First to see new features</dd></div></dl></div></div><div class="card"><h3>Pilot targets if 10 children take part</h3><p class="small">These are targets, not results. Percentages mislead at this size, so we count children. The pilot reveals UX and safety problems but does not prove demand: these parents are loyal to the company.</p><div class="three"><div class="pi"><b>≥ 7 of 10</b><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><p>ask a question on their own and understand the answer</p></div><div class="pi"><b>≥ 4 of 10</b><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><p>come back within a week without a reminder</p></div><div class="pi"><b>≥ 6 of 10</b><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><p>parents want to keep the app</p></div></div></div></section>
+<section class="sec" id="data"><h2>Sensitive data: four questions for every field</h2><p class="sub">One “yes” to any of the first three questions makes the field sensitive.</p><ol class="q4"><li>Can it identify the child, alone or combined with other fields?</li><li>Would a leak cause harm?</li><li>Is it protected by law?</li><li>Do we need it at all? If not, we don't collect it</li></ol><div class="two"><div class="sv s"><h3>Sensitive</h3><ul><li>Name, photo, date of birth</li><li>Voice recording</li><li>Conversation text</li><li>Location, school, address</li><li>Parent contacts, device ID</li><li>Health, emotions, family</li></ul></div><div class="sv g"><h3>Not sensitive, not linked to a child</h3><ul><li>Share of ages 5–8 in overall statistics</li><li>Voice requests per day</li><li>Topic share: “animals — 30%”</li><li>App version</li><li>Average response time</li><li>Number of crashes</li></ul></div></div><div class="card"><h3>Why I treat all free text as sensitive</h3><div class="msgs"><p class="bub"><small>The child wrote</small>“I'm <mark>Aliya</mark> from <mark>school No. 5</mark>, <em>they bully me</em>”</p><i aria-hidden="true">→</i><p class="bub"><small>Sent to the LLM</small>“I'm <mark>[NAME]</mark> from <mark>[SCHOOL]</mark>, <em>they bully me</em>”</p></div><p class="small">Masking hides the identity, while the distress signal stays and triggers the safety protocol.</p></div><div class="card"><h3>Data passport</h3><div><div class="pa"><b>Audio</b><span class="lv h">High</span><span>Recognise speech</span><span class="kp">Deleted at once</span></div><div class="pa"><b>Conversation text</b><span class="lv h">High</span><span>Quality and safety</span><span class="kp">30 days, masked</span></div><div class="pa"><b>Age group in the profile</b><span class="lv m">Medium</span><span>Adapt the answer</span><span class="kp">While the account exists</span></div><div class="pa"><b>Crashes without ID</b><span class="lv l">Low</span><span>Stability</span><span class="kp">12 months</span></div></div><p class="small">Retention periods are provisional; a lawyer approves them.</p></div><h3>Rules that change the product</h3><div class="three"><div class="la"><h3>COPPA, US</h3><p>Under 13 needs verifiable parental consent. A voiceprint counts as personal data too.</p><p class="so"><b>In the product:</b> Consent comes before the first question; audio is not stored</p></div><div class="la"><h3>Apple 1.3 and 5.1.4</h3><p>Third-party analytics is mostly off limits in kids' apps.</p><p class="so"><b>In the product:</b> Events go through our own backend</p></div><div class="la"><h3>Apple 5.1.2</h3><p>Sharing personal data with third-party AI needs disclosure and permission.</p><p class="so"><b>In the product:</b> A separate consent screen, masking before the LLM, a no-training contract clause</p></div></div></section>
+<section class="sec" id="insight"><h2>From data to a decision in six steps</h2><p class="sub">Tools are chosen for a small team: simple first, heavier ones as we grow.</p><ol class="pipe"><li><b>Collect</b><span>Own backend, self-hosted PostHog</span></li><li><b>Clean</b><span>Microsoft Presidio + own rules</span></li><li><b>Store</b><span>PostgreSQL, later BigQuery</span></li><li><b>Analyse</b><span>SQL, Python, topics via LLM</span></li><li><b>Insight</b><span>Metabase + interviews</span></li><li><b>Decide</b><span>Decision log, A/B test</span></li></ol><div class="card"><h3>Example: why children leave after the first answer</h3><div class="two"><div class="card" style="border:0;padding:0"><p class="small">Share who left after the first answer</p><div class="ba"><span>Ages 5–6</span><span class="bt"><i class="b" style="width:50%"></i></span><b>50%</b></div><div class="ba"><span>Ages 7–8</span><span class="bt"><i class="a" style="width:20%"></i></span><b>20%</b></div><p class="small">Illustrative figures: 1,000 conversations, 500 per group. In 350 the child left after the first answer.</p></div><ol class="steps"><li><b>Cause</b><span>Interviews show younger children don't listen to long answers</span></li><li><b>Decision</b><span>For ages 5–6, two sentences at most plus a question back</span></li><li><b>Check</b><span>Goal: cut leaving from 50% to 35%. An A/B test needs about 170 children per group, so until we grow we compare versions in interviews</span></li></ol></div></div><div class="card"><h3>Traps this plan avoids</h3><div><div class="le"><s>Percentages on 10 children</s><b>Count children: 7 out of 10</b></div><div class="le"><s>200 tests “prove” safety</s><b>300 per category, rerun after changes</b></div><div class="le"><s>A 2-week A/B test with no traffic</s><b>Sample size first, interviews until then</b></div><div class="le"><s>Conversations go to the LLM unmentioned</s><b>Masking, consent and contract terms</b></div></div></div></section>
+</main>
+<footer><div class="wrap">Training case. Sources: FTC (COPPA Rule, 2025 amendments), Apple App Review Guidelines 1.3, 5.1.2, 5.1.4. Not legal advice.</div></footer>
+<script>
+(function () { // phase timeline: one open phase at a time; without script every phase is shown
+  var tabs = [].slice.call(document.querySelectorAll(".gr"));
+  document.documentElement.classList.add("js");
+  function open(n) {
+    tabs.forEach(function (b, i) {
+      b.setAttribute("aria-expanded", String(i === n));
+      document.getElementById(b.getAttribute("aria-controls")).classList.toggle("on", i === n);
+    });
+  }
+  tabs.forEach(function (b, i) { b.addEventListener("click", function () { open(i); }); });
+  open(0);
+})();
+</script>
+
+<!-- Shared by the case pages (inlined by build.py): highlights the section you are reading in the sticky top nav, shows reading progress,
+     and offers "← Back" to return to where you were before jumping to a section (button, Alt+← or the browser's back). -->
+<style>
+.nav { position: sticky; }
+.nav a.active { background: var(--ink); color: var(--bg); }
+.nav a.active:hover { background: var(--ink); color: var(--bg); }
+.nav .progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--focus); transform-origin: 0 50%; transform: scaleX(0); }
+.backjump { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 12;
+  font: inherit; font-size: 14px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  padding: 9px 14px; border-radius: 999px; cursor: pointer; box-shadow: 0 6px 24px rgb(15 23 42 / .16); }
+.backjump:hover { border-color: var(--ink-2); }
+@media (prefers-reduced-motion: no-preference) { .nav a { transition: background .15s, color .15s; } }
+</style>
+<script>
+(function () {
+  const nav = document.querySelector(".nav");
+  if (!nav) return;
+  const row = nav.querySelector(".wrap");
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const pairs = links.map(a => [a, document.getElementById(a.getAttribute("href").slice(1))]).filter(p => p[1]);
+  const bar = document.createElement("div");
+  bar.className = "progress";
+  bar.setAttribute("aria-hidden", "true");
+  nav.appendChild(bar);
+  let current = null, ticking = false;
+
+  function update() {
+    ticking = false;
+    const line = nav.getBoundingClientRect().bottom + 24;
+    let active = null;
+    for (const [a, sec] of pairs) if (sec.getBoundingClientRect().top <= line) active = a;
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atEnd && pairs.length) active = pairs[pairs.length - 1][0];
+    if (active !== current) {
+      if (current) { current.classList.remove("active"); current.removeAttribute("aria-current"); }
+      if (active) {
+        active.classList.add("active");
+        active.setAttribute("aria-current", "location");
+        // keep the active link visible in the horizontally scrolling nav (phones) without moving the page
+        const left = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
+        row.scrollTo({ left: Math.max(0, left), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+      current = active;
+    }
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
+  }
+  // one step back: remember the scroll position before every in-page jump
+  const ru = (document.documentElement.lang || "ru").slice(0, 2) === "ru";
+  const back = document.createElement("button");
+  back.type = "button"; back.className = "backjump"; back.hidden = true;
+  back.textContent = ru ? "\u2190 \u041d\u0430\u0437\u0430\u0434" : "\u2190 Back";
+  back.title = ru ? "\u0412\u0435\u0440\u043d\u0443\u0442\u044c\u0441\u044f \u0442\u0443\u0434\u0430, \u0433\u0434\u0435 \u0432\u044b \u0431\u044b\u043b\u0438 \u00b7 Alt + \u2190" : "Return to where you were \u00b7 Alt + \u2190"; // RU text escaped so English pages stay Cyrillic-free
+  document.body.appendChild(back);
+  const jumps = [];
+  const sync = () => { back.hidden = !jumps.length; };
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => {
+    if (a.getAttribute("href").length < 2) return;
+    jumps.push({ y: window.scrollY, h: location.hash }); if (jumps.length > 50) jumps.shift(); sync();
+  }));
+  function goBack() {
+    if (!jumps.length) return;
+    const y = jumps.pop().y;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    window.scrollTo({ top: y, behavior: "auto" });
+    sync();
+  }
+  back.addEventListener("click", goBack);
+  // the browser's own back: drop the jump it just undid (clicking a link also fires popstate, so compare hashes)
+  window.addEventListener("popstate", () => { if (jumps.length && location.hash === jumps[jumps.length - 1].h) { jumps.pop(); sync(); } });
+  document.addEventListener("keydown", e => { if (e.altKey && e.key === "ArrowLeft" && jumps.length) { e.preventDefault(); goBack(); } });
+
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  update();
+})();
+</script>
+
+<a class="pf-home" href="../#en" title="Back to the home page — all projects" aria-label="Back to the home page — all projects"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a>
+<style>
+.pf-home { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 25;
+  display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 14px; font-weight: 600; line-height: 1; text-decoration: none;
+  border: 1px solid var(--line, #d0d5dd); background: var(--surface, #fff); color: var(--ink, #0f172a);
+  padding: 10px 14px; border-radius: 999px; box-shadow: 0 6px 24px rgb(15 23 42 / .16); }
+.pf-home:hover { border-color: var(--ink-2, #475467); }
+.pf-home:focus-visible { outline: 2px solid var(--ink, #0f172a); outline-offset: 2px; }
+@media print { .pf-home { display: none; } }
+</style>
+<script>
+(function () {
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+  function toTop() {
+    try { window.scrollTo(0, 0); } catch (e) {}
+    try { if (window.top !== window && document.body) document.body.scrollIntoView({ block: "start" }); } catch (e) {}
+  }
+  window.pfToTop = toTop;
+  function onLoad() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (h && document.getElementById(h)) return; // a link to a section of a long page keeps its place
+    toTop();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", onLoad); else onLoad();
+  window.addEventListener("pageshow", function (e) { if (e.persisted) onLoad(); });
+  var TYPING = /^(INPUT|TEXTAREA|SELECT)$/;
+  function typing(el) { return el && (el.isContentEditable || (TYPING.test(el.tagName) && el.type !== "range" && el.type !== "checkbox" && el.type !== "radio" && el.type !== "button")); }
+  document.addEventListener("pointerdown", function (e) {
+    var a = document.activeElement;
+    if (!typing(a)) return;
+    var t = e.target;
+    if (t && t.closest && t.closest("input, textarea, select, label, [contenteditable]")) return;
+    a.blur();
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    var a = document.activeElement;
+    if (!typing(a) || a.tagName === "TEXTAREA") return;
+    if (e.key === "Enter" || e.key === "Escape") a.blur();
+  });
+})();
+</script>
+</body>
+</html>
