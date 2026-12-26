@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Three Crises in One Quarter: a PM's Decisions</title>
+<meta name="claude:search" content="A product manager case study on project crises: a key engineer falls ill, the architecture is too slow and an investor demo appears. Week timeline, options with their price, a day plan, roles and plan-change signals.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Training case: a sick engineer, a slow architecture and a sudden investor demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Three crises case (sequel to the kids launch case): overview map, three crises, alignment, signals, practice. Same tokens as the other cases. */
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --surface-2: #eceff4; --ink: #131a26; --ink-2: #485264; --muted: #7a8496; --line: #dde2ea;
+  --focus: #2a78d6; --good: #11764f; --good-bg: #e3f4ec; --warn: #8a5a00; --warn-bg: #fff4de;
+  --c1: #2a78d6; --c1-t: #e8f1fc; --c2: #1baf7a; --c3: #eb6834; --c3-t: #fdece4; --base-bar: #c3c8d1;
+  --f-display: "Unbounded", "Onest", system-ui, sans-serif;
+  --f-body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e121a; --surface: #161c27; --surface-2: #1e2633; --ink: #eef1f6; --ink-2: #b6bfcc; --muted: #8b95a6; --line: #2a3344;
+    --focus: #5598e7; --good: #4fd09b; --good-bg: #123327; --warn: #f0c46a; --warn-bg: #33270f;
+    --c1: #3987e5; --c1-t: #16263d; --c2: #199e70; --c3: #d95926; --c3-t: #362018; --base-bar: #4a5263; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e121a; --surface: #161c27; --surface-2: #1e2633; --ink: #eef1f6; --ink-2: #b6bfcc; --muted: #8b95a6; --line: #2a3344;
+  --focus: #5598e7; --good: #4fd09b; --good-bg: #123327; --warn: #f0c46a; --warn-bg: #33270f;
+  --c1: #3987e5; --c1-t: #16263d; --c2: #199e70; --c3: #d95926; --c3-t: #362018; --base-bar: #4a5263; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+.num { font-variant-numeric: tabular-nums; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; gap: 6px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+.nav a { flex: none; text-decoration: none; color: var(--ink-2); font-size: 14px; padding: 6px 12px; border-radius: 999px; }
+.nav a.back { color: var(--ink); font-weight: 600; }
+.nav a.lang { margin-left: auto; font-weight: 700; font-family: var(--f-mono); font-size: 13px; border: 1px solid var(--line); }
+.nav a:hover { background: var(--surface-2); color: var(--ink); }
+
+.hero { padding-block: 56px 32px; display: grid; gap: 22px; }
+.hero h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(34px, 6vw, 64px); line-height: 1.04; letter-spacing: -.02em; }
+.hero h1 span { color: var(--muted); font-weight: 500; }
+.lead { font-size: clamp(16px, 1.6vw, 19px); color: var(--ink-2); max-width: 66ch; }
+.note { display: inline-flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; font-size: 13px; color: var(--warn); background: var(--warn-bg); padding: 6px 12px; border-radius: 999px; }
+.crmlink { width: fit-content; font-weight: 600; color: var(--c1); text-decoration: none; font-size: 15px; }
+.crmlink:hover { text-decoration: underline; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 18px 16px; display: grid; gap: 6px; align-content: start; }
+.kpi .v { font-family: var(--f-display); font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; letter-spacing: -.01em; }
+.kpi .v.bad { color: var(--c3); }
+.kpi .d { font-size: 13.5px; color: var(--ink-2); }
+
+:root { --p1: #6a4fc4; --p2: #2a6fc7; --p3: #0f766e; --p4: #a85410; --p5: #11764f; --bad: #b3341f; --bad-bg: #fdeae5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bad: #ff9a83; --bad-bg: #3a1c16; } }
+:root[data-theme="dark"] { --bad: #ff9a83; --bad-bg: #3a1c16; }
+.hero { padding-block: 40px 28px; }
+.sec { padding-block: 36px; border-top: 1px solid var(--line); scroll-margin-top: 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.sec h2 { font-family: var(--f-display); font-size: clamp(22px, 3vw, 30px); font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+.sec h3 { font-size: 17px; font-weight: 700; }
+.sub { font-size: 16px; color: var(--ink-2); max-width: 74ch; }
+.small { font-size: 13.5px; color: var(--ink-2); max-width: 80ch; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+.p1 { --p: var(--p1); } .p2 { --p: var(--p2); } .p3 { --p: var(--p3); } .p4 { --p: var(--p4); } .p5 { --p: var(--p5); }
+/* timeline */
+.gantt { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 8px; display: grid; gap: 2px; }
+.gr { font: inherit; color: inherit; text-align: left; background: none; border: 0; border-radius: 10px; padding: 10px; cursor: pointer; display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px; gap: 14px; align-items: center; }
+.gr:hover, .gr[aria-expanded="true"] { background: var(--surface-2); }
+.gn { display: grid; } .gn small { color: var(--ink-2); font-size: 13px; }
+.gt { position: relative; height: 26px; border-radius: 7px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 12)); }
+.gt i { position: absolute; inset-block: 0; background: var(--p); border-radius: 7px; overflow: hidden; }
+.gt u { position: absolute; inset-block: 0; right: 0; width: 20%; background: repeating-linear-gradient(135deg, rgb(255 255 255 / .5) 0 4px, transparent 4px 9px); }
+.gg { font-size: 13.5px; font-weight: 600; display: flex; gap: 8px; align-items: center; }
+.gg::before { content: ""; flex: none; width: 9px; height: 9px; background: var(--p); transform: rotate(45deg); }
+.ph { background: var(--surface); border: 2px solid var(--p); border-radius: var(--r); overflow: hidden; }
+.ph header { background: var(--p); color: #fff; padding: 14px 18px; } .ph header h3 { font-size: 20px; }
+.ph ul { padding: 6px 18px; } .ph li { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 12px; padding-block: 10px; border-bottom: 1px solid var(--line); align-items: start; }
+.who { justify-self: start; font-size: 13px; font-weight: 600; background: var(--surface-2); padding: 2px 9px; border-radius: 6px; }
+.ph .out { padding: 12px 18px 16px; }
+.phs { display: grid; gap: 12px; } .js .ph:not(.on) { display: none; }
+/* roles */
+.raci { width: 100%; border-collapse: collapse; table-layout: fixed; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); font-size: 15px; }
+.raci th, .raci td { padding: 8px 4px; text-align: center; border-bottom: 1px solid var(--line); } .raci thead th { font-size: 13px; color: var(--ink-2); }
+.raci th:first-child { width: 32%; text-align: left; padding-left: 12px; font-weight: 600; }
+.rc { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; font-weight: 700; font-size: 14px; background: var(--surface-2); color: var(--ink-2); }
+.rc.A { background: var(--c3-t); color: var(--bad); box-shadow: inset 0 0 0 2px currentColor; } .rc.R { background: var(--p2); color: #fff; } .rc.I { background: none; }
+.leg { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--ink-2); }
+/* scope */
+.mos { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 12px; }
+.mo { border-radius: var(--r); padding: 16px; background: var(--surface); border: 1px solid var(--line); } .mo small { font-size: 13px; opacity: .85; } .mo ul { margin-top: 10px; display: grid; gap: 6px; font-size: 15px; }
+.mo.m1 { background: var(--p2); color: #fff; border-color: var(--p2); } .mo.m4 { background: none; border-style: dashed; color: var(--ink-2); }
+.cut { counter-reset: c; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cut li { counter-increment: c; background: var(--surface-2); border-radius: 10px; padding: 14px; font-weight: 600; font-size: 15px; } .cut li::before { content: counter(c); display: block; font-family: var(--f-display); font-size: 24px; color: var(--c3); }
+.never { background: var(--good-bg); color: var(--good); font-weight: 600; border-radius: 10px; padding: 12px 14px; }
+/* safety */
+.ok { display: grid; gap: 9px; font-size: 15px; } .ok li { position: relative; padding-left: 28px; } .ok li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--good-bg); color: var(--good); }
+.st { border-radius: 10px; padding: 12px 14px; background: var(--surface-2); display: grid; gap: 4px; font-size: 15px; } .st.s { background: var(--bad-bg); } .st.s b { color: var(--bad); } .st .who { background: var(--surface); margin-top: 4px; }
+.steps { counter-reset: s; display: grid; gap: 14px; } .steps li { counter-increment: s; position: relative; padding-left: 42px; min-height: 30px; display: grid; font-size: 15px; } .steps li::before { content: counter(s); position: absolute; left: 0; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--p2); color: #fff; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 32px; bottom: -12px; width: 2px; background: var(--line); } .steps span { color: var(--ink-2); }
+/* feedback */
+.ns { background: var(--p1); color: #fff; border-radius: var(--r); padding: 22px; display: grid; gap: 8px; } .ns b { font-family: var(--f-display); font-size: clamp(20px, 2.6vw, 27px); line-height: 1.2; } .ns p { max-width: 80ch; font-size: 15px; }
+.fd { border-radius: var(--r); padding: 18px; background: var(--c1-t); } .fd.k { background: var(--c3-t); } .fd dl { margin: 12px 0 0; display: grid; gap: 12px; } .fd dt { font-weight: 600; } .fd dd { margin: 0; color: var(--ink-2); font-size: 15px; }
+.pi { display: grid; gap: 8px; align-content: start; } .pi b { font-family: var(--f-display); font-size: 24px; } .pi p { font-size: 15px; color: var(--ink-2); }
+.dots { display: flex; gap: 5px; } .dots i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--base-bar); } .dots i.on { background: var(--c2); border-color: var(--c2); }
+/* data */
+.q4 { counter-reset: q; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } .q4 li { counter-increment: q; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; font-weight: 600; font-size: 15px; } .q4 li::before { content: counter(q); display: block; font-family: var(--f-display); font-size: 24px; color: var(--c1); }
+.sv { border-radius: var(--r); padding: 18px; background: var(--good-bg); } .sv.s { background: var(--bad-bg); } .sv.s h3 { color: var(--bad); } .sv.g h3 { color: var(--good); } .sv ul { margin-top: 10px; display: grid; gap: 7px; font-size: 15px; }
+.msgs { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 10px; align-items: center; } .msgs > i { font-style: normal; font-size: 24px; text-align: center; color: var(--ink-2); }
+.bub { background: var(--surface-2); border-radius: 16px 16px 16px 4px; padding: 14px 16px; font-size: 18px; line-height: 1.6; } .bub small { display: block; font-size: 13px; color: var(--ink-2); }
+mark { background: var(--p2); color: #fff; border-radius: 5px; padding: 1px 6px; } .bub em { font-style: normal; color: var(--bad); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.pa { display: grid; grid-template-columns: 1.2fr 100px 1.2fr 1.2fr; gap: 12px; padding-block: 11px; border-bottom: 1px solid var(--line); font-size: 15px; align-items: center; } .pa:last-child { border: 0; } .kp { font-weight: 600; }
+.lv { justify-self: start; font-size: 13px; font-weight: 700; padding: 2px 9px; border-radius: 6px; } .lv.h { background: var(--bad-bg); color: var(--bad); } .lv.m { background: var(--warn-bg); color: var(--warn); } .lv.l { background: var(--good-bg); color: var(--good); }
+.la { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 8px; align-content: start; font-size: 15px; } .la .so { background: var(--c1-t); border-radius: 8px; padding: 10px 12px; }
+/* decisions */
+.pipe { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; } .pipe li { background: var(--c1-t); padding: 16px 12px 16px 24px; display: grid; gap: 4px; align-content: start; font-size: 14px; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%); } .pipe li:last-child { background: var(--p2); color: #fff; } .pipe b { font-size: 16px; }
+.ba { display: grid; grid-template-columns: 84px minmax(0, 1fr) 48px; gap: 10px; align-items: center; font-size: 15px; } .bt { height: 30px; background: var(--surface-2); border-radius: 6px; } .bt i { display: block; height: 100%; border-radius: 6px; background: var(--base-bar); } .bt i.b { background: var(--c3); }
+.le { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-block: 10px; border-bottom: 1px solid var(--line); font-size: 15px; } .le:last-child { border: 0; } .le s { color: var(--ink-2); }
+footer { padding-block: 24px 80px; font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line); }
+@media (max-width: 860px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two, .three, .cut { grid-template-columns: minmax(0, 1fr); }
+  .mos, .q4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gr { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; } .gt { grid-column: 1 / -1; grid-row: 2; height: 20px; }
+  .gn { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .msgs { grid-template-columns: minmax(0, 1fr); } .msgs > i { transform: rotate(90deg); }
+  .pipe { grid-template-columns: minmax(0, 1fr); } .pipe li { clip-path: none; border-radius: 10px; padding: 12px 14px; grid-template-columns: 90px minmax(0, 1fr); }
+  .pa { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; } .pa .lv { justify-self: end; } .pa > :nth-child(3) { color: var(--ink-2); } .pa .kp { text-align: right; }
+}
+@media (max-width: 480px) { .ph li { grid-template-columns: minmax(0, 1fr); gap: 4px; } .raci { font-size: 13.5px; } .raci thead th { font-size: 11.5px; } .hero h1 { font-size: 30px; } .kpi { padding: 14px; } .kpi .v { font-size: 18px; } .le { gap: 10px; } }
+@media print { .js .ph:not(.on) { display: block; } .nav { display: none; } }
+/* crises */
+.prev { width: fit-content; color: var(--c1); font-weight: 600; font-size: 15px; }
+.cr > h2 { display: flex; gap: 14px; align-items: center; } .cr > h2 i { flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--p); color: #fff; font-style: normal; font-size: 22px; }
+.cr .sub { border-radius: var(--r); background: var(--p); color: #fff; padding: 16px 18px; max-width: none; font-weight: 500; }
+.map { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 10px; }
+.mr { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 15px; }
+.mw { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); font-size: 13px; color: var(--ink-2); } .mw i { font-style: normal; text-align: center; }
+.mt { position: relative; height: 34px; border-radius: 8px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 12)); }
+.mt > i { position: absolute; inset-block: 0; border-radius: 7px; font-style: normal; font-size: 13px; font-weight: 600; color: #fff; display: grid; align-items: center; padding-inline: 8px; overflow: hidden; white-space: nowrap; }
+.x { background: var(--bad-solid); } .ios { background: var(--p1); } .dev { background: var(--p3); } .arch { background: var(--p4); } .demo { background: var(--p2); } .pil { background: var(--p5); }
+.mt > i.off { background: none; border: 1.5px dashed var(--muted); color: var(--ink-2); } .mt > i.demo, .mt > i.pil { padding-inline: 4px; justify-items: center; }
+:root { --bad-solid: #b3341f; }
+.mapn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; font-size: 15px; } .mapn li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 10px; } .mapn i { width: 14px; height: 14px; border-radius: 4px; margin-top: 5px; }
+.rule { counter-reset: r; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } .rule li { counter-increment: r; background: var(--c1-t); border-radius: 10px; padding: 14px; display: grid; gap: 2px; align-content: start; font-size: 15px; } .rule li::before { content: counter(r); font-family: var(--f-display); font-size: 24px; font-weight: 700; color: var(--c1); }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; } .op { border: 1px solid var(--line); border-radius: 10px; padding: 14px; font-size: 15px; display: grid; gap: 4px; align-content: start; } .op p { color: var(--ink-2); }
+.op.on { background: var(--good-bg); border: 2px solid var(--good); } .op small { justify-self: start; font-size: 13px; font-weight: 700; color: var(--good); }
+.why { background: var(--surface-2); border-radius: 10px; padding: 14px; font-size: 15px; }
+.cp { display: grid; gap: 8px; font-size: 15px; } .cp div { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; } .cp div b { font-family: var(--f-display); font-size: 24px; }
+.cells { display: flex; gap: 3px; } .cells i { flex: 1; height: 30px; border-radius: 4px; background: var(--p3); } .cells i.l { background: repeating-linear-gradient(135deg, var(--bad-solid) 0 5px, transparent 5px 9px); box-shadow: inset 0 0 0 2px var(--bad-solid); }
+.wh { display: grid; gap: 2px; padding-block: 9px; border-bottom: 1px solid var(--line); font-size: 15px; } .wh:last-child { border: 0; } .wh span { color: var(--ink-2); }
+.chain { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px; } .chain li { position: relative; background: var(--p4); color: #fff; border-radius: 10px; padding: 14px 8px; text-align: center; font-weight: 600; font-size: 15px; } .chain li.f { background: var(--good-bg); color: var(--good); box-shadow: inset 0 0 0 2px var(--good); }
+.chain li:not(:last-child)::after { content: "→"; position: absolute; right: -22px; top: 50%; transform: translateY(-50%); color: var(--ink-2); font-size: 18px; }
+.days { display: flex; gap: 4px; } .dy { min-width: 0; border-radius: 8px; padding: 12px; color: #fff; display: grid; gap: 2px; align-content: start; font-size: 14px; } .d1 { background: var(--p1); } .d2 { background: var(--ink); color: var(--bg); } .d3 { background: var(--p4); } .d4 { background: var(--p5); }
+.tr { border-radius: 10px; padding: 14px; font-size: 15px; } .tr.b { background: var(--bad-bg); } .tr.b b { color: var(--bad); } .tr.g { background: var(--good-bg); } .tr.g b { color: var(--good); }
+.no li::before { content: "×"; background: var(--bad-bg); color: var(--bad); font-size: 15px; }
+.mail { background: var(--c1-t); border-radius: 16px 16px 16px 4px; padding: 18px; font-size: 16px; max-width: 76ch; }
+.ppl { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 6px 18px; } .pp { display: grid; grid-template-columns: 110px repeat(3, minmax(0, 1fr)); gap: 14px; padding-block: 12px; border-bottom: 1px solid var(--line); font-size: 15px; } .pp:last-child { border: 0; }
+.ph0 b { justify-self: start; color: #fff; border-radius: 6px; padding: 2px 10px; font-size: 14px; } .ph0 .h1 { background: var(--p1); } .ph0 .h2 { background: var(--p4); } .ph0 .h3 { background: var(--p2); }
+.sg { display: grid; grid-template-columns: 150px minmax(0, 1fr) 20px minmax(0, 1fr) 100px; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; font-size: 15px; } .wn { color: var(--bad); font-weight: 600; } .sgs { display: grid; gap: 8px; }
+.pc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; font-size: 15px; } .pc h3 { background: var(--p); color: #fff; padding: 12px 16px; } .pc div { padding: 12px 16px; border-bottom: 1px solid var(--line); } .pc div:last-child { border: 0; } .pc p { color: var(--ink-2); }
+@media (max-width: 860px) {
+  .mr { grid-template-columns: minmax(0, 1fr); gap: 4px; } .mh > span:first-child { display: none; } .mapn { grid-template-columns: minmax(0, 1fr); } .rule { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chain { grid-template-columns: minmax(0, 1fr); } .chain li { padding: 10px; } .chain li:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -26px; transform: translateX(50%); }
+  .days { display: grid; }
+  .ph0 { display: none; } .pp { grid-template-columns: minmax(0, 1fr); gap: 8px; } .pp > b { font-size: 17px; } .pp span::before { content: attr(data-h); display: block; font-size: 13px; font-weight: 700; color: var(--ink-2); }
+  .sg { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; } .sg .wn { grid-row: 1; } .sg .who { grid-row: 1; grid-column: 2; } .sg b, .sg > span:nth-child(4) { grid-column: 1 / -1; } .sg .ar { display: none; } .sg > span:nth-child(4)::before { content: "→ "; font-weight: 700; }
+}
+@media (max-width: 480px) { .mt > i { font-size: 12px; padding-inline: 5px; } .mt > i.demo span, .mt > i.pil span { display: none; } .opts { grid-template-columns: minmax(0, 1fr); gap: 8px; } .cr > h2 i { width: 40px; height: 40px; } }
+</style>
+</head>
+<body>
+
+
+<nav class="nav"><div class="wrap"><a class="back" href="../#en">← Portfolio</a><a href="#map">Overview</a><a href="#ios">1. Illness</a><a href="#arch">2. Architecture</a><a href="#demo">3. Demo</a><a href="#people">Alignment</a><a href="#signals">Signals</a><a href="#practice">Practice</a><a class="lang" href="../project-crises.html">RU</a></div></nav>
+<main class="wrap">
+<header class="hero"><span class="eyebrow">Risk management · TPM · Series A startup</span><h1>Three crises in one quarter</h1><p class="lead">A startup is building ChatGPT for kids. Within 12 weeks the iOS engineer is out for a month, the architecture proves slow and the CEO schedules an investor demo. I show how I respond as PM: what I change, who I align with, and why.</p><span class="note">Training case: the situations come from the brief, figures are assumptions</span><div class="kpis"><div class="kpi"><span class="v">3 crises</span><span class="d">one shared plan</span></div><div class="kpi"><span class="v">10% → 40%</span><span class="d">capacity lost: whole team vs iOS</span></div><div class="kpi"><span class="v">11 days</span><span class="d">to replace the bottleneck, tests included</span></div><div class="kpi"><span class="v">0 skipped</span><span class="d">safety tests for the sake of speed</span></div></div><a class="prev" href="kids-ai-launch.html">The original launch plan: first case →</a></header>
+<section class="sec" id="map"><h2>Problems add up, so one plan covers all three</h2><p class="sub">The illness uses up the buffer, so no slack is left when the architecture fails. The quarter fits the demo and the start of the pilot. iOS and the full pilot move to the next one.</p><div class="map"><div class="mr mh"><span></span><span class="mw"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i></span></div><div class="mr"><b>iOS</b><span class="mt"><i class="x" style="left:8.33%;width:33.33%"><span>Ill</span></i><i class="ios" style="left:41.67%;width:25.00%"><span>Catches up</span></i><i class="off" style="left:66.67%;width:33.33%"><span>Paused</span></i></span></div><div class="mr"><b>Android, backend</b><span class="mt"><i class="dev" style="left:25.00%;width:41.67%"><span>Development</span></i></span></div><div class="mr"><b>Architecture</b><span class="mt"><i class="arch" style="left:66.67%;width:18.33%"><span>Replace</span></i></span></div><div class="mr"><b>Demo</b><span class="mt"><i class="demo" style="left:83.33%;width:8.33%"><span>Demo</span></i></span></div><div class="mr"><b>Pilot</b><span class="mt"><i class="pil" style="left:91.67%;width:8.33%"><span>Pilot</span></i></span></div></div><ul class="mapn"><li><i class="x"></i>Weeks 2–5: engineer is ill</li><li><i class="arch"></i>Weeks 9–10: replace the bottleneck, tests until Monday of week 11</li><li><i class="demo"></i>Friday of week 11: demo</li><li><i class="pil"></i>Week 12: first 3–5 families</li><li><i class="ios"></i>Weeks 6–8: iOS catches up, then pauses until next quarter</li></ul><div class="card"><h3>How I make each decision</h3><ol class="rule"><li><b>Facts</b><span>What broke and what depends on it</span></li><li><b>Options</b><span>Two or three, each with a price</span></li><li><b>Decision</b><span>One owner and a written reason</span></li><li><b>Review</b><span>A date or signal that changes the plan</span></li></ol></div></section>
+<section class="sec cr p1" id="ios"><h2><i>1</i>The iOS engineer is out for a month</h2><p class="sub">Decision: Android first. The goal of the quarter is to test the idea with children, not to ship two platforms.</p><div class="card"><h3>Options and their price</h3><div class="opts"><div class="op"><b>Wait</b><p>iOS delays the whole project</p></div><div class="op"><b>Contractor now</b><p>Money and 1–2 weeks to get up to speed</p></div><div class="op"><b>Cross-platform</b><p>A new stack for a temporary problem</p></div><div class="op on"><small>My choice</small><b>Android first</b><p>iOS comes later with a smaller scope</p></div></div><p class="why"><b>Why.</b> Test Android phones for iPhone families cost less than a month of delay. We line up a contractor in parallel. If almost every family uses iPhone, the contractor starts at once.</p></div><div class="two"><div class="card"><h3>The gap is iOS, not headcount</h3><div class="cp"><div><span>Whole team: 2 of 20 engineer-weeks</span><b>−10%</b></div><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="l"></i><i class="l"></i></span></div><div class="cp"><div><span>iOS: 2 of 5 weeks</span><b>−40%</b></div><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i class="l"></i><i class="l"></i></span></div><p class="small">4 engineers × 5 weeks of development. Two weeks of the illness fall in development, the rest in planning.</p></div><div class="card"><h3>Who does what now</h3><div><div class="wh"><b>Android engineer</b><span>Builds the first full version</span></div><div class="wh"><b>Generalist: backend</b><span>Keeps logic on the server so iOS stays thin</span></div><div class="wh"><b>Generalist: safety</b><span>Filters come first. Chat history and the time limit are cut, and that time goes to an iOS skeleton</span></div><div class="wh"><b>Designer</b><span>Android screens first, then the iOS version</span></div><div class="wh"><b>iOS engineer</b><span>Recovers. No calls, no requests for help</span></div></div></div></div></section>
+<section class="sec cr p4" id="arch"><h2><i>2</i>The architecture is too slow</h2><p class="sub">Decision: measure the whole chain and replace one bottleneck. The pilot has about 10 children, so response time matters, not heavy load.</p><div class="card"><h3>The answer's path: find the slowest step</h3><ol class="chain"><li>Speech → text</li><li class=f>Filter</li><li>LLM</li><li class=f>Filter</li><li>Voice</li></ol><p class="small">Target: in 95% of cases the child hears the answer start within 3 seconds. An average won't do: it hides the slowest answers.</p></div><div class="card"><h3>Options and their price</h3><div class="opts"><div class="op"><b>Tune what we have</b><p>Enough if the cause is configuration</p></div><div class="op on"><small>My choice</small><b>Replace the bottleneck</b><p>One step changes, the rest keeps working</p></div><div class="op"><b>Rewrite everything</b><p>New bugs in the middle of testing</p></div></div><p class="why"><b>Why.</b> A full rewrite is justified only if measurements prove the target is out of reach even after replacing one step. We discuss numbers, not the author of the design.</p></div><div class="card"><h3>The 11-working-day plan</h3><div class="days"><div class="dy d1" style="flex:3"><b>Days 1–3</b><span>Measure and try</span></div><div class="dy d2" style="flex:1"><b>Day 4</b><span>CTO decides</span></div><div class="dy d3" style="flex:5"><b>Days 5–9</b><span>Replace behind a feature flag</span></div><div class="dy d4" style="flex:2"><b>Days 10–11</b><span>Speed and safety tests</span></div></div></div><div class="card"><h3>The trap in the quick fix</h3><div class="two"><div class="tr b"><b>Speak while the LLM is writing</b><p>Fast, but the child may hear unchecked text</p></div><div class="tr g"><b>Check and speak one sentence at a time</b><p>The answer starts sooner and every word has passed the filter</p></div></div></div></section>
+<section class="sec cr p2" id="demo"><h2><i>3</i>A sudden investor demo</h2><p class="sub">Decision: one narrow scenario on Android, and iOS moves out. New people slow a team down in the final weeks; a smaller scope speeds it up.</p><div class="card"><h3>Four questions for the CEO on day one</h3><ol class="q4"><li>What date?</li><li>Who is coming?</li><li>What must investors be convinced of?</li><li>What have they been promised?</li></ol></div><div class="card"><h3>Options and their price</h3><div class="opts"><div class="op"><b>Everything at once</b><p>Overtime, and both demo and pilot at risk</p></div><div class="op"><b>Postpone the pilot</b><p>No data from children this quarter</p></div><div class="op on"><small>My choice</small><b>One narrow scenario</b><p>iOS moves to the next quarter</p></div></div></div><div class="two"><div class="card"><h3>A 3–5 minute scenario</h3><ol class="steps"><li><b>The child asks by voice</b></li><li><b>The AI answers for that age</b></li><li><b>A risky question gets a safe answer</b></li><li><b>The parent gives consent and can delete data</b></li></ol></div><div class="card"><h3>Demo week</h3><ol class="steps"><li><b>Monday</b><span>Tests passed: the new build. Failed: the previous stable one. Freeze.</span></li><li><b>Tuesday–Thursday</b><span>Two rehearsals, 50 unexpected questions, a second device, another network, a video labelled “recording”</span></li><li><b>Friday</b><span>The CEO presents, the CTO takes technical questions, the PM runs the scenario</span></li></ol></div></div><div class="two"><div class="card"><h3>What we don't do</h3><ul class="ok no"><li>No child on stage: an adult asks the questions</li><li>No real children's conversations</li><li>No mock-up passed off as a working feature</li><li>No skipped safety tests</li></ul></div><div class="card"><h3>Message to the CEO</h3><p class="mail">We can make the demo with one scenario on Android. The price: iOS moves to the next quarter, and the pilot starts in week 12 with 3–5 families. The main risk is response time; test results arrive on Monday. If they fail, we show the previous stable build. Could you please confirm by 12:00 tomorrow: do we move iOS?</p></div></div></section>
+<section class="sec" id="people"><h2>Who I align with, and on what</h2><p class="sub">The CTO hears first, so I bring the CEO options that have been checked.</p><div class="ppl"><div class="pp ph0"><span></span><b class="h1">1. Illness</b><b class="h2">2. Architecture</b><b class="h3">3. Demo</b></div><div class="pp"><b>CEO</b><span data-h="1. Illness" class="h1">One platform, contractor budget</span><span data-h="2. Architecture" class="h2">The date change</span><span data-h="3. Demo" class="h3">Demo goal, promises, moving iOS</span></div><div class="pp"><b>CTO</b><span data-h="1. Illness" class="h1">Work split and Apple access</span><span data-h="2. Architecture" class="h2">The technical choice</span><span data-h="3. Demo" class="h3">Build readiness</span></div><div class="pp"><b>Engineers</b><span data-h="1. Illness" class="h1">What changes and what we stop doing</span><span data-h="2. Architecture" class="h2">Measurements and the swap plan</span><span data-h="3. Demo" class="h3">The freeze date</span></div><div class="pp"><b>Designer</b><span data-h="1. Illness" class="h1">Order of screens</span><span data-h="2. Architecture" class="h2">Waiting screen: a “thinking” character</span><span data-h="3. Demo" class="h3">The demo scenario</span></div><div class="pp"><b>Parents</b><span data-h="1. Illness" class="h1">Test phones</span><span data-h="2. Architecture" class="h2">The new start date</span><span data-h="3. Demo" class="h3">The pilot starts after the demo</span></div></div></section>
+<section class="sec" id="signals"><h2>Signals: when the plan changes</h2><p class="sub">Agreed in advance, so nobody argues under stress.</p><div class="sgs"><div class="sg"><span class="wn">End of week 5</span><b>The iOS engineer is not back</b><span class="ar" aria-hidden="true">→</span><span>Contractor or Android only</span><span class="who">CEO + CTO</span></div><div class="sg"><span class="wn">Day 4 of measuring</span><b>The cause is not found</b><span class="ar" aria-hidden="true">→</span><span>Postpone the swap, move the pilot</span><span class="who">CTO + PM</span></div><div class="sg"><span class="wn">Monday of week 11</span><b>The new build failed its tests</b><span class="ar" aria-hidden="true">→</span><span>The demo uses the previous build</span><span class="who">PM + CTO</span></div><div class="sg"><span class="wn">Any day</span><b>A critical safety failure</b><span class="ar" aria-hidden="true">→</span><span>Children don't get it, even with the demo tomorrow</span><span class="who">PM + CTO</span></div></div></section>
+<section class="sec" id="practice"><h2>What tends to happen in practice</h2><p class="sub">Plans rarely break only once. This is what I prepare for.</p><div class="three"><div class="pc p1"><h3>Illness</h3><div><b>“A month” becomes six weeks</b><p>Plan for the worst date</p></div><div><b>Only one person had Apple access</b><p>A second admin on key accounts</p></div><div><b>The team asks about the diagnosis</b><p>Talk about dates, not health</p></div></div><div class="pc p4"><h3>Architecture</h3><div><b>Faster but more expensive</b><p>Track cost per conversation next to speed</p></div><div><b>The LLM provider goes down</b><p>A backup model with the same safety tests</p></div><div><b>The author defends the design</b><p>A blameless review based on data</p></div></div><div class="pc p2"><h3>Demo</h3><div><b>The date moves a week earlier</b><p>Always keep a showable build</p></div><div><b>Temporary code stays forever</b><p>Tag it and set a removal date</p></div><div><b>A list of new ideas arrives</b><p>Ideas go to the backlog, the pilot stays</p></div></div></div></section>
+</main>
+<footer><div class="wrap">Training case. Team: iOS, Android and two generalist engineers, a UI/UX designer, CEO, CTO, PM.</div></footer>
+
+<!-- Shared by the case pages (inlined by build.py): highlights the section you are reading in the sticky top nav, shows reading progress,
+     and offers "← Back" to return to where you were before jumping to a section (button, Alt+← or the browser's back). -->
+<style>
+.nav { position: sticky; }
+.nav a.active { background: var(--ink); color: var(--bg); }
+.nav a.active:hover { background: var(--ink); color: var(--bg); }
+.nav .progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--focus); transform-origin: 0 50%; transform: scaleX(0); }
+.backjump { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 12;
+  font: inherit; font-size: 14px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  padding: 9px 14px; border-radius: 999px; cursor: pointer; box-shadow: 0 6px 24px rgb(15 23 42 / .16); }
+.backjump:hover { border-color: var(--ink-2); }
+@media (prefers-reduced-motion: no-preference) { .nav a { transition: background .15s, color .15s; } }
+</style>
+<script>
+(function () {
+  const nav = document.querySelector(".nav");
+  if (!nav) return;
+  const row = nav.querySelector(".wrap");
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const pairs = links.map(a => [a, document.getElementById(a.getAttribute("href").slice(1))]).filter(p => p[1]);
+  const bar = document.createElement("div");
+  bar.className = "progress";
+  bar.setAttribute("aria-hidden", "true");
+  nav.appendChild(bar);
+  let current = null, ticking = false;
+
+  function update() {
+    ticking = false;
+    const line = nav.getBoundingClientRect().bottom + 24;
+    let active = null;
+    for (const [a, sec] of pairs) if (sec.getBoundingClientRect().top <= line) active = a;
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atEnd && pairs.length) active = pairs[pairs.length - 1][0];
+    if (active !== current) {
+      if (current) { current.classList.remove("active"); current.removeAttribute("aria-current"); }
+      if (active) {
+        active.classList.add("active");
+        active.setAttribute("aria-current", "location");
+        // keep the active link visible in the horizontally scrolling nav (phones) without moving the page
+        const left = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
+        row.scrollTo({ left: Math.max(0, left), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+      current = active;
+    }
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
+  }
+  // one step back: remember the scroll position before every in-page jump
+  const ru = (document.documentElement.lang || "ru").slice(0, 2) === "ru";
+  const back = document.createElement("button");
+  back.type = "button"; back.className = "backjump"; back.hidden = true;
+  back.textContent = ru ? "\u2190 \u041d\u0430\u0437\u0430\u0434" : "\u2190 Back";
+  back.title = ru ? "\u0412\u0435\u0440\u043d\u0443\u0442\u044c\u0441\u044f \u0442\u0443\u0434\u0430, \u0433\u0434\u0435 \u0432\u044b \u0431\u044b\u043b\u0438 \u00b7 Alt + \u2190" : "Return to where you were \u00b7 Alt + \u2190"; // RU text escaped so English pages stay Cyrillic-free
+  document.body.appendChild(back);
+  const jumps = [];
+  const sync = () => { back.hidden = !jumps.length; };
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => {
+    if (a.getAttribute("href").length < 2) return;
+    jumps.push({ y: window.scrollY, h: location.hash }); if (jumps.length > 50) jumps.shift(); sync();
+  }));
+  function goBack() {
+    if (!jumps.length) return;
+    const y = jumps.pop().y;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    window.scrollTo({ top: y, behavior: "auto" });
+    sync();
+  }
+  back.addEventListener("click", goBack);
+  // the browser's own back: drop the jump it just undid (clicking a link also fires popstate, so compare hashes)
+  window.addEventListener("popstate", () => { if (jumps.length && location.hash === jumps[jumps.length - 1].h) { jumps.pop(); sync(); } });
+  document.addEventListener("keydown", e => { if (e.altKey && e.key === "ArrowLeft" && jumps.length) { e.preventDefault(); goBack(); } });
+
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  update();
+})();
+</script>
+
+<a class="pf-home" href="../#en" title="Back to the home page — all projects" aria-label="Back to the home page — all projects"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a>
+<style>
+.pf-home { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 25;
+  display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 14px; font-weight: 600; line-height: 1; text-decoration: none;
+  border: 1px solid var(--line, #d0d5dd); background: var(--surface, #fff); color: var(--ink, #0f172a);
+  padding: 10px 14px; border-radius: 999px; box-shadow: 0 6px 24px rgb(15 23 42 / .16); }
+.pf-home:hover { border-color: var(--ink-2, #475467); }
+.pf-home:focus-visible { outline: 2px solid var(--ink, #0f172a); outline-offset: 2px; }
+@media print { .pf-home { display: none; } }
+</style>
+<script>
+(function () {
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+  function toTop() {
+    try { window.scrollTo(0, 0); } catch (e) {}
+    try { if (window.top !== window && document.body) document.body.scrollIntoView({ block: "start" }); } catch (e) {}
+  }
+  window.pfToTop = toTop;
+  function onLoad() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (h && document.getElementById(h)) return; // a link to a section of a long page keeps its place
+    toTop();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", onLoad); else onLoad();
+  window.addEventListener("pageshow", function (e) { if (e.persisted) onLoad(); });
+  var TYPING = /^(INPUT|TEXTAREA|SELECT)$/;
+  function typing(el) { return el && (el.isContentEditable || (TYPING.test(el.tagName) && el.type !== "range" && el.type !== "checkbox" && el.type !== "radio" && el.type !== "button")); }
+  document.addEventListener("pointerdown", function (e) {
+    var a = document.activeElement;
+    if (!typing(a)) return;
+    var t = e.target;
+    if (t && t.closest && t.closest("input, textarea, select, label, [contenteditable]")) return;
+    a.blur();
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    var a = document.activeElement;
+    if (!typing(a) || a.tagName === "TEXTAREA") return;
+    if (e.key === "Enter" || e.key === "Escape") a.blur();
+  });
+})();
+</script>
+</body>
+</html>

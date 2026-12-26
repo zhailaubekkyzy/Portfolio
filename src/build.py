@@ -10,6 +10,7 @@
   src/jabu_sprint.src.html -> jabu-sprint-backlog.html + en/jabu-sprint-backlog.html  (texts and tables in jabu_sprint_text.py)
   src/jabu_prio.src.html -> jabu-prioritization.html + en/jabu-prioritization.html  (texts, Jira mock data in jabu_prio_text.py)
   src/kids.src.html  -> kids-ai-launch.html + en/kids-ai-launch.html  (texts and blocks in kids_text.py)
+  src/crisis.src.html -> project-crises.html + en/project-crises.html  (texts and blocks in crisis_text.py)
   src/navspy.html    -> appended to both case pages (active section in the top nav)
   src/crm.src.html   -> rfm-dashboard.html       + en/rfm-dashboard.html  (via src/en_crm.py; sim.js + analytics.js inlined)
 
@@ -21,7 +22,7 @@ import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src")
 sys.path.insert(0, SRC)
-import en_case, en_crm, booklover_text, blcrm_text, projectpro_text, financeapp_text, ajtbd_text, jabu_text, jabu_sprint_text, jabu_prio_text, kids_text  # noqa: E402
+import en_case, en_crm, booklover_text, blcrm_text, projectpro_text, financeapp_text, ajtbd_text, jabu_text, jabu_sprint_text, jabu_prio_text, kids_text, crisis_text  # noqa: E402
 import json, html
 
 CYR = re.compile("[А-Яа-яЁё]")
@@ -365,6 +366,26 @@ def main():
         if lang == "en":
             leftovers(page, "en/kids-ai-launch.html")
         write(("kids-ai-launch.html", "en/kids-ai-launch.html")[i], wrap(page, lang))
+    # "Three crises" case: {{key}} placeholders filled from crisis_text.py
+    cs = read("crisis.src.html") + spy
+    for i, lang in enumerate(("ru", "en")):
+        tx = {k: v[i] for k, v in crisis_text.T.items()}
+        tx.update(crisis_text.build(i))
+        tx.update({
+            "back_href": ("./#ru", "../#en")[i],
+            "lang_href": ("en/project-crises.html", "../project-crises.html")[i],
+            "lang_label": ("EN", "RU")[i],
+        })
+        def sub10(m):
+            k = m.group(1)
+            if k not in tx:
+                print(f"  ! crisis: missing key {k}")
+                return k
+            return tx[k]
+        page = re.sub(r"\{\{(\w+)\}\}", sub10, cs)
+        if lang == "en":
+            leftovers(page, "en/project-crises.html")
+        write(("project-crises.html", "en/project-crises.html")[i], wrap(page, lang))
     print("Done.")
 
 
